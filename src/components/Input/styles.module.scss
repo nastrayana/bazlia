@@ -1,0 +1,103 @@
+@import '../../styles/colors';
+@import '../../styles/variables';
+
+.input-container {
+  position: relative;
+  max-width: 296px;
+  margin-bottom: 25px;
+  margin-top: 30px;
+}
+
+.input {
+  border: 1px solid $border-primary-color;
+  border-radius: $round-1;
+  padding: 15px 39px 15px 15px;
+  font-size: 14px;
+  width: 100%;
+
+  &:focus {
+    outline: none;
+    border-color: $active-color;
+
+    &::placeholder {
+      color: transparent;
+    }
+
+    & + .shadow-placeholder {
+      display: block;
+      color: $active-color;
+      background: white;
+      transform: translateY(0px);
+      z-index: 1;
+    }
+  }
+}
+
+.success {
+  .input {
+    border-color: $success-color;
+
+    & + .shadow-placeholder {
+      color: $success-color;
+    }
+  }
+
+  .message {
+    color: $success-color;
+  }
+}
+
+.danger {
+  .input {
+    border-color: $danger-color;
+
+    & + .shadow-placeholder {
+      color: $danger-color;
+    }
+  }
+
+  .message {
+    color: $danger-color;
+  }
+}
+
+.warning {
+  .input {
+    border-color: $warning-color;
+
+    & + .shadow-placeholder {
+      color: $warning-color;
+    }
+  }
+
+  .message {
+    color: $warning-color;
+  }
+}
+
+.icon {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  margin-right: 16px;
+}
+
+.shadow-placeholder {
+  font-size: 14px;
+  position: absolute;
+  top: -10px;
+  right: 30px;
+  padding: 0 10px;
+  transform: translateY(26px);
+  z-index: -1;
+}
+
+.message {
+  font-size: 10px;
+  right: 40px;
+  position: absolute;
+  bottom: -18px;
+}
