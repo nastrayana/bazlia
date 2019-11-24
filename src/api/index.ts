@@ -4,9 +4,7 @@ const authtok='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7InBlcm1pc3Npb25z
 
 const api: AxiosInstance = axios.create({
   // baseURL: 'http://staging.faza.io/api/back-office/',
-  // baseURL: 'http://localhost:8000/api/back-office/',
-  baseURL: 'http://localhost:9099/api/back-office/',
-  // baseURL: 'http://172.16.51.64:8000/api/back-office/',
+  baseURL: 'http://localhost:8000/api/back-office/',
   // baseURL: 'http://192.168.1.89:8000/api/back-office/',
   headers: {
     'Content-Type': 'application/json',

@@ -110,7 +110,7 @@ const SellerListModal: React.FC<ModalSingleSelectListInterface<AttributeItem, ob
           selectable={true}
           title="Attributes"
           columns={columns}
-          items={data.data.list}
+          items={data.data}
           meta={data.meta}
           errors={null}
           loaded={true}

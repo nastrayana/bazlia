@@ -348,9 +348,7 @@ export const getList = function<T extends Data>(
   // console.log(response);
 
   const model: DataList<T> = {
-    data: {
-      list: items
-    },
+    data: items,
     // meta: {
     //   found: response.data.content.meta.found as number,
     //   total: response.data.content.meta.total ? response.data.content.meta.total : (0 as number),
@@ -361,14 +359,12 @@ export const getList = function<T extends Data>(
   };
 
   if (typeof response.data.content.data !== 'undefined' && response.data.content.data !== null) {
-    if (typeof response.data.content.data.list !== 'undefined' && response.data.content.data.list !== null) {
-      response.data.content.data.list.forEach(function (value, index) {
-        items.push(mapper(value));
-      });
-    }
+    response.data.content.data.forEach(function(value, index) {
+      items.push(mapper(value));
+    });
   }
 
-  model.data.list = items;
+  model.data = items;
 
   return model;
 };

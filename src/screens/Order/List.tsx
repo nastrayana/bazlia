@@ -119,7 +119,7 @@ export default function OrderList(): any {
       {/*</button>*/}
       <hr />
       <GeneralListComponent
-          {...data} items={items.data.list }
+          {...data} items={items.data }
       />
     </div>
   );

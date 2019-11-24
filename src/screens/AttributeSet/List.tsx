@@ -62,7 +62,7 @@ export default function AttributeSetList(): any {
         selectable={false}
         title="Attributes"
         columns={columns}
-        items={items.data.list}
+        items={items.data}
         meta={items.meta}
         errors={null}
         loaded={true}
