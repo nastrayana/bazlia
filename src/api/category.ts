@@ -782,7 +782,7 @@ export const useItemList = function<T extends Data, P extends {
     title:props.title,
     columns:props.columns,
     
-    items:items.data,
+    items:items.data.list,
   // perPage={items.meta.perPage}
     errors:errors,
     loaded:loaded,

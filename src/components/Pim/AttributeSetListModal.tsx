@@ -113,7 +113,7 @@ const AttributeSetListModal: React.FC<ModalSingleSelectListInterface<AttributeSe
           selectable={true}
           title="Attribute Set"
           columns={columns}
-          items={data.data}
+          items={data.data.list}
           meta={data.meta}
           errors={null}
           loaded={true}

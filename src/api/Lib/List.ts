@@ -2,7 +2,9 @@ import { Data, DataItem } from './Item';
 import {MetaInterface} from "../attribute";
 
 export interface DataList<T extends Data> {
-  data: T[];
+  data: {
+    list: T[]
+  };
   entity?: string;
   id?: string | number;
   // meta: {

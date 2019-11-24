@@ -62,7 +62,7 @@ export default function InventoryList(): any {
         selectable={false}
         title="Inventorys"
         columns={columns}
-        items={items.data}
+        items={items.data.list}
         meta={items.meta}
         nameField="title"
         btnEdit={true}
