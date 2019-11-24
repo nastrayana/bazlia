@@ -111,7 +111,7 @@ const BrandListModal: React.FC<ModalSingleSelectListInterface<BrandItem, object>
           selectable={true}
           title="Brand"
           columns={columns}
-          items={data.data}
+          items={data.data.list}
           meta={data.meta}
           errors={null}
           loaded={true}
