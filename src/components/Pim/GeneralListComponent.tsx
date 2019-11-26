@@ -339,7 +339,7 @@ export default function GeneralListComponent<T, C extends object>(props: General
                     <span>
                       Page{' '}
                       <strong>
-                        {pageIndex + 1} of {pageOptions.length}
+                        {pageIndex + 1} of {(pageOptions.length > 0 ? pageOptions.length : 1)}
                       </strong>{' '}
                       <span className="ml-2">({meta.total} Items Found )</span>
                       {' '}
@@ -359,7 +359,7 @@ export default function GeneralListComponent<T, C extends object>(props: General
                           </a>
                         </li>
 
-                        {pageIndex < pageOptions.length && pageIndex > 1 && (
+                        {pageIndex < pageOptions.length && pageIndex > 2 && (
                           <li className={'footable-page'}>
                             <a data-page="next" onClick={() => gotoPage(pageIndex - 2)}>
                               {pageIndex - 1}
@@ -377,8 +377,9 @@ export default function GeneralListComponent<T, C extends object>(props: General
 
                         {/*Current*/}
                         <li className={'footable-page active'}>
-                          <a onClick={() => {}}>
-                            {pageIndex < pageOptions.length ? pageIndex + 1 : pageOptions.length}
+                          <a onClick={() => {
+                          }}>
+                            {pageIndex < pageOptions.length ? pageIndex + 1 : (pageOptions.length > 0 ? pageOptions.length : 1)}
                           </a>
                         </li>
 
