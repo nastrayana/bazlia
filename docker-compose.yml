@@ -1,0 +1,17 @@
+version: "3.2"
+services:
+  backoffice:
+    image: ${TAG}
+    volumes:
+      - .:/codes
+    working_dir: /codes
+    restart: always
+    environment:
+      - REACT_APP_API_SERVER=http://staging.faza.io/api/back-office/
+    ports:
+      - 3000:3000
+      - 35729:35729
+    command: npm start
+    env_file:
+      - ./src/.env
+
