@@ -20,7 +20,7 @@ $(document).ready(function() {
   }
 
   // MetisMenu
-  const sideMenu = $('#side-menu').metisMenu();
+  const sideMenu = $('#side-menu').length > 0 ? $('#side-menu').metisMenu() : null;
 
   // Collapse ibox function
   $('.collapse-link').on('click', function(e) {
