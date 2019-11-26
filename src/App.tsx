@@ -4,7 +4,6 @@ import React, { Component, useState, useEffect, Fragment, useReducer } from 'rea
 import { BrowserRouter as Router, Switch, Route, Link, Redirect, matchPath, withRouter } from 'react-router-dom';
 
 import Login from 'screens/Login';
-import Users, { User } from 'screens/User';
 // import Configs, {CategoryListPage, Config, CreateCategoryPage, CreateConfigPage} from 'screens/Configuration';
 import { AttributeListPage, CreateAttributePage } from 'screens/Attribute';
 import { AttributeSetListPage, CreateAttributeSetPage } from 'screens/AttributeSet';
@@ -16,36 +15,50 @@ import { CreateBrandPage, BrandListPage } from './screens/Brand/index';
 import { CategoryListPage, CreateCategoryPage } from './screens/Category';
 import { OrderListPage, CreateOrderPage } from './screens/Order';
 import { createStore } from 'redux';
-import { reducerAll } from './api/utils';
+import {MenuModel, reducerAll} from './api/utils';
 import { CreateJobsPage, JobsListPage } from './screens/Jobs';
+import { UserListPage } from './screens/User';
 import {CreateInventoryPage, InventoryListPage} from "./screens/Inventory";
+import cookies from 'js-cookie';
+import Menu from "./components/Common/Menu";
+import Header from "./components/Common/Header";
+import {Convert} from "./api/datalist";
+import instance, {getAccessToken, isAuthenticated} from "./api";
+import {AxiosError} from "axios";
+import api from "./api";
 
 const BamanApp ={
   redirect: 12,
+  user:{
+
+    firstName: 'Siavash',
+    lastName: 'Salavati',
+  }
 };
 export const BamanContext = React.createContext(
     BamanApp
 );
 // const store = createStore()
 const App: React.FC = () => {
-  const [user, setUser] = useState({
-    firstName: 'Siavash',
-    lastName: 'Salavati',
-  });
+  // const [user, setUser] = useState({
+  //   firstName: 'Siavash',
+  //   lastName: 'Salavati',
+  // });
   // Provier
-  const [menu, setMenu] = useState([
+
+  const [menu, setMenu] = useState(Convert.toArrayObject(MenuModel, [
     {
       name: 'dashboard',
       title: 'Dashboard',
       icon: 'fa-dashboard',
       path: '/dashboard/',
-      static: true,
+      static: false,
       items: [
         {
           name: 'dashboard',
           title: 'Dashboard',
           link: '/',
-          static: true,
+          static: false,
         },
       ],
     },
@@ -53,20 +66,20 @@ const App: React.FC = () => {
       name: 'user',
       title: 'User',
       icon: 'fa-users',
-      path: '/users/',
-      static: true,
+      path: '/user/',
+      static: false,
       items: [
         {
           name: 'user.list',
           title: 'User List',
-          link: '/users',
-          static: true,
+          link: '/user',
+          static: false,
         },
         {
           name: 'user.create',
           title: 'User Create',
-          link: '/users/create',
-          static: true,
+          link: '/user/create',
+          static: false,
         },
       ],
     },
@@ -75,19 +88,19 @@ const App: React.FC = () => {
       title: 'Configurations',
       icon: 'fa-cog',
       path: '/configuration/',
-      static: true,
+      static: false,
       items: [
         {
           name: 'configuration.list',
           title: 'Configuration List',
           link: '/configuration',
-          static: true,
+          static: false,
         },
         {
           name: 'configuration.create',
           title: 'Create Configuration',
           link: '/configuration/create',
-          static: true,
+          static: false,
         },
       ],
     },
@@ -195,319 +208,143 @@ const App: React.FC = () => {
           static: false,
         },
       ],
-    },
-  ]);
+    }
+  ] as any));
 
-  const [current, setCurrent] = useState(window.location.pathname);
-
-  function handleMenu() {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const metismenu = require('metismenu/src/index');
-
-    console.log('sfd');
-
-    const elmnt = document.getElementById('side-menu');
-
-    const sideMenu = new metismenu.default(elmnt);
-
-    sideMenu.init();
+  if (!cookies.get('userCredentials') && !cookies.get('userIdentifier') && !cookies.get('guestIdentifier')) {
+    // cookies.set('guestIdentifier', randomString(10), { expires: 10000 });
+    // alert('unauthorized')
   }
 
-  useEffect(() => {
-    handleMenu();
-  }, [current]);
+  // const { Component, pageProps } = this.props;
+
+  const [authenticated,setAuthenticated ]= useState(isAuthenticated());
+
+
+  useEffect(()=>{
+
+    // instance.defaults = ApiHeader();
+    // console.log(instance.defaults)
+  },[authenticated])
+
+  const login = (username: string, password: string ) => {
+    instance
+        .request({
+          method: 'POST',
+          url: 'user/login',
+          data: {
+            username,
+            password,
+          },
+        })
+        .then(resp => {
+          console.log(resp);
+          const {
+            content: { data },
+          } = resp.data;
+          cookies.set('userCredentials', data);
+          setAuthenticated(isAuthenticated())
+          document.body.classList.remove('gray-bg');
+          if (isAuthenticated()) {
+            let accessToken = getAccessToken();
+            console.log(accessToken);
+            api.defaults.headers['Authorization'] = `Bearer ${accessToken}`;
+          }
+        })
+        .catch((err: AxiosError) => {
+          console.log(err.request);
+          throw err;
+        });
+  }
 
   return (
     <BamanContext.Provider value={BamanApp}>
-      {/*{value.redirect}*/}
     <Router>
-      <div id="wrapper">
-        <nav className="navbar-default navbar-static-side" role="navigation">
-          <div className="sidebar-collapse">
-            <ul className="nav metismenu" id="side-menu">
-              <li className="nav-header">
-                <div className="dropdown profile-element">
-                  <img alt="image" className="rounded-circle" width="50" src={ImgProfile} />
-                  {/*fill:silver*/}
+      <Switch>
+        <Route path="/login">
+          <Login onLogin={login} />
+        </Route>
+        {!authenticated &&
+          <Login onLogin={login} />
+        }
+        {authenticated &&
+        <Fragment>
 
-                  <a data-toggle="dropdown" className="dropdown-toggle" href="#">
-                    <span className="block m-t-xs font-bold">
-                      <span className="mr-1">{user.firstName}</span>
-                      <span className="mr-1">{user.lastName}</span>
-                    </span>
-                    <span className="text-muted text-xs block">
-                      <b className="caret"></b>
-                    </span>
-                  </a>
-                  <ul className="dropdown-menu animated fadeInRight m-t-xs">
-                    <li>
-                      <a className="dropdown-item" href="">
-                        Profile
-                      </a>
-                    </li>
-                    <li className="dropdown-divider"></li>
-                    <li>
-                      <a
-                        className="dropdown-item"
-                        href=""
-                        onClick={() => "event.preventDefault();document.getElementById('logout-form').submit();"}
-                      >
-                        Logout
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="logo-element">Baman</div>
-              </li>
-              {menu.map(item => (
-                <li
-                  className={
-                    matchPath(window.location.pathname, {
-                      path: item.path,
-                    })
-                      ? 'active'
-                      : ''
-                  }
-                  key={item.name}
-                >
-                  <a href="#">
-                    <i className={'fa ' + item.icon} />
-
-                    <span className="nav-label">{item.title}</span>
-
-                    <span className="fa arrow" />
-                  </a>
-                  <ul className="nav nav-second-level">
-                    {item.items.map(submenu => (
-                      <li
-                        className={
-                          matchPath(window.location.pathname, {
-                            path: submenu.link,
-                            exact: true,
-                          })
-                            ? 'active'
-                            : ''
-                        }
-                        key={submenu.name}
-                      >
-                        {!submenu.static && (
-                          <Link to={submenu.link} onClick={e => setCurrent(submenu.link)}>
-                            <span className="nav-label">{submenu.title}</span>
-                          </Link>
-                        )}
-                        {submenu.static && (
-                          <a href={submenu.link}>
-                            <span className="nav-label">{submenu.title}</span>
-                          </a>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-
-              <li className="nav-header">
-                <div className="dropdown profile-element"></div>
-              </li>
-            </ul>
-          </div>
-        </nav>
-
-        <div id="page-wrapper" className="gray-bg">
-          <div className="row border-bottom">
-            <nav className="navbar navbar-static-top" role="navigation">
-              {/*style="margin-bottom: 0"*/}
-              <div className="navbar-header">
-                <a className="navbar-minimalize minimalize-styl-2 btn btn-primary " href="#">
-                  <i className="fa fa-bars" />{' '}
-                </a>
-                <form role="search" className="navbar-form-custom" action="search_results.html">
-                  <div className="form-group">
-                    <input
-                      type="text"
-                      placeholder="Search for something..."
-                      className="form-control"
-                      name="top-search"
-                      id="top-search"
-                    />
-                  </div>
-                </form>
+          <div id="wrapper">
+            <nav className="navbar-default navbar-static-side" role="navigation">
+              <div className="sidebar-collapse">
+                <Menu menu={menu} />
               </div>
-              <ul className="nav navbar-top-links navbar-right">
-                <li>
-                  <span className="m-r-sm text-muted welcome-message">Welcome to the Faza Backoffice</span>
-                </li>
-                {/*@include('components.header.messages')*/}
-                {/*@include('components.header.alerts')*/}
-                <li>
-                  <a
-                    href="user.logout"
-                    onClick={
-                      event => event.preventDefault()
-                      // document.getElementById('logout-form').submit();
-                    }
-                  >
-                    <i className="fa fa-sign-out"></i> Logout
-                  </a>
-                </li>
-              </ul>
             </nav>
-          </div>
-          <div className="row wrapper border-bottom white-bg page-heading">
-            <div className="col-sm-4">
-              <Switch>
-                {/*New*/}
-                <Route path="/pim/attribute-set/create">
-                  <h2>New Attribute Set</h2>
-                </Route>
-                <Route path="/pim/attribute/create">
-                  <h2>New Attribute</h2>
-                </Route>
-                <Route path="/pim/product/create">
-                  <h2>New Product</h2>
-                </Route>
-                <Route path="/pim/brand/create">
-                  <h2>New Brand</h2>
-                </Route>
-                <Route path="/pim/category/create">
-                  <h2>New Category</h2>
-                </Route>
 
-                {/*Edit*/}
-                <Route path="/pim/attribute-set/:id">
-                  <h2>Edit Attribute Set</h2>
-                </Route>
-                <Route path="/pim/attribute/:id">
-                  <h2>Edit Attribute</h2>
-                </Route>
-                <Route path="/pim/product/:id">
-                  <h2>Edit Product</h2>
-                </Route>
-                <Route path="/pim/brand/:id">
-                  <h2>Edit Brand</h2>
-                </Route>
-                <Route path="/pim/category/:id">
-                  <h2>Edit Category</h2>
-                </Route>
+            <div id="page-wrapper" className="gray-bg">
 
-                {/*List*/}
-                <Route path="/pim/attribute-set/">
-                  <h2>Attribute Set List</h2>
-                </Route>
-                <Route path="/pim/attribute/">
-                  <h2>Attribute List</h2>
-                </Route>
-                <Route path="/pim/product/">
-                  <h2>Product List</h2>
-                </Route>
-                <Route path="/pim/brand/">
-                  <h2>Brand List</h2>
-                </Route>
-                <Route path="/pim/category/">
-                  <h2>Category List</h2>
-                </Route>
-                <Route path="/pim/jobs/">
-                  <h2>Job List</h2>
-                </Route>
-              </Switch>
+              <Header menu={menu}/>
 
-              <ol className="breadcrumb">
-                <li className="breadcrumb-item">
-                  <Switch>
-                    <Route path="/pim/attribute-set">
-                      <Link to="/pim/attribute-set">Attribute Set</Link>
-                    </Route>
-                    <Route path="/pim/attribute">
-                      <Link to="/pim/attribute">Attribute</Link>
-                    </Route>
-                    <Route path="/pim/product">
-                      <Link to="/pim/product">Product</Link>
-                    </Route>
-                    <Route path="/pim/brand">
-                      <Link to="/pim/product">Brand</Link>
-                    </Route>
-                    <Route path="/pim/category">
-                      <Link to="/pim/product">Category</Link>
-                    </Route>
-                    <Route path="/pim/jobs">
-                      <Link to="/pim/jobs">Jobs</Link>
-                    </Route>
-                  </Switch>
-                </li>
-                <li className="breadcrumb-item active">
-                  <Switch>
-                    <Route path="/pim/*/create">New Item</Route>
-                    <Route
-                      path="/pim/*/:id"
-                      children={({ match }) => (
-                        <Route
-                          render={({ match: pathlessMatch }) => <span>Edit Item (#{pathlessMatch.params.id})</span>}
-                        />
-                      )}
-                    />
-                  </Switch>
-                </li>
-              </ol>
+              <div className="wrapper wrapper-content animated fadeInUp flex-grow-1">
+                <div id="app">
+
+                  <Route path="/pim/category/create" component={CreateCategoryPage} />
+                  <Route path="/pim/category/:id" component={CreateCategoryPage} />
+                  <Route path="/pim/category" component={CategoryListPage} />
+                  <Route path="/pim/attribute/create" component={CreateAttributePage} />
+                  <Route path="/pim/attribute/:id/edit" component={CreateAttributePage} />
+                  <Route path="/pim/attribute/:id" component={CreateAttributePage} />
+                  <Route path="/pim/attribute-set/create" component={CreateAttributeSetPage} />
+                  <Route path="/pim/attribute-set/:id/edit" component={CreateAttributeSetPage} />
+                  <Route path="/pim/attribute-set/:id" component={CreateAttributeSetPage} />
+                  <Route exact path="/pim/attribute-set" component={AttributeSetListPage} />
+
+                  <Route exact path="/pim/product/create" component={CreateProductPage} />
+                  <Route exact path="/pim/product/:id" component={CreateProductPage} />
+                  <Route exact path="/pim/product" component={ProductListPage} />
+                  <Route exact path="/pim/attribute">
+                    <AttributeListPage />
+                  </Route>
+
+                  <Route exact path="/pim/source/create" component={CreateInventoryPage} />
+                  <Route exact path="/pim/source/:id" component={CreateInventoryPage} />
+                  <Route exact path="/pim/source" component={InventoryListPage} />
+                  <Route exact path="/pim/brand/create" component={CreateBrandPage} />
+                  <Route exact path="/pim/brand/:id" component={CreateBrandPage} />
+                  <Route exact path="/pim/brand">
+                    <BrandListPage />
+                  </Route>
+
+                  <Route exact path="/pim/jobs/create" component={CreateJobsPage} />
+                  <Route exact path="/pim/jobs/:id" component={CreateJobsPage} />
+                  <Route exact path="/pim/jobs">
+                    <JobsListPage />
+                  </Route>
+
+                  <Route exact path="/user">
+                    <UserListPage />
+                  </Route>
+                  <Route exact path="/pim/order">
+                    <OrderListPage />
+                  </Route>
+                </div>
+              </div>
+              <Footer></Footer>
             </div>
           </div>
-          <div className="wrapper wrapper-content animated fadeInUp flex-grow-1">
-            <div id="app">
-              <Switch>
-                <Route exact path="/">
-                  <Link to="/login">ورود</Link>
-                </Route>
-                <Route path="/login">
-                  <Login />
-                </Route>
-                <Route path="/user/:id">
-                  <User />
-                </Route>
-                <Route path="/user">
-                  <Users />
-                </Route>
-                <Route path="/pim/category/create" component={CreateCategoryPage} />
-                <Route path="/pim/category/:id" component={CreateCategoryPage} />
-                <Route path="/pim/category" component={CategoryListPage} />
-                <Route path="/pim/attribute/create" component={CreateAttributePage} />
-                <Route path="/pim/attribute/:id/edit" component={CreateAttributePage} />
-                <Route path="/pim/attribute/:id" component={CreateAttributePage} />
-                <Route path="/pim/attribute-set/create" component={CreateAttributeSetPage} />
-                <Route path="/pim/attribute-set/:id" component={CreateAttributeSetPage} />
-                <Route path="/pim/attribute-set/:id/edit" component={CreateAttributeSetPage} />
-                <Route path="/pim/attribute-set" component={AttributeSetListPage} />
+          <div className="middle-box text-center loginscreen animated fadeInDown">
+            <div>
+              <div>
 
-                <Route path="/pim/product/create" component={CreateProductPage} />
-                <Route path="/pim/product/:id" component={CreateProductPage} />
-                <Route path="/pim/product" component={ProductListPage} />
-                <Route path="/pim/attribute">
-                  <AttributeListPage />
-                </Route>
 
-                  <Route path="/pim/source/create" component={CreateInventoryPage} />
-                  <Route path="/pim/source/:id" component={CreateInventoryPage} />
-                  <Route path="/pim/source" component={InventoryListPage} />
-                <Route path="/pim/brand/create" component={CreateBrandPage} />
-                <Route path="/pim/brand/:id" component={CreateBrandPage} />
-                <Route path="/pim/brand">
-                  <BrandListPage />
-                </Route>
-
-                <Route path="/pim/jobs/create" component={CreateJobsPage} />
-                <Route path="/pim/jobs/:id" component={CreateJobsPage} />
-                <Route path="/pim/jobs">
-                  <JobsListPage />
-                </Route>
-              <Route path="/pim/order">
-                  <OrderListPage />
-              </Route>
-              </Switch>
+              </div>
+              <p className="m-t">
+                <small>Back office, Baman Shop &copy; 2019</small>
+              </p>
             </div>
           </div>
-          <Footer></Footer>
-        </div>
-      </div>
+        </Fragment>
+        }
+
+      </Switch>
     </Router>
+
       </BamanContext.Provider>
   );
 };

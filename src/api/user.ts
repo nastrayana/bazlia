@@ -63,14 +63,19 @@ export const forgetPasswordRequest = ({ username }: { username: string }) => {
 
 export interface UserItem extends Data {
   key: string;
-  nameTranslations: MultiLingualText;
-  description: MultiLingualText;
-  status: ItemStatus;
+  userId: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  mobile: string;
+  roles: string[];
   updatedBy?: string;
   createdBy?: string;
   createdAt?: string;
   updatedAt?: string;
+  data?: UserItem;
 }
+
 export interface UserManagerInterface extends ItemManager<UserItem> {}
 
 export const User: UserManagerInterface = {
@@ -78,45 +83,48 @@ export const User: UserManagerInterface = {
     list: ({ page, perPage }) => {
       return instance.request({
         method: 'GET',
-        url: `/pim/user/list?page=${page}&perPage=${perPage}`,
+        url: `/user/list?page=${page}&perPage=${perPage}`,
       });
     },
     get: id => {
       return instance.request({
         method: 'GET',
-        url: `/pim/user/get?field=_id&value=${getId(id)}`,
+        url: `/user/get?field=_id&value=${getId(id)}`,
       });
     },
     create: item => {
       return instance.request({
         method: 'POST',
-        url: `/pim/user/add`,
+        url: `/user/add`,
         data: User.mapper(item),
       });
     },
     update: item => {
       return instance.request({
         method: 'POST',
-        url: `/pim/user/${getId(item._id)}/edit`,
+        url: `/user/${getId(item._id)}/edit`,
         data: User.mapper(item),
       });
     },
     delete: id => {
       return instance.request({
         method: 'POST',
-        url: `/pim/user/${getId(id)}/delete`,
+        url: `/user/${getId(id)}/delete`,
       });
     },
   },
   mapper: item => {
     return {
-      id: Convert.toStringID(item._id),
-      _id: Convert.toStringID(item._id),
-      name: Convert.toString(item.name),
-      key: Convert.toString(item.key),
-      nameTranslations: Convert.toMLText(item.nameTranslations),
-      description: Convert.toMLText(item.description),
-      status: Convert.toEnum(ItemStatus, item.status),
+      id: Convert.toStringID(item.data._id),
+      _id: Convert.toStringID(item.data._id),
+      name: Convert.toString(item.data.mobile),
+      key: Convert.toString(item.data.key),
+      userId: Convert.toString(item.data.userId),
+      firstName: Convert.toString(item.data.firstName),
+      lastName: Convert.toString(item.data.lastName),
+      mobile: Convert.toString(item.data.mobile),
+      email: Convert.toString(item.data.email),
+      roles: Convert.toArray(item.data.roles),
       updatedBy: '',
       createdBy: '',
       createdAt: '',

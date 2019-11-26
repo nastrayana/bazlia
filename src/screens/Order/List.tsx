@@ -8,6 +8,7 @@ import { Item } from '../../api/Lib/Item';
 import { AttributeSet, AttributeSetItem } from '../../api/attribute-set';
 import {useItemList} from "../../api/category";
 import {Brand} from "../../api/brand";
+import {StringCell} from "../../components/Common/DataTable/Cells";
 
 export default function OrderList(): any {
   // const response = Order.request.list({ page: 1, perPage: 5 });
@@ -57,6 +58,10 @@ export default function OrderList(): any {
       Header: 'Basket Size',
       accessor: 'basketSize',
     },
+      StringCell('Purchased On', 'purchasedOn'),
+      StringCell('Total Amount', 'totalAmount'),
+      StringCell('Basket Size', 'basketSize'),
+      StringCell('Paid Amount', 'paidAmount'),
   ];
 
   const attr = {
@@ -119,7 +124,8 @@ export default function OrderList(): any {
       {/*</button>*/}
       <hr />
       <GeneralListComponent
-          {...data} items={items.data.list }
+          {...data}  firstColumn={true}
+
       />
     </div>
   );

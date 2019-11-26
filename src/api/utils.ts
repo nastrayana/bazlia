@@ -8,7 +8,30 @@ import ImgFlagIQ16 from '../assets/images/flags/16/Iraq.png';
 import ImgFlagTR16 from '../assets/images/flags/16/Turkey.png';
 import {DataList} from "./Lib/List";
 import {Data} from "./Lib/Item";
-import {LanguagesKey} from "./datalist";
+import {Convert, LanguagesKey, MultiLingualText} from "./datalist";
+
+export interface MenuItemInterface {
+
+  name: string,
+  title: MultiLingualText,
+  icon: string,
+  path: string,
+  static: boolean,
+  link: string,
+  items: MenuItemInterface[],
+}
+
+export const MenuModel = function (item?:MenuItemInterface) {
+  item =  typeof item !== 'undefined' ? item : {} as MenuItemInterface;
+  item.name = Convert.toString(item.name);
+  item.title  = Convert.toMLText(item.title);
+  item.icon = Convert.toString(item.icon);
+  item.path = Convert.toString(item.path);
+  item.static = Convert.toBool(item.static);
+  item.link = Convert.toString(item.link);
+  item.items  = Convert.toArrayObject(MenuModel, item.items);
+  return item;
+}
 
 export const LangFlags = {
   [LanguagesKey.fa]: ImgFlagIR16,
