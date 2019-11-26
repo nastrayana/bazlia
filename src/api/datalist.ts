@@ -10,7 +10,7 @@ import { Column } from 'react-table';
 import { Data, DataItem, GetItemType, IdObject, IdString } from './Lib/Item';
 import { ResponseData, ResponseDataItem, ResponseDataList, ResponseDataResult } from './Lib/Response';
 import { PromiseDataItemResponseType, PromiseDataListResponseType, PromiseDataResultResponseType } from './Lib/Promise';
-import { DataList } from './Lib/List';
+import {DataList} from './Lib/List';
 import { Page } from './Lib/Page';
 import {MetaInterface, MetaModel, ProductAttributeInterface} from './attribute';
 
@@ -363,6 +363,50 @@ export const getList = function<T extends Data>(
   if (typeof response.data.content.data !== 'undefined' && response.data.content.data !== null) {
     if (typeof response.data.content.data.list !== 'undefined' && response.data.content.data.list !== null) {
       response.data.content.data.list.forEach(function (value, index) {
+        items.push(mapper(value));
+      });
+    }
+  }
+
+  model.data.list = items;
+
+  return model;
+};
+
+export const getOrderList = function<T extends Data>(
+  response: ResponseData<DataList<T>> | undefined,
+  mapper: (element: T) => T
+): DataList<T> {
+  const items: T[] = [];
+
+  if (typeof response === 'undefined') {
+    response = {
+      data: {
+        content: {
+          meta: MetaModel({} as any),
+        },
+      },
+    } as ResponseData<DataList<T>>;
+  }
+
+  // console.log(response);
+
+  const model: DataList<T> = {
+    data: {
+      list: items
+    },
+    // meta: {
+    //   found: response.data.content.meta.found as number,
+    //   total: response.data.content.meta.total ? response.data.content.meta.total : (0 as number),
+    //   page: response.data.content.meta.page as number,
+    //   perPage: response.data.content.meta.perPage as number,
+    // },
+    meta: MetaModel(response.data.content.meta),
+  };
+
+  if (typeof response.data.content.data !== 'undefined' && response.data.content.data !== null) {
+    if (typeof response.data.content.data.orders !== 'undefined') {
+      response.data.content.data.orders.forEach(function (value, index) {
         items.push(mapper(value));
       });
     }

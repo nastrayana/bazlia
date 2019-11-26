@@ -1,4 +1,12 @@
-import {Convert, getItem, getList, ItemStatus, MultiLingualArray, MultiLingualText} from './datalist';
+import {
+  Convert,
+  getItem,
+  getList,
+  getOrderList,
+  ItemStatus,
+  MultiLingualArray,
+  MultiLingualText
+} from './datalist';
 import instance from './index';
 import { Data, getId, ItemManager } from './Lib/Item';
 import {price} from "./product";
@@ -71,7 +79,7 @@ export const Order: OrderManagerInterface = {
     list: ({ page, perPage }) => {
       return instance.request({
         method: 'GET',
-        url: `/order/operator/orderslistview?page=${page}&perPage=${perPage}&sort=orderId&direction=1`,
+        url: `/order/operator/orderslistview?page=${page}&perPage=${perPage}&sort=id&direction=1`,
       });
     },
     get: id => {
@@ -107,7 +115,7 @@ export const Order: OrderManagerInterface = {
       return getItem<OrderItem>(response, Order.mapper);
     },
     getList: response => {
-      return getList<OrderItem>(response, Order.mapper);
+      return getOrderList<OrderItem>(response, Order.mapper);
     },
   },
 };
