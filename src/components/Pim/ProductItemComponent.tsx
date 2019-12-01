@@ -102,15 +102,15 @@ const ProductItemComponent: React.FC<ProductItemComponent> = props => {
                         Please fill the required fields. Key and Name are
                         required.
                       </p>
-                      <InputText
-                        label="Name"
-                        placeholder="Name"
-                        value={item.name}
-                        onChange={
-                          e => handleEvent(e, setItem, item, "name")
-                          // e=> setItem(setPartialState(item, "name", e.target.value))
-                        }
-                      />
+                      {/*<InputText*/}
+                      {/*  label="Name"*/}
+                      {/*  placeholder="Name"*/}
+                      {/*  value={item.name}*/}
+                      {/*  onChange={*/}
+                      {/*    e => handleEvent(e, setItem, item, "name")*/}
+                      {/*    // e=> setItem(setPartialState(item, "name", e.target.value))*/}
+                      {/*  }*/}
+                      {/*/>*/}
                       <MultiLingualTextBox
                         label="Title"
                         value={item.title}
