@@ -1,18 +1,20 @@
-import { Tab, Tabs } from 'react-bootstrap';
-import InputText from '../Input/Text';
-import { handleChange, handleEvent, TParams } from '../../api/utils';
-import MultiLingualTextBox from '../Input/MultiLingualTextBox';
-import BooleanInput from '../Input/BooleanInput';
-import { Brand, BrandItem } from '../../api/brand';
-import React, { useEffect, useState } from 'react';
-import { ItemStatus, MainComponentInterface } from '../../api/datalist';
-import {Simulate} from "react-dom/test-utils";
-const BrandItemComponent: React.FC<MainComponentInterface<BrandItem>> = props => {
+import { Tab, Tabs } from "react-bootstrap";
+import InputText from "../Input/Text";
+import { handleChange, handleEvent, TParams } from "../../api/utils";
+import MultiLingualTextBox from "../Input/MultiLingualTextBox";
+import BooleanInput from "../Input/BooleanInput";
+import { Brand, BrandItem } from "../../api/brand";
+import React, { useEffect, useState } from "react";
+import { ItemStatus, MainComponentInterface } from "../../api/datalist";
+import { Simulate } from "react-dom/test-utils";
+const BrandItemComponent: React.FC<
+  MainComponentInterface<BrandItem>
+> = props => {
   const { onChange, onSave, onError, onCancel, ...rest } = props;
   const [item, setItem] = useState(props.item);
   const [loaded, setLoaded] = useState(props.loaded);
   const [created, setCreated] = useState(props.created);
-  const [tab, setTab] = useState('basic');
+  const [tab, setTab] = useState("basic");
 
   useEffect(() => {
     setItem(props.item);
@@ -26,35 +28,46 @@ const BrandItemComponent: React.FC<MainComponentInterface<BrandItem>> = props =>
       {loaded && (
         <div className="tabs-container">
           {/*<Brands value={brands} ></Brands>*/}
-          <Tabs activeKey={tab} id={'brand'} onSelect={(k: any) => setTab(k)}>
+          <Tabs activeKey={tab} id={"brand"} onSelect={(k: any) => setTab(k)}>
             <Tab eventKey="basic" title="Basic">
               <div className="panel-body ibox-content">
                 <div className="row">
                   <div className="col-12">
                     <fieldset>
                       <h3>Details</h3>
-                      <p>Please fill the required fields. Key and Name are required.</p>
+                      <p>
+                        Please fill the required fields. Key and Name are
+                        required.
+                      </p>
+                      {/*<InputText*/}
+                      {/*  label="Name"*/}
+                      {/*  value={item.name}*/}
+                      {/*  onChange={*/}
+                      {/*    e => handleEvent(e, setItem, item, 'name')*/}
+                      {/*    // e=> setItem(setPartialState(item, "name", e.target.value))*/}
+                      {/*  }*/}
+                      {/*/>*/}
                       <InputText
-                        label="Name"
-                        value={item.name}
-                        onChange={
-                          e => handleEvent(e, setItem, item, 'name')
-                          // e=> setItem(setPartialState(item, "name", e.target.value))
-                        }
+                        value={item.key}
+                        label="Key"
+                        onChange={e => handleEvent(e, setItem, item, "key")}
                       />
-                      <InputText value={item.key} label="Key" onChange={e => handleEvent(e, setItem, item, 'key')} />
 
                       <MultiLingualTextBox
                         label="Name"
                         value={item.nameTranslations}
-                        onChange={e => handleChange(e, setItem, item, 'nameTranslations')}
+                        onChange={e =>
+                          handleChange(e, setItem, item, "nameTranslations")
+                        }
                       />
 
                       <MultiLingualTextBox
                         label="Description"
                         value={item.description}
                         textarea={false}
-                        onChange={e => handleChange(e, setItem, item, 'Description')}
+                        onChange={e =>
+                          handleChange(e, setItem, item, "description")
+                        }
                       />
 
                       <BooleanInput
@@ -62,7 +75,7 @@ const BrandItemComponent: React.FC<MainComponentInterface<BrandItem>> = props =>
                         value={item.status}
                         trueValue={ItemStatus.active as any}
                         falseValue={ItemStatus.inactive as any}
-                        onChange={e => handleChange(e, setItem, item, 'status')}
+                        onChange={e => handleChange(e, setItem, item, "status")}
                       />
                     </fieldset>
                   </div>
@@ -81,7 +94,10 @@ const BrandItemComponent: React.FC<MainComponentInterface<BrandItem>> = props =>
           <div className="panel-body no-top-border">
             {/*<hr/>*/}
 
-            <button className="btn btn-primary mr-1" onClick={e => onSave(item)}>
+            <button
+              className="btn btn-primary mr-1"
+              onClick={e => onSave(item)}
+            >
               <i className="fa fa-save"></i> <span>Save</span>
             </button>
             <button className="btn btn-default mr-1">
