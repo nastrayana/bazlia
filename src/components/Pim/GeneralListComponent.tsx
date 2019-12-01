@@ -83,8 +83,6 @@ export default function GeneralListComponent<T, C extends object>(
     selectable,
     link,
     onSelect,
-    onPageChange,
-    onPerPageChange,
     ...rest
   } = props;
   const idField = typeof props.idField !== "undefined" ? props.idField : "_id";
