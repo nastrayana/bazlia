@@ -1,7 +1,6 @@
-import { Convert, getItem, getList, ItemStatus, MultiLingualArray, MultiLingualText } from './datalist';
+import {Convert, getItem, getList, ItemStatus, MultiLingualText} from './datalist';
 import instance from './index';
-import { Data, getId, ItemManager } from './Lib/Item';
-import {CategoryItem} from "./category";
+import {Data, getId, ItemManager} from './Lib/Item';
 
 export interface BrandItem extends Data {
   key: string;
@@ -15,23 +14,28 @@ export interface BrandItem extends Data {
 }
 export const BrandModel = function (item?:BrandItem):BrandItem {
 
-  let val: BrandItem = <BrandItem>{};
-
-  item = typeof item !== 'undefined' && item ? item : val;
-
-  return {
-    id: Convert.toStringID(item._id),
-    _id: Convert.toStringID(item._id),
-    name: Convert.toString(item.name),
-    key: Convert.toString(item.key),
-    nameTranslations: Convert.toMLText(item.nameTranslations),
-    description: Convert.toMLText(item.description),
-    status: Convert.toEnum(ItemStatus, item.status),
-    updatedBy: '',
-    createdBy: '',
-    createdAt: '',
-    updatedAt: '',
+  let model: BrandItem = <BrandItem>{
+    status: ItemStatus.active
   };
+
+  item = typeof item !== 'undefined' && typeof item._id !== 'undefined' ? item : model;
+
+
+  model.status = ItemStatus.active;
+
+  model.id =  Convert.toStringID(item._id);
+  model._id =  Convert.toStringID(item._id);
+  model.name =  Convert.toString(item.name);
+  model.key =  Convert.toString(item.key);
+  model.nameTranslations =  Convert.toMLText(item.nameTranslations);
+  model.description =  Convert.toMLText(item.description);
+  model.status =  Convert.toEnum(ItemStatus, item.status);
+  model.updatedBy =  '';
+  model.createdBy =  '';
+  model.createdAt =  '';
+  model.updatedAt =  '';
+
+  return model;
 }
 export interface BrandManagerInterface extends ItemManager<BrandItem> {}
 
@@ -40,33 +44,39 @@ export const Brand: BrandManagerInterface = {
     list: ({ page, perPage }) => {
       return instance.request({
         method: 'GET',
-        url: `/pim/brand/list?page=${page}&perPage=${perPage}`,
+        url: process.env.REACT_APP_API_PIM+`/brand/list?page=${page}&perPage=${perPage}`,
       });
     },
     get: id => {
       return instance.request({
         method: 'GET',
-        url: `/pim/brand/get?field=_id&value=${getId(id)}`,
+        url: process.env.REACT_APP_API_PIM+`/brand/get?field=name&value=${getId(id)}`,
+      });
+    },
+    getById: id => {
+      return instance.request({
+        method: 'GET',
+        url: process.env.REACT_APP_API_PIM+`/brand/get?field=_id&value=${getId(id)}`,
       });
     },
     create: item => {
       return instance.request({
         method: 'POST',
-        url: `/pim/brand/add`,
+        url: process.env.REACT_APP_API_PIM+`/brand/add`,
         data: Brand.mapper(item),
       });
     },
     update: item => {
       return instance.request({
         method: 'POST',
-        url: `/pim/brand/${getId(item._id)}/edit`,
+        url: process.env.REACT_APP_API_PIM+`/brand/${getId(item._id)}/edit`,
         data: Brand.mapper(item),
       });
     },
     delete: id => {
       return instance.request({
         method: 'POST',
-        url: `/pim/brand/${getId(id)}/delete`,
+        url: process.env.REACT_APP_API_PIM+`/brand/${getId(id)}/delete`,
       });
     },
   },
@@ -77,6 +87,9 @@ export const Brand: BrandManagerInterface = {
     },
     getList: response => {
       return getList<BrandItem>(response, Brand.mapper);
+    },
+    getLink: item => {
+      return `/pim/brand/${getId(item.name)}/edit`;
     },
   },
 };
