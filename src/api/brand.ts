@@ -25,7 +25,7 @@ export const BrandModel = function (item?:BrandItem):BrandItem {
 
   model.id =  Convert.toStringID(item._id);
   model._id =  Convert.toStringID(item._id);
-  model.name =  Convert.toString(item.name);
+  model.name =  Convert.toString(item.key);
   model.key =  Convert.toString(item.key);
   model.nameTranslations =  Convert.toMLText(item.nameTranslations);
   model.description =  Convert.toMLText(item.description);
