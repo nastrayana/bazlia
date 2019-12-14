@@ -4,11 +4,21 @@ import "styles/general.scss";
 import { Link } from "react-router-dom";
 import { User, UserItem, UserManagerInterface } from "../../api/user";
 import GeneralListComponent from "../../components/Pim/GeneralListComponent";
-import { StringCell } from "../../components/Common/DataTable/Cells";
+import { reducerAll } from "../../api/utils";
+import CSVImporterModal from "../../components/Pim/CSVImporterModal";
+import {
+  BooleanCell,
+  BrandCell,
+  CategoryCell,
+  CounterCell,
+  PriceCell,
+  StatusCell,
+  StringCell
+} from "../../components/Common/DataTable/Cells";
 import { Category, useItemList } from "../../api/category";
-// import {Seller} from "../../api/User/role";
+import { Seller } from "../../api/User/seller";
 
-export default function RoleList(): any {
+export default function UserSellerList(): any {
   // const response = User.request.list({ page: 1, perPage: 5 });
 
   const columns = [
@@ -40,7 +50,7 @@ export default function RoleList(): any {
     btnDelete: false,
     iconField: "icon"
   };
-  // const { data } = useItemList(attr, Seller);
+  const { data } = useItemList(attr, Seller);
   // const [items, setItems] = useState(User.entity.getList());
   const [csvimporter, setCsvImporter] = useState(false);
 
@@ -61,19 +71,20 @@ export default function RoleList(): any {
   // }, []);
   return (
     <div className="ibox-content m-b-sm border-bottom ">
-      <h3>Role Management</h3>
+      <h3>Seller Management</h3>
       <p>Please fill the required fields. Key and Name are required.</p>
       <Link
-        to={"/user/role/create"}
+        to={"/user/seller/create"}
         className="btn btn-primary btn-mini btn-delete"
       >
         <i className="fa fa-plus"></i> Create New Seller
       </Link>{" "}
       <hr />
-      {/*<GeneralListComponent*/}
-      {/*  nameField="lastName"*/}
-      {/*  // firstColumn={true}*/}
-      {/*/>*/}
+      <GeneralListComponent
+        {...data}
+        nameField="lastName"
+        // firstColumn={true}
+      />
       {/*<GeneralListComponent*/}
       {/*  link={(id,data) => `/pim/user/${data.userId}`}*/}
       {/*  selectable={false}*/}

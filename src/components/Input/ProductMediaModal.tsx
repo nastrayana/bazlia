@@ -12,6 +12,8 @@ import {
   MultiLingualText,
   Notify
 } from "../../api/datalist";
+import { Data } from "../../api/Lib/Item";
+import { RelationInputHTMLAttributes } from "./InputHTMLAttributes";
 import {
   Attribute,
   AttributeInterface,
