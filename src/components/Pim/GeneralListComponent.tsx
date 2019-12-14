@@ -374,7 +374,7 @@ export default function GeneralListComponent<T, C extends object>(
       ...tmp
     });
     // setCriteria({...criteria, ...{page: meta.page}})
-  }, [criteria, gotoPage, meta, setPageSize]);
+  }, [gotoPage, meta, setPageSize]);
 
   useEffect(() => {
     // setPageSize(props.meta.perPage)
