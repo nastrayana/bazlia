@@ -2,644 +2,7 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="8c4b83ab-b4a5-4a1e-b006-06a15e0c4896" name="Default Changelist" comment="User login added">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/asset-manifest.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/favicon.ico" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/index.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/logo192.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/logo512.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/manifest.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/precache-manifest.795611f3dd117e1ab8f9cc995fc214f7.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/robots.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/service-worker.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/css/2.ed79b349.chunk.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/css/2.ed79b349.chunk.css.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/css/main.ec341821.chunk.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/css/main.ec341821.chunk.css.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/js/2.d7273c38.chunk.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/js/2.d7273c38.chunk.js.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/js/main.e124c98c.chunk.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/js/main.e124c98c.chunk.js.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/js/runtime-main.271ad2b3.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/js/runtime-main.271ad2b3.js.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/media/4.dd77cc9a.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/media/avatar_all.c5a509ac.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/media/fontawesome-webfont.674f50d2.eot" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/media/fontawesome-webfont.912ec66d.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/media/fontawesome-webfont.af7ae505.woff2" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/media/fontawesome-webfont.b06871f2.ttf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/media/fontawesome-webfont.fee66e71.woff" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/media/header-profile-skin-1.85efa900.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/media/header-profile-skin-2.8307c45c.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/media/header-profile-skin-3.bf471ec3.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/media/header_two.43ac7081.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/media/logo.3c24e0aa.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/media/profile.782adc2b.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/static/media/word_map.925633f6.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules.tar.xz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/00d043d784714cbe7151f5607697705d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/01e794005945a481267b628f2155f216.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/01ea503e4e4651e2cb7f445ac9d12e9c.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/021070ec095e50be9417ae6e50dfdc1e.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/022fd820510361de0697009ca486cf27.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/023046a5c42e15753a88d06a2aa6d6da.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/025d75625129d90ffeb9fe84cbbdffdb.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/05226e054259877cbd2dbe3f950f3fc5.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/05d9150c6744427204238060dea709b7.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/0680e1f777e1bf19346f4f72bfb3623c.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/06908476ce2fd72a8bd578320164cdeb.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/069e8ef596cd39e45ed0c77372931e68.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/06be4a3be9e3ee210b7c8aaea1adae71.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/0740ce7adb4581db562d75c873f85731.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/0788e214ac9555434acb4311969cda88.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/07fbfb0dc4b0d315cd5438805bd39720.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/080022373003187c4a4606394c6da029.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/08528772bd9cabf4aa8dfb07226ed21f.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/095ef5adf475f1efa04cacefa7a76805.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/0a487381956603db83f54c4bc3055748.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/0a970b078edcab6b2e4fbd86057067a0.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/0bee56e28f145b580ab745c701d9b3de.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/0ca5f7545263bd081b7193c3425d3f3e.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/0caf017cf3f52a30824533a1151280a8.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/0e64ed1e2ebfcb3990e4d0847b06dee7.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/0edcdf67bfa22c10c39c32f975770313.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/0f0711998d833a309e1d488892b28bfb.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/0f1e0ae2b841dc92b72e800711cff163.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/121583a1eee6bff23820c1a10a50a075.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/142ee9cc4d5ddb353344bc9a9f60628a.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/14c088e441d3892877bd56afd422b4a4.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/16678b68949eb7bb76c0cfd5270ff535.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/183917f0a839c8eccba0aa6202a73baf.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/186bdae07c76a4625c27b41813b012dd.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/1a1186e20630e48857c80a4931fc2010.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/1c15ef314a24c46d09dbc875c14e260a.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/1d383804f8e41c3a6b9287b61d78e1e9.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/21eeda92fd02e3947e6f666a52f05449.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/240434788502cdf9485d83ace9a3c498.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/241f2a448f4a94bbfe9f49505cd32068.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/2665f7772c338cfabab002d97d050279.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/29478273d2304d82b36566e8cb17025d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/29b21ea5179a3fa0e4e567017d8c4152.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/2b0e2752e548cb6ce52b05b46aace744.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/2b56ada8abb4be0f812f3b3e1297e75d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/2b5b10af874ddafb6fb7c80b0221b8ef.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/2ba9834a2cca375e145d0ab7d1ea5325.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/2c53fa41c2cd5773324fd99f30c9590f.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/2c8bd637b260b679a9a7c4355c88e5fa.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/2d42c5098734a08a9531f6092a9d3377.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/2df5a4c5f767f01f202bd932fc9f0d48.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/300f6ea752a4c265cf78f3b9601886b9.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/30c038a5937ddc962875d319c2cc1110.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/31798ebaf5898baf9d21d621fdd223b0.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/32074c697b3609e8e7d639d06c7a1aa8.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/32fbeedb449b1e521c61f97c9d6f2923.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/345ca04ae49503da7548ff6cc22336d1.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/3524f221eb1b98370b92184953af9d17.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/355e026ba50011fb7f01d510b2e5687c.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/366cd817ad7b76dd15cdd8fa15ba9d1a.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/3754478c379424de2e0cb48e09bd51bf.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/3b1c1359677e8f901f811f7d1fa04af5.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/3dc9e62114680e919bf89e2fb5c5a15c.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/3e14d3157e2b441fc3d915610cf2af6d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/3fde5afe1b7d027a453856b36bc3d023.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/3ffdf801f49c36775cad13a927a5c240.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/412a9c55986aa06ccb4de395bb76ba5f.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/42da9e00f87ddb6b8d1e8fba5aa6d097.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/42f7af4e16f4a26b0e26051e7d3949c6.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/44dc0e11c53e119a038bdbd4d26f1bfe.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/45df512494ae450da1bfba8c530ab6b6.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/46505100922af794df267965ba68d50c.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/47075a42b616b46bcf040cc1af2ea394.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/4769a27c5a49f077ef92ffd6e342f50d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/483f91baad7439206854e53f8de23300.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/48af49af45a8d50b272931878251fa80.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/499bfea3133512dd33682299af2f99dc.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/4aa3f266eab106060e06ea52954520a5.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/4ac61bd2c9753a66358ddeffda38383c.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/4ddab7e70ba6f33b99b17760e09c6ad9.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/4e962201240d31239db3660c52cdf3be.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/504b7a98c9ea5b44df74deba79f41b6d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/50576449a5b24b2f12a16f30944e9ec3.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/53851a51d589116a337d140d6f521242.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/53c8a1df473f80db1e3e9d21cdd8e3f9.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/5451257bc5572908de7f5741778bf423.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/563554c171eb169240d7b765762470cc.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/56a82b28ae61df86c7d4655a94f88346.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/579b785e9389b4b2d476bec340280c19.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/58663cfa57c54fcea3ccb5bcdf2d2e70.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/589691f7f2c01f468256a9fa44abec4d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/58e07d1db78e76240515ed06fb51ec4a.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/5915f5ec32e132fddc50ce6d9c9b20b2.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/594142331d3b5845fba82c2a27ff725b.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/5a1d4c5520ebc918a4536162cc7986d3.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/5a8d7960f6e815da8efee8a19decd1d2.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/5b60fad6c916d0c726c4a6f68cc514d1.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/5c24c9034c07a8b45d1ab894081907bd.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/5d6a155be02c1a52f1d53166c972b721.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/5e24c1b11a47b239a68e409e05520e5d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/5eed20e1e620015e720e0202a773cc14.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/5f83453bf79a3a19e6de91614d7a0a31.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/5f8d99acd9a329d7c9cd2eb29e2eeb0d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/6184e1ff777a9833c56ceafbf9818a38.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/6289c74c010090b492fad35c3b06d8bc.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/63270e3b88a64e9aa7bdce668ce369fb.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/64059119d5d93ee6f0d18f3cca99c289.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/640a026ffc1844397d1b5346a3bdf384.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/6549cb91686d649f5de01bed6cb48903.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/6623a497cdc45b010e5ab9f523d647c0.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/67c5b40c3619c405d0ef9b87fab8d6d2.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/686e59b89a72ac8308b53e3d9306cd91.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/68a982bdfeba3bf1eb587ddf865b0b37.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/6917ad5977f62167dc1969f7fbd8c961.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/695774c4248435e3f3db5a82acd7b041.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/698453b6ad3422fefa654eb6b7d42b27.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/69c566509ecc20d2d981cbb4acabf7f8.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/6b2d2f1aed9ad4c97cda1d57ed983dcb.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/6ca45dd315158866989be12c5df15eb4.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/6dd633f48872884a55214ee4790b45e1.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/6e2ce4a282c91ef3f312c5040c711847.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/6ff004efb7943055ddc647572f79403c.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/70359ee2841193c5f677175c9519dd37.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/708dafe9c9f6768a6184c0c7db3d730c.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/7162950214ece08ed2f0a5a38680509e.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/72b7c5db71b719bf2750e78739439e3a.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/733a0fc1e2773fcb91b61f33c1f5a943.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/766d3eedb8a119e87321de0240dab561.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/786fa41252a1e1b40674991ccc37db1a.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/78e0534eb6d0b4e9248ab7c171a4b019.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/790b6a6ea649185c9368dcd62fcf025a.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/79575994e9e73979ec07ec2a498b5481.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/796a15572d5a4beaf939afa457d94840.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/796c572d0d84685b0d912a3c49a257ed.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/7b4cc75850d44bfd3599497742f353b9.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/7bbdc43f72eb63bf216911f75363362f.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/7c4077361913f088054d4d618f9b33cd.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/7d6405997f4562ea6c752998649fef73.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/7d7f130cac3c75c49b4818af77081341.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/7f483de308450d41d308603b87949b84.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/7f9bedfd237ce18f03d076b1ceaf004c.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/8010ac42ed3eb4b2d74df7d9ef401d4a.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/807364eb8147af800ccc5bbbc6b4bece.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/827c4b7a0c367792a9d02a5c788befc2.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/849e8a31a115fdc807f69d6fe2b385bb.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/84b90183aa8c39e27418b855c8ace9b5.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/85641e8eb28c975067235b948348b283.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/8564e8cd8b687b70695afad2efe22828.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/888a46f6ff4f21be59f977710ae6e5a8.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/88e28ddead28f588befe3d8832b7c2d9.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/89d0ed06c5fcdfb81b5c1bcc72ad6f3d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/8aab2e3cba5e086c011a9df7911ce2a7.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/8b8277597ca3b74f6631e7ab53dc8e0f.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/8b9db9e6e143d4938309021de83a8356.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/8c32e11db3c7f606cd9df0fcccd17e8b.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/8ca0f7304748c5c71f739040a2037170.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/8e7cc86b1f85ceebc7cae859affbbb42.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/902d85b763c9ace97de1de75b670d3f8.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/9108a12e907f7ecb8f235872939f37fa.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/913f5c1a4e22122303d85c249f91b669.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/9166fca6354dfcfc2185cafe222bb1c1.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/918665bd8e94b4622a0ea709867033cf.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/92279621b88c90c9cd878553ae691714.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/93514f76f1dc2d298734b6521252008d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/9541e5deb7d7044274455c7362b0f9c2.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/95c89905deac7ded7d39764a299b1ac4.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/95f17f7906f79dffc371bff5d8f3290c.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/966ad47627c6e1b543901e37d71a9dd3.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/980257d356bcd1572af04297bf15a5db.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/9b530d1feaa8f0ff21662c290e5c8528.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/9bfc36aecde7d9f718fe688992c5065e.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/9c742a4974a101c4945a42ca08c31965.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/9e490e3825aa02feb723b743040d0e86.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/a102be536940a15a71cf2b001ba5c172.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/a2b31399c2add4b48851004292260979.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/a8a1436d2b82345647d6c4717efa1663.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/a8a9e3fc3457e520910c663a5315bd55.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/aa157b07a6c2a8d9b61ce9d408efa536.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/aa3334deb236be0766fc030fef6f2059.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/abb866ce6d631893ba1abc719a21afd1.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/acf0996ddda62485848d7e74392ee8c5.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/ad286fa4dec7a36b70891f57debb7000.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/adc7cddcdd4c58897cb5e13fd016d0be.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/b038f4d17eb504a90aae95d3dca63b6d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/b1400a7f362c89f34769ea2621bace9d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/b237d68cebd2c20bd8cb83c1a4678553.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/b27967ef2bb751a5c6572293cbe501e9.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/b3f92ba27161b3fed4cfa9e9189b5831.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/b4cade10d8b91dd0143e2360a2b2c9f6.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/b501ac8af2f21269d1fe5447bb582e99.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/b5e982bc61896c407d54212735a07041.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/b747519107d2779eb1209292d528e066.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/b8346f35e106bd6454f08efe7b92f7e9.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/b8719648a5e1d3007155f56730bb7b17.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/b8b312c2d3cc9cab5015896aab912976.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/bb30904228419aa7160977676784e11d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/bc17723f66638daaf4807599de1f49c7.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/bc4414487131741176b26c082bae5cc6.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/bc5e5f914665566b2df2f38bac74d19f.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/bdbda22d5d4a91572cbee50855b21832.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/bdd6757d4cb75b3f7b4555c60f7ade39.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/c1aee8a6627eb18ddcf3c764e7d711a5.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/c23cfe55b2684694f1667f42b4468227.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/c35524779d90a18155a2d5e96394a8a8.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/c40371c41467682ef3558dec25187873.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/c405352975c16de0ab3df96e0ce173f6.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/c4519442ae16712b08af965a14e20cbd.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/c592d07bf100025ec8bec4a074c18ecc.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/c9f1d866628f43a795413d3864c4deec.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/cb37d4ce57796adf3ff7fac2bee41bbb.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/cbfa6ca5b26b7d28f9a9907b1b6ad197.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/cc4a34530f655ff75e19861cc7308569.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/cc5f2d79733f73b766150aa90c211edd.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/cc71f9b4461c03b935c3e1df5e387aca.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/cdc634c9fd7aca66acaf14c58ef5c085.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/cddfa25bd8962f3014468bdf99223a50.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/ce4389f4406fc9b62c786c443079a703.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/ce7dd1620cc56fb5b96dd2f93179605f.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/cebdb6bcdba415f010e59ca299bb2ba1.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/cee38ae181b84e20ce42668a3ae39ec0.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/cf10bc15cbbfadb7a0e72d90c1c1ebf6.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/cf87b3d17d3c2a063afb3c48ab81649d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/d028d59bb9c6707e1140f415a6c68fc8.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/d1149a12dcc10f8a8f76cf56ca6b8366.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/d30583bf3bc7620339dcbdd2bd8cd830.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/d42934b84acf2f0e67fa2db961501fc7.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/d53d9a6ba59bb08d2618d5139caea7e7.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/d5bebc7a78885e05debb65fff478866d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/d7068b3a407ceed8e2bf0da23ac59fa4.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/d862b6a47b7ddf7f7f511d9b3f732336.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/dae90276618574811e9f51f31e1b8bd2.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/db4ce9e16fdc725e71148fa7dd57fe2c.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/db6bf2a4e589cbe37a38ea8637c8a74b.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/de4dd894d266f0745cf9468fd125f336.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/dff8bae4fb19373c77347dafa66c5dcc.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/e1c1eab4755bc908af4a759449b66275.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/e266f5aa7edb92633b6b857254495ee2.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/e2ab67974e856a1990d80bd278738dda.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/e31d00b55a8e3c401ac29a058a20b8fe.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/e3b0e86ab2ab778cb59d92c164f72b79.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/e4372ef1cc471b9b37d1984b6f0b0616.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/e6bf001c1784f4da362ef1dd99f20aa4.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/e706bec32578086a963fb2d6868b428b.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/e745fcd7a1685b67a52713ac59281870.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/e9df2df23459cbafe04d2898280a01c1.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/eb5849687ed98f838e5d0bdfc0ecdb1f.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/ebdf38959ffb4b184d6f5956a83b2987.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/ebe6b12fe9e6458f52603421363c4443.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/ebf5a1e6f820014140d930f1c37ed304.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/ec8cc5c23d753a5a4c4c4db1735c1207.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/ecaf95c4b9d38ac1266500bb65841172.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f00bdc2ad79e2772cb23382b2cf54630.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f0a1f948d24e2d156c6e963071c1920c.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f146564afc65093fb2f15c2f67c5755d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f1564bc19f051523d31bbb4d2620fe37.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f351d06ccbb1ede5f6a6b1b87da55906.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f3fb61126a4f3833f965bb50b038c2e7.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f45ad797ce56f796b6cfe7947da24993.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f4751564e1b770197fb34d74ccd3d3b5.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f4ca46f9800ed2cfc327c32302582d22.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f5171b8e52dc56bea43d59b82b35756d.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f6e81d96abd10b8b3e440c16ebf5d8bf.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f841f5bed4b353b888664320d8ab0e82.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f852cce6fe17621ba3ae1ff50e223197.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f9cb0d63cb093fc29bb567acbb6cd154.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/f9e1efc0e5e24bb3ab754e876d48f562.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/fa59c905a6750a305b8e7f3b3e5136eb.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/fa67f65fdac100c8fc03ee5f05aa2bee.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/fb36e2a2fde75643d3d804243db56e90.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/fcaa5b231543cfce82843d0d3e6b6941.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/babel-loader/fef9776832d348f5496698f2ff493787.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/00acc437c9751e67d96185c367e11c89ed2cd8a6.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/01490022697cb890f70cfe0dc38ede5513edeb8b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/014f4bc922f8b5ffe1a591442c2e83f9121e0f87.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/0392d7e2dc92ddf503e7da35be2bf310d3634f3a.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/04f9ed57d868ee721285511ea119b5aa5fcd91c6.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/07d55e6f71988ad4205a2608d19cbf76b4f5d120.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/08118ced3651ee9966b832097f3cfd6cbf9f762a.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/0819f2475be9844c1f3887e4c93c8238039cd1ac.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/09b12b5e046cce4112d2de70aff1458797d826bf.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/09d5cd7904b5f6937193bec92ebb505056c5887f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/0a0bec84b12db09c4e349373bf16feea6ee739ef.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/0a41988647d30e9eccb5ce56ff11b42a8e528d3f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/0a9abc48217364ae5ee8846691cabb839cc88817.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/0aebf8abe8ee51b8d7d95d045cb1301fa98fe944.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/0bbf6344a826c5873933489b4d1717c6c07aaef6.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/0c63e6828c482dc86ebd1ce898587a98b8bb9bc2.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/0e550abfb46bcbfdfb1d56b4e0f7381a993ece29.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/0ebb8a8f7dbde1d62e66539b97f2bafa46116824.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/10787b3803a1783adfd4dfee0ffb4440a20fcb6b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/127b7a0e565e267750c2dfa037d64d04bc0ca4a6.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/138461e825ad4d4c00939db91bc5d3435c6964d2.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/13db093ac272c57c3a268088f6f679d942249b13.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/14ad8634918766f3b5145106c978ed62bfb87a2e.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/14ebd101d8e52e856d8fd39bf3da667c1e9b5d54.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/159d98ea68fcc3a37765eb5647d000057e155fa2.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/15e9daae98fb3105bebee803f4a0df8a3e686d8c.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/168b724b9382534e73b4fa836578597cbf1242ca.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/17c37897b004d07baddedf61c064afc94695eb3c.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/1a1790d1d141647e29a1c06693d234a678bc4de2.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/1ad4c36c586cbe6468a672266a663ed3771bf19d.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/1c05f9261fab3bd9ca887809282617c33d88fb8d.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/1d490f411cad5a2da0b8073ecaacf4ab01872c78.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/1e844280e7acd4ad92e2955be7fcde357d705048.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/200c635beb221a48a85643724b729a96eadc5c9f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/202e9bf1d4172d00d6be12f9a8f84368fc1be753.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/205970060ef0c9cbe8f87fa317b87975e87b407e.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/20fa1fe70bedb86c8890139e18b96a5149631b42.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/217e3529fd2cc1f00975d1a2c3a425dc5478e7ab.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/21cfe1af6e3294af0480dafdae00c7e3bb520efe.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/235536c4cda606fe3b8c783b34aa59c7112a360e.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/239b6536a7f772adb2f7b707a5855fe06c212b04.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/2486175467483ddd40eaf4915ccae968e320bbdd.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/255c52cf9edacfd4982149e722a58d81c91fee21.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/26c1ac5f9e13433aef7698ddf2556d6c231f3435.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/2a868023d5a5a856ed93800b8987b7f9ce1b2a80.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/2c74e7a2ab5ce563d5229906f8cf038bdf747699.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/2d98d9aab4543126be38c8fa07096d737dd4bbf8.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/2dd945d04335ebae7a725963c647bdd164c4773a.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/2dfe7d1567fb2e07176919c4229615deaea457e2.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/2f19f1006d730e62b7335aa1c85f5d08facf42de.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/2f1e4d43b58508e21cc7b70bc138420364743074.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/2f52f3ba0abe2d7ad95ad91e2d5cd21cd707d68c.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/2fe3b3f627ce81e6e9ca515d818e7905a96b2bb2.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/300c67bcbbf7a421887f6f67e4c54f5c20739cf5.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/31375f2bc938e562d836f9918f92028755230b00.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/348aa92da5066ca17025f17d63ad584c7e00ed62.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/34a9cb8487d76dbc7dbe6adfd126acfcd3d29879.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/35643ed48eda4901c5700723f0352410fd8a3d2f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/362364829514a154edf145aa958c37597a11898e.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/378f280ed9b40228f987de3e100a4dcbde8de48b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/37b9df4fda089c0fe3e425f34750516e4437bcbb.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/3833da343d38c22e850138d359625aa9a1f67911.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/38ad16253ff7740a02f34977bad077e310a3b56b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/3955d9979726957a12aff3c2602638868f2ec73b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/39a2764bfb05babab98120e1c797e5a14d78a651.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/3a77262aefa7a1be501c91f7077b3cfbce3ae7da.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/3b8b8723144bc532bbb1a4d3d9351a74ba40214e.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/3d031c1208054488c2312adcfd9aa2e445c4d474.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/3d22232dc37f305a692d3280bfa8c00ae7ebe6bc.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/3eeca3539d775af38608be4f0dd759c03871aaf6.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/418ab71570db45c78e57308aa13f606769a806c4.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/426acdcc4cbe0678f67ddb22375869a734765b0a.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/44653501c659f75d83e0cfb9af7283f7b5d5b533.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/463838f9c5ded5dc4735526838ea41c490cc990f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/4759afe973964299f2e5f584b30d942f973516ee.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/475bf20e3f32ff7bd2acb55f77446cae3ff4f8a4.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/498a4302e5b3b81647680c8307a9d4ce8422d997.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/4bbf7756520b4cde700bd0b9a039de4209dc52e8.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/4e6f4c1d44729c79326ea797b9818b4fa4cfeee1.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/4f20a650b71788876ec1f4c6e6eaad0235b38863.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/4f6ab3e7d371ee39cb18706ebaeb3376765d753b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/4faac5cd3c66e87ed8dd68d48cdc989124768e69.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/4fb732c5856a2a804df957a3540de5b9f4b04fea.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/4fb7a4ed338e5bfc10df08815db2e4baca4230eb.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/502c87143e8439ed9086b992cf38f9f77d5f23c2.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/50f3c46c4aebd99fa9e22b406c357990eaff95db.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/51c333d3fa3977358d84e79b6c8a1c42b08b29c9.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/523ca3f00430440d7f064f4f7926e6dd188eb204.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/54170dfe8dfa72131574e9f8e29e5add07c547b9.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/54aa3f11b9f5a7722dc3f0a09dfae06f6c3170f3.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/550235eead1d8bcc82ab1387f86eb079ce95ac0b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/5505e0114df8c1c4fdee9a5f724fd82070f0ef50.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/55664aa21092f04363b467f02ff439be82a536b3.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/55b2327ef64c2ed610410a3074b2cb76f13f06f1.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/56a91e61c688616af3e7587619befc743ee45904.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/56edd0f081b14bf0d602f0139c46238b4cc7dec2.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/5754ab26192649cde3bd98aab52502e3c90c5b9d.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/58c64710b4534aa1d174dffd9de02067bf7d1406.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/5a259704f17412e50bf0713b1e91f985d0a32295.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/5ca87acf186f33f20f34298f5b7a07a729948a51.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/60ea77a90503f32b8d944fff1bca424e3d2dbd7e.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/6118f3929dfb98d1ff78909443f783ad4d4969bf.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/63e2ce4aa866b50ccfd681a6f37903af5c9150b6.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/64377b3bd49982c3b3545d7b94e380f73d871784.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/66aab389942653f1d14e01bdacae45480fe758b6.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/67422cc25fd13dacfa1d505847db515019a162e1.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/68edfd6af5e6bbeaa631e249b40561977743eb2f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/6a3f4d79fc41c664759eb96d16f5c8f89827a0d8.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/6c40f26dfa4a3d7059e499440bf5e402a78bb290.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/6c698f5b10f13409d114e9741667b18451f80b77.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/6d918760f28748f46df350bd7073a175e75724e8.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/6f2c42560b3e6be38a9f141ee2167535a7241397.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/7207324984f07763ab3bdc87b4f48c8b6199452e.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/732a6a94ec1641df476774d81d8d48fb78a32490.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/7487ebabf4f26d124504b8c928fce23ca4e3b705.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/75c57d1065fe0f9fa8e0915be5e725297a89534c.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/77ae2f90633af6a9d243726e8a7dbd58848ddaad.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/7842cb164f5f94965a5c704e6e399d180ae3c760.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/78512b14db6a38fe56306494166abb1c22e72b21.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/7855c69d7e6e695e0cea059eba37715dfc504ba0.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/7c87a83b8aa431d2efbaf915ff00cdb5de664ac3.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/7d5ea440c356e9cfa4eb93da1449c08b451411c5.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/7d79f5d6ba127e994d00c0f3eec4d80045ad81d5.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/7e43d65b0c3f2cce43a777b9ab155ff611820632.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/80b7fdde5711434e4b321746987666789067c200.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/81b7e302ea06260cc3bc92b09eaf1c27de93b2d9.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/820e498eff25882d2f574bee06cbe86dc8caa05b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/85abcb0c70fb4351ca91138391c0ba8a825b706b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/874ff0b12f6c3cb686a4655dd1b6a5b8c9005b24.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/882d852f5f1afe08f6e4d8ffac414dba88be5a3e.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/89b15d3a9a2d1cb7fe2ad3d39015aa5d07e613a0.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/8a53edfa95763cf34e3b35e3486beed53bee433f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/8b740b24416d833c3fc4f5747afa59bfa9ac68a3.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/8e0652b52b28c51772b42d3eeaff6a0ca92b7476.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/8e482ed2df6f6ab63e744e15a80f17280d18ec9c.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/8ef76e010ce44a64025ab553b8029d975301672f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/8f79cb164efb6e0c79e9150257fc6567b678a84b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/91492a7ac0932bb156eb77e03f35ad8a729d274d.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/9199508e3152fb30d4c4c435dcde327911be588f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/91a44f441bcf5cbe1125273ad888beaac88bff04.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/92fa959e1b48a6ebe6d063197ec985eec8d2f4bf.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/93530d82b0543efdaf20f89292c245f3b9c4564c.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/9380168e2fcf6dfc6355b4c993436ea10cffc369.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/94592b5818474cf98e0952225b792bcd38a7c1bf.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/959b5d12f14f6fc4d96327c27cc10f8256431d77.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/974ae5719919af9a67e00aa2bb07d65ce8432c78.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/989a90f1c9fd223e059f55b192ec0bc450281ed9.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/9a8c84345a5823b5734b2b977828dda890f4c423.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/9b98c5add4f73e53a70435400fade9b5480e8bdc.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/9c00830d6ef4216095a9c380a5849bc718ba7b75.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/9d4df779d0b7e397b8161897e8a51773b9b5b054.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/9e99c7b06173f1f8e273eb773aa27422558843ba.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/9e9bfada45b047d311ed2de2cad5a11342ff230e.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/a04faad3e7e217c2109e7ad770ded7931f99c5de.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/a092d19ea7d219e8e639a9f5a70c75cdc38f2c4a.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/a144d2f9b880accd9ac0a0858ae35f73fcfb69cc.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/a16168192f560e3a4df187345c55a4e66dd8c22b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/a41954027e191ee148f776f85a510ee28dc70ba7.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/a4dc223b6fdc4fbec436e635bb416715a181e22a.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/a5877a8938c903da5b180a79ccbc689737274282.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/a7472c9ac6709e10a5bb2728e80b9b9e8757e51d.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/a8460bf2a289d38851762d8673eb8c87bca25f0c.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/a9bdd4840b0474322e16483a714d596c75ca6e03.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/aaad42f56550b5c906589061e07d4c433a852ca3.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/aba43935c59b63eeb97e827760f52bc86bcfd22f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ad210c2f89c1ea8e8a87397c2c21ff90a648f0b6.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/b0ee20436e31d8b4424ae557a32e1413e70bbeb1.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/b212a80f9ae4f312df05ddbe57aed74a6e056c4f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/b2c147cc840726e96ba061f4cad28b88f2e7ab9d.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/b34a314303298349999840befe371e9d07bb2738.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/b3cd3499170f7fbfeae646b74d6b6898f62cb896.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/b3fc790283747469c5a83121de2947478a698a4a.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/b6955f88301e86186f7837dafcf3e9e13e4cda22.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/b698a6d517eca873ff1d1e66920ac66922d89017.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/b79a1146c003018b78bd140c3103c166a4f88a76.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/b7fdfec761e44757321cef3057f92e9ac16c6f0d.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ba1108a9e5e5f884bf8a19173d8f9d388edccc10.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ba32fed48d988a2229e21d60ccee9a2ac4f7f35a.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ba3b151cd1161036a0a8f9f053c10c47333f0203.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/bc2070dc956f3e00b75c8ddb8cc6d62268977530.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/bc60e373a06b07047c7ea298170a06868e451c36.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/bcc09e2502fbb532bbcfdad7eec30aed51de108a.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/bcd12b5609ad6600ff9734646fa323c7ca0df19c.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/bdab0f7fedc50be9792db9fc86802d68462042d1.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/be16db7ddf8ff2dbd71fc21b7dd575dfa086ae0a.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/c0216ef96961287971cee504b8b713a6514c7eb6.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/c0725ced2273b529df30a784ce519d0eaed79b4f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/c07efd1974a54a99242b59be389e27b720de8c7c.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/c0a6ce85fea31fb0e23b031135385be5e4231317.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/c185b547c8b4590c419715f7ee7b4fb01892336d.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/c1bfeb9e6da37788b66d29c44214fab84028027a.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/c2fe95f70967e883066d8e0f26bb6b36251f6be7.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/c36c1edcdbdf55b2f42f5e86317aeba71d6e2c9b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/c64263d0cf93df641a0a7d8d99bdfe139f9c4d5b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/c7694a7d65dc9da803fc3ffc36ad5955c044cc9d.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/c95549738abc79bb7292eef2c145ccd0cced27f9.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/c9b004876307984d586cc44e45179bad650b6c22.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/c9f85ceed5e8be853734cfcc2ea45d99af590a73.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ca59422f16900abf24195b3beb1cd6847362765f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/cb55423f37d76267038cae1efd93ff19aee0f99e.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/cc265f8e3fd7c2d83b57fa8446add3899571b330.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ccc17ba712715ff49cc28ecd8b42bbe5f6417726.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/cceb215efeceff20887b269e1ed06652df4c291e.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/cd17ed52c2ff0916b9691ec4080ceef96b8f20ca.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/cd2d70c3965a12d391d7d5b6bc92a5801598255f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/cd7f539c10a6fcc8173e95791220429126cca0b6.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/cdb1a1410d211f10bf55c989c42e5203df3dbc20.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/cdeb6f68fcc33c23a527324fc3e52961747cf36d.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ce1ad09777e2c9f99ce546239bd58bb07543ba98.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ce33f526d9cb45ba23670315785ec555836bc472.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d01ac4629d2478f2f7d3da5d7ab71917491d5c24.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d0476d815333b6aeb4ef33fd7a05280fc9052a08.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d06bf7f9dbafcc9fd6dfa939415881d44f52896c.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d0cf9341b6bc8cac2f855caa96a9f0b29696956c.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d0d4a164c5d5af77ab496ad242cb5c3c47a298d4.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d31b0c0962b7f9e680e60410a4d3db6aa64c0917.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d33e5bd602712e8700382f6ffa8e8c25d5ff6772.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d354d156ca6d6bd168382ccc5b7bffcd28967929.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d4f7b1b10b3b52d06aacab3a1bc25dfaeffab61f.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d55049034f92fc357d86269b10efb175303d6173.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d6807c9d7c4630745b1b5cd3618f5c063e8a68b2.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d6b9ddf9e85e5ecd988fab3bf584b859249c6975.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d6f5928df6406c8975f2f8cb900f810ac76b6f81.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d7d1ff5dda48d3c9dfa9b32e17f92b5ebd666a43.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d8d264a4d205440c4948babd91e7b2305513c2a3.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d8fc833009aec4b11773222244db203523838a7b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/d9c74b0f33ab613de609a16c298bc270b0ae6a04.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/dae197d965f00a000fbc6f940bc13ae39003895a.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/db0e507549e714606d552486f162e534974d1bc4.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/dd29f084f8a3c6f7457abb75881628d702d88535.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/dd4e4838fa73b3d0bbf04ba2f0caee010524836b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/dd529412d71a4f6224702c508d135c8e5a8ec2d5.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/e1927c725a6ff193b3bc96d8727b778f0647cd94.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/e47af7aefff8040bd80449ebd50bba75040b4343.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/e54459414cca4a98d8e0209b348dda12a184f5f8.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/e5b4004490a8a709a1cd1af7b9cf757b8974e078.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/e7b699da81b06ebfc8ca141b75fc1453076327e7.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/e7bf476503b408374fbaabdcd4cd9f83e1659dcf.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/e80fa9bf405d87a9674b8bbfcaf7900641d358b1.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/e9654955a272be23de5aee875cf8754ae286fa52.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/e969abe654b4e22b6f1fcdfae8261c653de0abd1.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ea54f846489251670f63441b7e4acdef7572629b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/eaaecbad6b0abf784944b60718ef1bacb7df3d6e.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/eb71292694ba4c2f7e76b3a2044d43e9ae9914cb.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ebe955c9d04a8e264fbcfaacd70aad1562bb97a1.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ebf59cb908c54d0e2a8c3e534538d8bc6aafb6cc.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ec8b3e01316874c8fe44bc8fc453b557b10ad3f3.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ecd2f50e8bf6041a9996b3b06438dcddf3aac845.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ed5111b646e21831182a55b4b766d30717bd3a0b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/eeceadf8f3d7a6e8ce5b2368e682b87294107540.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/eed145aa3d5fa002b0ffe7e59f145c4e84ef16ba.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ef004630e1447de9a27d7f68574fb8f1707ee602.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/efda492b721ac2c6bfd47864c0c689d7ac5b9c5e.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/f1d6252fb265b596f1a6232be0643c657ad4ea03.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/f2ec6e99ece573ebe6a13bbffdf32753ec57ea03.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/f3a99691333655b5f6c52a64e23e457886c261a6.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/f4a574bcf2dfe875ff8fb4e0008c13ff75e81cfc.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/f6be15a3404f1f6234de9a4342a26fe239bea30b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/f733a512610a575b1f8664766de8e9dae363cdf1.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/f86fdb41e24bfd4b45cba823bef4f984d8a1ed3b.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/f87b81d1d69fc1240be686d32068597318d3afe9.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/fb4985e844a4c904a438a702aa179cc2e2bc5349.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/fb5bf9fb305d875a1a7ee2611c4a8df42718e5be.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/fd2f5d28700edfa8c6ea59c16ed03a6f7083e93c.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/fe15d4a4114bfc758b8fdcce25d05cf9594649dc.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/eslint-loader/ff4fc5f028410825b592b05024c6faff85b57fb2.json.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/.cache/terser-webpack-plugin/index-v5/9b/b3/87c719339996406c131b9555aa8ecee7f0c24f8d5979cebf98034a01ac7e" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/@babel/helper-explode-assignable-expression/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/@babel/helper-explode-assignable-expression/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/@babel/helper-module-transforms/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/@babel/helper-module-transforms/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/@babel/plugin-transform-react-constant-elements/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/@babel/plugin-transform-react-constant-elements/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/abbrev/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/abbrev/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/any-observable/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/any-observable/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/autoprefixer/node_modules/supports-color/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/autoprefixer/node_modules/supports-color/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/browserify-des/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/browserify-des/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/bser/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/bser/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/chardet/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/chardet/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/ci-info/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/ci-info/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/coa/node_modules/supports-color/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/coa/node_modules/supports-color/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/convert-source-map/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/convert-source-map/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/csso/node_modules/source-map/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/csso/node_modules/source-map/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/default-gateway/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/default-gateway/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/eslint-plugin-import/node_modules/debug/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/eslint-plugin-import/node_modules/debug/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/eslint-plugin-import/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/eslint-plugin-import/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/eslint/node_modules/import-fresh/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/eslint/node_modules/import-fresh/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/eslint/node_modules/semver/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/eslint/node_modules/semver/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/esutils/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/esutils/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/exenv/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/exenv/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/extend-shallow/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/extend-shallow/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/extglob/node_modules/extend-shallow/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/extglob/node_modules/extend-shallow/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/form-data/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/form-data/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/function-bind/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/function-bind/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/gzip-size/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/gzip-size/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/http-errors/node_modules/inherits/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/http-errors/node_modules/inherits/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/http-proxy-middleware/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/http-proxy-middleware/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/husky/node_modules/get-stdin/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/husky/node_modules/get-stdin/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/husky/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/husky/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/is-path-inside/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/is-path-inside/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/is-promise/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/is-promise/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/isstream/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/isstream/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/jest-snapshot/node_modules/supports-color/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/jest-snapshot/node_modules/supports-color/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/jest-watch-typeahead/node_modules/supports-color/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/jest-watch-typeahead/node_modules/supports-color/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/jest-worker/node_modules/supports-color/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/jest-worker/node_modules/supports-color/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/jquery/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/jquery/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/lodash.template/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/lodash.template/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/log-symbols/node_modules/supports-color/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/log-symbols/node_modules/supports-color/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/nanomatch/node_modules/kind-of/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/nanomatch/node_modules/kind-of/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/nwsapi/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/nwsapi/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/os-tmpdir/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/os-tmpdir/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/p-finally/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/p-finally/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/parent-module/node_modules/callsites/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/parent-module/node_modules/callsites/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/pascalcase/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/pascalcase/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/portfinder/node_modules/ms/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/portfinder/node_modules/ms/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/postcss-calc/node_modules/cssesc/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/postcss-calc/node_modules/cssesc/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/pumpify/node_modules/pump/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/pumpify/node_modules/pump/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/query-string/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/query-string/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/react-dev-utils/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/react-dev-utils/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/require-main-filename/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/require-main-filename/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/rsvp/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/rsvp/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/send/node_modules/mime/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/send/node_modules/mime/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/serve-index/node_modules/http-errors/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/serve-index/node_modules/http-errors/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/source-list-map/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/source-list-map/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/spdx-correct/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/spdx-correct/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/to-arraybuffer/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/to-arraybuffer/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/unicode-match-property-value-ecmascript/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/unicode-match-property-value-ecmascript/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/url-loader/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/url-loader/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/v8-compile-cache/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/v8-compile-cache/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/vm-browserify/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/vm-browserify/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/wide-align/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/wide-align/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/workbox-navigation-preload/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/workbox-navigation-preload/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/xmlchars/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/xmlchars/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/node_modules/xregexp/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/xregexp/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/Lib/Hooks/useItem.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Lib/Hooks/useItem.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/product.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/product.ts" afterDir="false" />
     </list>
     <ignored path="$PROJECT_DIR$/node_modules/" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
@@ -718,14 +81,35 @@
           </provider>
         </entry>
       </file>
-      <file pinned="false" current-in-tab="true">
+      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/src/api/Lib/Hooks/useItemList.ts">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="370">
-              <caret line="47" column="32" selection-start-line="47" selection-start-column="32" selection-end-line="47" selection-end-column="32" />
+            <state relative-caret-position="191">
+              <caret line="33" column="38" selection-start-line="33" selection-start-column="38" selection-end-line="33" selection-end-column="38" />
               <folding>
                 <element signature="e#0#50#0" expanded="true" />
               </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/api/Lib/Item.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="288">
+              <caret line="43" lean-forward="true" selection-start-line="43" selection-end-line="43" />
+              <folding>
+                <element signature="e#0#42#0" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/src/api/product.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="273">
+              <caret line="136" lean-forward="true" selection-start-line="136" selection-end-line="136" />
             </state>
           </provider>
         </entry>
@@ -762,7 +146,6 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>onDeleteVariation</find>
       <find>REACT_APP_API_Inventory+`/inventory/</find>
       <find>variations</find>
       <find>seller.sources.export</find>
@@ -792,6 +175,7 @@
       <find>getGeneralId</find>
       <find>getList</find>
       <find>debu</find>
+      <find>debugger</find>
     </findStrings>
     <replaceStrings>
       <replace>./src/.env</replace>
@@ -835,7 +219,6 @@
   <component name="IdeDocumentHistory">
     <option name="CHANGED_PATHS">
       <list>
-        <option value="$PROJECT_DIR$/src/components/Common/Header.tsx" />
         <option value="$PROJECT_DIR$/src/components/Input/MultiLingualOption.tsx" />
         <option value="$PROJECT_DIR$/src/components/Pim/SellerItemCreateComponent.tsx" />
         <option value="$PROJECT_DIR$/src/screens/User/SellerCreate.tsx" />
@@ -886,6 +269,7 @@
         <option value="$PROJECT_DIR$/src/components/Pim/CategoryItemComponent.tsx" />
         <option value="$PROJECT_DIR$/src/api/Lib/Hooks/useItem.ts" />
         <option value="$PROJECT_DIR$/src/api/Lib/Hooks/useItemList.ts" />
+        <option value="$PROJECT_DIR$/src/api/product.ts" />
       </list>
     </option>
   </component>
@@ -896,17 +280,6 @@
   <component name="JiraServerManager">
     <selected>-1</selected>
     <servers />
-  </component>
-  <component name="ProjectConfigurationFiles">
-    <option name="files">
-      <list>
-        <option value="$PROJECT_DIR$/.idea/backoffic-react.iml" />
-        <option value="$PROJECT_DIR$/.idea/misc.xml" />
-        <option value="$PROJECT_DIR$/.idea/modules.xml" />
-        <option value="$PROJECT_DIR$/.idea/vcs.xml" />
-        <option value="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" />
-      </list>
-    </option>
   </component>
   <component name="ProjectFrameBounds" extendedState="6">
     <option name="x" value="1920" />
@@ -925,11 +298,6 @@
             <path>
               <item name="backoffic-react" type="b2602c69:ProjectViewProjectNode" />
               <item name="backoffic-react" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="backoffic-react" type="b2602c69:ProjectViewProjectNode" />
-              <item name="backoffic-react" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
             </path>
           </expand>
           <select />
@@ -1015,7 +383,7 @@
       <workItem from="1575190382386" duration="105797000" />
       <workItem from="1575902281570" duration="9924000" />
       <workItem from="1576314032488" duration="6444000" />
-      <workItem from="1576322160605" duration="1006000" />
+      <workItem from="1576322160605" duration="1758000" />
     </task>
     <task id="LOCAL-00001" summary="User login added">
       <created>1574757222355</created>
@@ -1199,26 +567,33 @@
       <option name="project" value="LOCAL" />
       <updated>1576315613654</updated>
     </task>
-    <option name="localTasksCounter" value="27" />
+    <task id="LOCAL-00027" summary="Fix debugger removed from the useItem and useListItem hooks">
+      <created>1576324566979</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1576324566979</updated>
+    </task>
+    <option name="localTasksCounter" value="28" />
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="258352000" />
+    <option name="totallyTimeSpent" value="259104000" />
   </component>
   <component name="ToolWindowManager">
-    <frame x="1920" y="0" width="1920" height="1080" extended-state="6" />
+    <frame x="1968" y="28" width="1872" height="1052" extended-state="6" />
     <editor active="true" />
     <layout>
       <window_info id="Favorites" order="0" side_tool="true" />
       <window_info id="npm" order="1" side_tool="true" />
-      <window_info content_ui="combo" id="Project" order="2" sideWeight="0.4633782" visible="true" weight="0.21550801" />
-      <window_info id="Structure" order="3" sideWeight="0.5366218" side_tool="true" visible="true" weight="0.21550801" />
+      <window_info active="true" content_ui="combo" id="Project" order="2" sideWeight="0.46333852" visible="true" weight="0.2211855" />
+      <window_info id="Structure" order="3" sideWeight="0.53666145" side_tool="true" visible="true" weight="0.2211855" />
       <window_info anchor="bottom" id="Docker" order="0" weight="0.22645503" />
       <window_info anchor="bottom" id="JIRA" order="1" />
       <window_info anchor="bottom" id="Database Changes" order="2" />
       <window_info anchor="bottom" id="Event Log" order="3" sideWeight="0.50054586" side_tool="true" weight="0.3293348" />
       <window_info anchor="bottom" id="Version Control" order="4" sideWeight="0.49945354" weight="0.32910052" />
-      <window_info active="true" anchor="bottom" id="Terminal" order="5" sideWeight="0.4989071" visible="true" weight="0.2920635" />
+      <window_info anchor="bottom" id="Terminal" order="5" sideWeight="0.4989071" visible="true" weight="0.30098146" />
       <window_info anchor="bottom" id="Message" order="6" />
       <window_info anchor="bottom" id="TypeScript" order="7" sideWeight="0.49945414" weight="0.3293348" />
       <window_info anchor="bottom" id="Find" order="8" weight="0.32883316" />
@@ -1276,7 +651,8 @@
     <MESSAGE value="Criteria has removed" />
     <MESSAGE value="Fix Rerender issue has resolved" />
     <MESSAGE value="Fix getList removed from dependencies" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fix getList removed from dependencies" />
+    <MESSAGE value="Fix debugger removed from the useItem and useListItem hooks" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix debugger removed from the useItem and useListItem hooks" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -1290,16 +666,6 @@
     </breakpoint-manager>
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/src/components/Pim/CreateSellerItemComponent.tsx">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="270">
-          <caret line="60" column="34" lean-forward="true" selection-start-line="60" selection-start-column="34" selection-end-line="60" selection-end-column="34" />
-          <folding>
-            <element signature="e#0#44#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/src/screens/User/SellerEdit.tsx">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="330">
@@ -1502,16 +868,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/Lib/Item.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="480">
-          <caret line="48" column="57" selection-start-line="48" selection-start-column="57" selection-end-line="48" selection-end-column="57" />
-          <folding>
-            <element signature="e#0#42#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/src/api/Product/variation.ts">
       <provider selected="true" editor-type-id="text-editor">
         <state>
@@ -1705,11 +1061,28 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/src/api/Lib/Hooks/useItemList.ts">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="370">
-          <caret line="47" column="32" selection-start-line="47" selection-start-column="32" selection-end-line="47" selection-end-column="32" />
+        <state relative-caret-position="191">
+          <caret line="33" column="38" selection-start-line="33" selection-start-column="38" selection-end-line="33" selection-end-column="38" />
           <folding>
             <element signature="e#0#50#0" expanded="true" />
           </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/Lib/Item.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="288">
+          <caret line="43" lean-forward="true" selection-start-line="43" selection-end-line="43" />
+          <folding>
+            <element signature="e#0#42#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/product.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="273">
+          <caret line="136" lean-forward="true" selection-start-line="136" selection-end-line="136" />
         </state>
       </provider>
     </entry>

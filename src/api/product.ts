@@ -129,7 +129,7 @@ export function ProductModel(item: ProductItem): ProductItem {
     model.primaryCategory = Convert.toString(item.primaryCategory);
   }
 
-  if (typeof item.secondaryCategory === "object" && item.secondaryCategory) {
+  if (typeof item.secondaryCategory === "object" && item.secondaryCategory && item.secondaryCategory.id) {
     model.secondaryCategory = Convert.toString(
       getId(item.secondaryCategory._id)
     );
