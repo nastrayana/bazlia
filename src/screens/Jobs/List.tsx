@@ -107,7 +107,7 @@ export default function JobsList(): any {
       }, 5000);
       return () => clearInterval(interval);
     }
-  }, [timer, loaded, reload]);
+  }, [timer, loaded]);
 
   return (
     <div className="ibox-content m-b-sm border-bottom ">

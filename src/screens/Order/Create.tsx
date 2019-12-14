@@ -37,7 +37,7 @@ export default function CreateOrder({ match }: PageComponentProps) {
 
   useEffect(() => {
     Manager.Get(match.params.id);
-  }, [Manager, match]);
+  }, [match]);
 
   const [redirect, setRedirect] = useState("");
   useEffect(() => {
@@ -46,7 +46,7 @@ export default function CreateOrder({ match }: PageComponentProps) {
       setRedirect(`/pim/order/${id}`);
       console.log(created);
     }
-  }, [created, item, loaded]);
+  }, [item]);
 
   return (
     <Fragment>

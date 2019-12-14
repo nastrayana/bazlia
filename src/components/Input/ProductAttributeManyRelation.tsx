@@ -68,7 +68,7 @@ const ProductAttributeManyRelation: React.FC<
 
   useEffect(() => {
     onChange(item);
-  }, [item, onChange]);
+  }, [item]);
 
   // useEffect(() => {
   //   setValue(props.value)

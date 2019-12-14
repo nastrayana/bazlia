@@ -82,7 +82,7 @@ const CSVImporterModal: React.FC<CSVImporterModalSingleInterface> = props => {
     //   // ... perform after upload is successful operation
     // });
     // setImages(fl);
-  }, [csvType]);
+  }, []);
   const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });
 
   useEffect(() => {

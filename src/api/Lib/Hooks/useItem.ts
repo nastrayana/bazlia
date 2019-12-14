@@ -1,14 +1,12 @@
-import { Data, DataItem, getId, Item, ItemManager } from "../Item";
-import { match } from "react-router";
-import { useEffect, useState } from "react";
-import { MainComponentInterface } from "../../datalist";
-import { getIdFromUrl } from "../../category";
+import {Data, DataItem, getId, Item, ItemManager} from "../Item";
+import {match} from "react-router";
+import {useEffect, useState} from "react";
+import {MainComponentInterface} from "../../datalist";
+import {getIdFromUrl} from "../../category";
 
-export const useItem = function<T extends Data>(
-  entity: ItemManager<T>,
-  param?: string | match<{ id: string }>,
-  getById: boolean = false
-) {
+
+export const useItem = function<T extends Data>(entity:ItemManager<T>, param?: string | match<{ id: string }>, getById:boolean = false) {
+
   const [id, setId] = useState(getIdFromUrl(param));
 
   const [created, setCreated] = useState(id !== null);
@@ -19,9 +17,9 @@ export const useItem = function<T extends Data>(
 
   const [errors, setErrors] = useState();
 
-  const [redirect, setRedirect] = useState("");
+  const [redirect, setRedirect] = useState('');
 
-  localStorage.clear();
+  // localStorage.clear()
 
   // const setCache = function<T extends Data>(item: DataItem<T>){
   //   localStorage.setItem(item.data.id as string, JSON.stringify( item) );
@@ -29,39 +27,41 @@ export const useItem = function<T extends Data>(
   // }
 
   // const Manager = new Item<T>(entity, setErrors, setLoaded, loaded, setItem, created, setCreated);
-  const Manager = new Item<T>(
-    entity,
-    setErrors,
-    setLoaded,
-    loaded,
-    setItem,
-    created,
-    setCreated
-  );
+  const Manager = new Item<T>(entity, setErrors, setLoaded, loaded, setItem, created, setCreated);
 
-  const getCache = function(id: string) {
-    let str = localStorage.getItem(id);
-    return str ? JSON.parse(str) : false;
-  };
+
+  const getCache = function(id:string){
+    let str =  localStorage.getItem(id);
+    return str ? JSON.parse( str ) : false;
+  }
 
   useEffect(() => {
     if (!loaded) {
-      if (id) {
+      if(id){
+
         let cached = getCache(id);
 
-        if (!getById && cached) {
+        if(!getById && cached){
+
           setItem(cached);
-        } else {
-          if (getById) {
+
+        }else{
+
+          if(getById){
+            debugger;
+
             Manager.GetById(id);
-          } else {
+
+          }else{
+            debugger;
             Manager.Get(id);
           }
+
         }
       }
       setLoaded(true);
     }
-  }, [param, id, loaded, getById, Manager]);
+  }, [param, id]);
 
   // useEffect(() => {
   //   if (!loaded) {
@@ -76,33 +76,43 @@ export const useItem = function<T extends Data>(
   // }, [id]);
 
   useEffect(() => {
-    if (getIdFromUrl(param) && !created) {
+
+    if(getIdFromUrl(param) && !created){
+
       setLoaded(false);
       setId(getIdFromUrl(param));
+
     }
 
-    if (!getIdFromUrl(param) && created) {
+    if(!getIdFromUrl(param) && created){
+
       setLoaded(false);
       setId(getIdFromUrl(param));
+
     }
-  }, [created, param]);
+
+  }, [param]);
 
   useEffect(() => {
     if (loaded && !created && getId(item.data.id)) {
       setRedirect(entity.entity.getLink(item.data));
     }
-  }, [created, entity.entity, item, loaded]);
+  }, [item]);
+
 
   const save = function<T>(e: any) {
     setLoaded(true);
   };
 
-  const onSave = (item: T | any) => {
-    if (!created) {
+  const onSave = (item: T|any) => {
+    if(!created){
+
       Manager.Create(item as T);
-    } else {
+    }else{
+
       console.log(item);
       Manager.Update(item as T);
+
     }
   };
   const onCancel = (item: T) => {};
@@ -117,23 +127,8 @@ export const useItem = function<T extends Data>(
     onError,
     errors,
     loaded,
-    created
+    created,
   };
 
-  return {
-    item,
-    setItem,
-    setLoaded,
-    setId,
-    loaded,
-    onChange,
-    errors,
-    setErrors,
-    created,
-    setCreated,
-    save,
-    redirect,
-    Manager,
-    data
-  };
+  return { item, setItem, setLoaded, setId, loaded, onChange, errors, setErrors, created, setCreated, save, redirect, Manager, data };
 };

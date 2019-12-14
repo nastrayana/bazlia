@@ -50,8 +50,8 @@ const Relation: React.FC<InputRelationProps> = props => {
   // }, [props.value]);
   useEffect(() => {
     setLoaded(false);
-    setId(props.value);
-  }, [props.value, setId, setLoaded]);
+    setId(props.value)
+  }, [props.value]);
   return (
     <div
       className={classNameAttr}

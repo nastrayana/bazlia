@@ -56,8 +56,8 @@ const ProductInventoryComponent: React.FC<ProductVariationProps> = props => {
   const [showModal, setShowModal] = useState(false);
 
   useEffect(() => {
-    setId(props.categoryId as string);
-  }, [props.categoryId, setId]);
+    setId(props.categoryId as string)
+  },[props.categoryId])
   // useEffect(()=>{
   //   setId(value.id as string)
   //   onChange(value)

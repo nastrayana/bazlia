@@ -46,6 +46,7 @@ export const useItemList = function<
   const getList = function() {
     console.log(!loaded, lazyLoaded);
     if (!loaded && lazyLoaded) {
+        debugger;
       Manager.List(
         {
           page: page,

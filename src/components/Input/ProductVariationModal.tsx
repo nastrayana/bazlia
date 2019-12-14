@@ -1,12 +1,9 @@
-import React, { InputHTMLAttributes, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Convert,
-  LanguagesKey,
   ModalSingleSelectListInterface,
   MultiLingualText
 } from "../../api/datalist";
-import { Data } from "../../api/Lib/Item";
-import { RelationInputHTMLAttributes } from "./InputHTMLAttributes";
 import {
   Attribute,
   AttributeInterface,
@@ -149,8 +146,8 @@ const ProductVariationModal: React.FC<ProductVariationProps> = props => {
   }, [props.show]);
 
   useEffect(() => {
-    setId(props.categoryId as string);
-  }, [props.categoryId, setId]);
+    setId(props.categoryId as string)
+  },[props.categoryId])
 
   // useEffect(()=>{
   //     model = props.value

@@ -60,7 +60,8 @@ const ProductAttributesComponent: React.FC<
     let values: AttributeInterface[] = item.data.attributes.filter(filter);
 
     setValue(AttributeObjectModel(props.value, values));
-  }, [filter, item, props.value]);
+
+    },[item])
 
   useEffect(() => {
     // setValue(item.data.attributes)
@@ -68,12 +69,14 @@ const ProductAttributesComponent: React.FC<
     if (loaded) {
       onChange(Object.values(value));
     }
-  }, [loaded, onChange, value]);
+    },[value])
+
+
 
   useEffect(() => {
     setLoaded(false);
-    setId(props.categoryId);
-  }, [props.categoryId, setId, setLoaded]);
+          setId(props.categoryId)
+      },[props.categoryId])
 
   return (
     <>

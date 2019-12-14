@@ -1,0 +1,20 @@
+{
+  "files": {
+    "main.css": "/static/css/main.ec341821.chunk.css",
+    "main.js": "/static/js/main.e124c98c.chunk.js",
+    "main.js.map": "/static/js/main.e124c98c.chunk.js.map",
+    "runtime-main.js": "/static/js/runtime-main.271ad2b3.js",
+    "runtime-main.js.map": "/static/js/runtime-main.271ad2b3.js.map",
+    "static/css/2.ed79b349.chunk.css": "/static/css/2.ed79b349.chunk.css",
+    "static/js/2.d7273c38.chunk.js": "/static/js/2.d7273c38.chunk.js",
+    "static/js/2.d7273c38.chunk.js.map": "/static/js/2.d7273c38.chunk.js.map",
+    "index.html": "/index.html",
+    "precache-manifest.795611f3dd117e1ab8f9cc995fc214f7.js": "/precache-manifest.795611f3dd117e1ab8f9cc995fc214f7.js",
+    "service-worker.js": "/service-worker.js",
+    "static/css/2.ed79b349.chunk.css.map": "/static/css/2.ed79b349.chunk.css.map",
+    "static/css/main.ec341821.chunk.css.map": "/static/css/main.ec341821.chunk.css.map",
+    "static/media/inspinia.scss": "/static/media/word_map.925633f6.png",
+    "static/media/logo.png": "/static/media/logo.3c24e0aa.png",
+    "static/media/profile.png": "/static/media/profile.782adc2b.png"
+  }
+}

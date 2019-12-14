@@ -157,9 +157,9 @@ const ProductVariationsComponent: React.FC<ProductVariationsProps> = props => {
   const [showModal, setShowModal] = useState(false);
 
   useEffect(() => {
-    setId(props.categoryId as string);
-    setCategoryId(props.categoryId);
-  }, [props.categoryId, setId]);
+    setId(props.categoryId as string)
+    setCategoryId(props.categoryId)
+  },[props.categoryId])
   // useEffect(()=>{
   //   setId(value.id as string)
   //   onChange(value)

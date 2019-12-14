@@ -38,7 +38,7 @@ export default function CreateJobs({ match }: PageComponentProps) {
 
   useEffect(() => {
     Manager.Get(match.params.id);
-  }, [Manager, match]);
+  }, [match]);
 
   const [redirect, setRedirect] = useState("");
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function CreateJobs({ match }: PageComponentProps) {
       setRedirect(`/pim/jobs/${id}`);
       console.log(created);
     }
-  }, [created, item, loaded]);
+  }, [item]);
 
   return (
     <Fragment>

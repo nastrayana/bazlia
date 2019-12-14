@@ -1,9 +1,5 @@
 import {
-  Attribute,
-  AttributeInterface,
-  AttributeOverrideInterface,
-  AttributeOverrideModel,
-  MetaModel
+  AttributeInterface
 } from "../../api/attribute";
 import React, { useEffect, useState } from "react";
 

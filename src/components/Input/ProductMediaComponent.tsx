@@ -11,26 +11,7 @@ import {
 import { Data, DataItem, getId, ItemManager } from "../../api/Lib/Item";
 import { RelationInputHTMLAttributes } from "./InputHTMLAttributes";
 import { MetaModel, ImageFileInterface } from "../../api/attribute";
-import Relation from "./Elemenet/Relation";
-import {
-  Category,
-  CategoryItem,
-  useItem,
-  useRelation
-} from "../../api/category";
-import { handleChange } from "../../api/utils";
 import GeneralListComponent from "../Pim/GeneralListComponent";
-import ProductVariationList from "./ProductVariationList";
-import InputSelect from "./Select";
-import MultiLingualSelect from "./Elemenet/MultiLingualSelect";
-import RelationSelect from "./Elemenet/RelationSelect";
-import {
-  EditableAttributeValueCell,
-  EditableBooleanCell,
-  EditableMLTextValueCell,
-  EditableTextValueCell
-} from "../Common/DataTable/EditableCells";
-import ProductVariationModal from "./ProductVariationModal";
 import { BooleanCell, ImageCell } from "../Common/DataTable/Cells";
 import {
   ProductVariation,

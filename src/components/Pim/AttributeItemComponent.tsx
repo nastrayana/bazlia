@@ -38,7 +38,7 @@ const AttributeItemComponent: React.FC<
   useEffect(() => {
     const _item = { ...item };
     setItem(_item);
-  }, [defaultValue, defaultType, item]);
+  }, [defaultValue, defaultType]);
   return (
     <div>
       {!loaded && <div>Loading...</div>}

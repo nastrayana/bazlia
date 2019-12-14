@@ -1,13 +1,10 @@
-import { Data, DataItem, Item, ItemManager } from "../Item";
-import { match } from "react-router";
-import { useEffect, useState } from "react";
-import { changePartial, MainComponentInterface } from "../../datalist";
+import {Data, DataItem, Item, ItemManager} from "../Item";
+import {match} from "react-router";
+import {useEffect, useState} from "react";
+import {changePartial, MainComponentInterface} from "../../datalist";
 
-export const useRelation = function<T extends Data>(
-  entity: ItemManager<T>,
-  param?: string | match<{ id: string }>
-) {
-  const [id, setId] = useState(getGeneralId(param) || "");
+export const useRelation = function<T extends Data>(entity: ItemManager<T>, param?: string | match<{ id: string }>) {
+  const [id, setId] = useState(getGeneralId(param) || '');
 
   const [created, setCreated] = useState(id !== null);
 
@@ -17,59 +14,56 @@ export const useRelation = function<T extends Data>(
 
   const [errors, setErrors] = useState();
 
-  const setCache = function<T extends Data>(item: DataItem<T>) {
-    localStorage.setItem(item.data.id as string, JSON.stringify(item));
+  const setCache = function<T extends Data>(item: DataItem<T>){
+    localStorage.setItem(item.data.id as string, JSON.stringify( item) );
     setItem(item);
-  };
+  }
 
-  const Manager = new Item<T>(
-    entity,
-    setErrors,
-    setLoaded,
-    loaded,
-    setCache as any,
-    created,
-    setCreated
-  );
+  const Manager = new Item<T>(entity, setErrors, setLoaded, loaded, setCache as any , created, setCreated);
 
-  const getCache = function(id: string) {
-    let str = localStorage.getItem(id);
-    return str ? JSON.parse(str) : false;
-  };
+
+  const getCache = function(id:string){
+    let str =  localStorage.getItem(id);
+    return str ? JSON.parse( str ) : false;
+  }
 
   useEffect(() => {
     if (!loaded) {
-      if (id) {
+      if(id){
+
         let cached = getCache(id);
 
-        if (cached) {
+        if(cached){
+
           console.log();
 
-          setItem(
-            Manager.manager.entity.getItem({
-              data: {
-                content: { data: Manager.manager.mapper(cached.data) },
-                type: "relation"
-              }
-            })
-          );
-        } else {
+          setItem(Manager.manager.entity.getItem({data:{content:{data:Manager.manager.mapper(cached.data)}, type:'relation'}} ));
+
+        }else{
+
           Manager.GetById(id);
+
         }
       }
       setLoaded(true);
     }
-  }, [param, id, loaded, Manager]);
+  }, [param, id]);
 
   useEffect(() => {
-    if (param && !created) {
+
+    if(param && !created){
+
       setLoaded(false);
+
     }
 
-    if (!param && created) {
+    if(!param && created){
+
       setLoaded(false);
+
     }
-  }, [created, param]);
+
+  }, [param]);
 
   const save = function<T>(e: any) {
     setLoaded(true);
@@ -83,7 +77,7 @@ export const useRelation = function<T extends Data>(
 
   const onChange = (it: T) => {
     // console.log(it);
-    setItem(changePartial(item, it, entity.mapper));
+    setItem(changePartial(item, it, entity.mapper ));
   };
 
   const data: MainComponentInterface<T> = {
@@ -94,27 +88,16 @@ export const useRelation = function<T extends Data>(
     onError,
     errors,
     loaded,
-    created
+    created,
   };
 
-  return {
-    item,
-    setItem,
-    setLoaded,
-    loaded,
-    setId,
-    onChange,
-    errors,
-    setErrors,
-    created,
-    setCreated,
-    save,
-    data
-  };
+  return { item, setItem, setLoaded, loaded, setId, onChange, errors, setErrors, created, setCreated, save, data };
 };
 
+
+
 const getGeneralId = function<T extends { id: string }>(
-  param?: string | match<T>
+    param?: string | match<T>
 ): string | null {
   if (typeof param !== "undefined") {
     if (typeof param !== "string") {
@@ -122,8 +105,8 @@ const getGeneralId = function<T extends { id: string }>(
        * @typedef param:match
        */
       if (
-        typeof param.params !== "undefined" &&
-        typeof param.params.id !== "undefined"
+          typeof param.params !== "undefined" &&
+          typeof param.params.id !== "undefined"
       ) {
         return param.params.id;
       }
@@ -134,3 +117,4 @@ const getGeneralId = function<T extends { id: string }>(
 
   return null;
 };
+

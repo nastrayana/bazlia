@@ -37,7 +37,7 @@ export default function BrandList(): any {
       })
 
       .finally(function() {});
-  }, [response]);
+  }, []);
   return (
     <div className="ibox-content m-b-sm border-bottom ">
       <h3>Brand Management</h3>

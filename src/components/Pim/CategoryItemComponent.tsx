@@ -13,7 +13,6 @@ import {
 import React, { useEffect, useMemo, useState } from "react";
 import { ItemStatus, MainComponentInterface } from "../../api/datalist";
 import InputRelation from "../Input/InputRelation";
-import AttributeListModal from "./AttributeListModal";
 import CategoryAttributesComponent from "./CategoryAttributesComponent";
 import CategoryListModal from "./CategoryListModal";
 const CategoryItemComponent: React.FC<

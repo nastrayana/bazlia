@@ -68,9 +68,8 @@ const FormOptions: React.FC<FormOptionsProps> = props => {
     onChangeValues(
       options.filter((v, i) => {
         return deleted.indexOf(i) === -1;
-      })
-    );
-  }, [deleted, onChangeValues, options]);
+    }))
+  },[deleted,options])
 
   useEffect(() => {
     setDisabled(props.disabled === true);

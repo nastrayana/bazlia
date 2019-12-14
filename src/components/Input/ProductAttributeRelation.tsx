@@ -78,9 +78,9 @@ const ProductAttributeRelation: React.FC<
   const [showModal, setShowModal] = useState(false);
 
   useEffect(() => {
-    setId(value.id as string);
-    onChange(value);
-  }, [onChange, setId, value]);
+    setId(value.id as string)
+    onChange(value)
+  },[value])
   const RelationType = () => {
     return (
       <div>

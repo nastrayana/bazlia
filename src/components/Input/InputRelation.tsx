@@ -106,7 +106,7 @@ const InputRelation: React.FC<InputRelationProps> = props => {
     if (typeof value !== "undefined") {
       onChange(getId(value));
     }
-  }, [onChange, value]);
+  }, [value]);
   useEffect(() => {
     setValue(props.value);
   }, [props.value]);

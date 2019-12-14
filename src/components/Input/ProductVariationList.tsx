@@ -1,17 +1,7 @@
 import React, { useEffect, useState } from "react";
-import {
-  changePartial,
-  getDefaultLanguage,
-  LanguagesKey,
-  ModalSingleSelectListInterface,
-  ModelAttributeType
-} from "../../api/datalist";
 import { Data, getId, ItemManager } from "../../api/Lib/Item";
 import { RelationInputHTMLAttributes } from "./InputHTMLAttributes";
 import { MetaModel } from "../../api/attribute";
-import Relation from "./Elemenet/Relation";
-import { useRelation } from "../../api/category";
-import { handleChange } from "../../api/utils";
 import GeneralListComponent from "../Pim/GeneralListComponent";
 import { ProductVariationInterface } from "../../api/Product/variation";
 

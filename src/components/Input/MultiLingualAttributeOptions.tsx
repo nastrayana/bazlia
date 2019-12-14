@@ -182,7 +182,7 @@ const MultiLingualAttributeOptions: React.FC<
   useEffect(() => {
     console.log("value changed!");
     setOptionValues(getOptions(props.values));
-  }, [getOptions, props.values]);
+  }, [props.values]);
 
   return (
     <div
