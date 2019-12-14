@@ -59,13 +59,13 @@ export const useItemList = function<
 
   useEffect(() => {
     getList();
-  }, [getList, props]);
+  }, [props]);
 
   useEffect(() => {
     setLoaded(false);
     getList();
     console.log(page, perPage);
-  }, [page, perPage, lazyLoaded, getList]);
+  }, [page, perPage, lazyLoaded]);
 
   const reload = function() {
     if (loaded) {
