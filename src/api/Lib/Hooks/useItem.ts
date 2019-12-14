@@ -48,12 +48,10 @@ export const useItem = function<T extends Data>(entity:ItemManager<T>, param?: s
         }else{
 
           if(getById){
-            debugger;
 
             Manager.GetById(id);
 
           }else{
-            debugger;
             Manager.Get(id);
           }
 
