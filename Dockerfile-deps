@@ -1,0 +1,12 @@
+FROM registry.faza.io/node:12-stretch-slim
+ARG ARTIFACTORY_NPM_AUTH
+ENV ARTIFACTORY_NPM_AUTH=${ARTIFACTORY_NPM_AUTH}
+RUN echo '_auth:' > ~/.npmrc
+#RUN npm config set registry https://artifactory.faza.io/api/npm/npm-repo/
+#WORKDIR /code
+#ADD ./package.json /code/
+#RUN npm install
+RUN echo ARTIFACTORY_NPM_AUTH
+CMD ARTIFACTORY_NPM_AUTH
+
+

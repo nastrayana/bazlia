@@ -1,36 +1,40 @@
-import {Attribute, AttributeItem, MetaModel} from '../../api/attribute';
-import React, { useEffect, useState } from 'react';
-import { MainListComponentInterface } from '../../api/datalist';
+import { Attribute, AttributeInterface, MetaModel } from "../../api/attribute";
+import React, { useEffect, useState } from "react";
+import { MainListComponentInterface } from "../../api/datalist";
 
-import GeneralListComponent from './GeneralListComponent';
+import GeneralListComponent from "./GeneralListComponent";
 
-const AttributeListComponent: React.FC<MainListComponentInterface<AttributeItem, object>> = props => {
+const AttributeListComponent: React.FC<
+  MainListComponentInterface<AttributeInterface, object>
+> = props => {
   const { ...rest } = props;
 
   const columns = [
     {
-      Header: 'Key',
-      accessor: 'key',
+      Header: "Key",
+      accessor: "key"
     },
     {
-      Header: 'Attribute Type',
-      accessor: 'attrType',
+      Header: "Attribute Type",
+      accessor: "attrType"
     },
     {
-      Header: 'Mandatory',
-      accessor: 'mandatory',
+      Header: "Mandatory",
+      accessor: "mandatory"
     },
     {
-      Header: 'Group',
-      accessor: 'group',
+      Header: "Group",
+      accessor: "group"
     },
     {
-      Header: 'Variation Allowed',
-      accessor: 'variationAllowed',
-    },
+      Header: "Variation Allowed",
+      accessor: "variationAllowed"
+    }
   ];
 
-  const [items, setItems] = useState(typeof props.items !== 'undefined' ? props.items : []);
+  const [items, setItems] = useState(
+    typeof props.items !== "undefined" ? props.items : []
+  );
 
   return (
     <GeneralListComponent

@@ -8,8 +8,7 @@ import {
   ProductItemAttributePayload,
   ProductItemAttributePayloadModel,
   ProductItemPayload,
-  ProductItemPayloadModel,
-  ProductVariationInterface
+  ProductItemPayloadModel
 } from "../../api/product";
 import React, { useEffect, useState } from "react";
 import {
@@ -35,10 +34,14 @@ import BrandListModal from "./BrandListModal";
 import { Brand } from "../../api/brand";
 import { IdObject } from "../../api/Lib/Item";
 import ProductInventoriesComponent from "../Input/ProductInventoriesComponent";
+import {
+  ProductVariationInterface,
+  ProductVariationPayloadInterface
+} from "../../api/Product/variation";
 
 export interface ProductItemComponent
   extends MainComponentInterface<ProductItem> {
-  onAddVariation: { (item: ProductVariationInterface): void };
+  onAddVariation: { (item: ProductVariationPayloadInterface): void };
   onEditVariation: { (item: ProductVariationInterface): void };
   onDeleteVariation: { (item: IdObject): void };
   onAddMedia: { (item: ImageFileInterface): void };
@@ -128,14 +131,6 @@ const ProductItemComponent: React.FC<ProductItemComponent> = props => {
                           handleChange(e, setItem, item, "description")
                         }
                       />
-                      <MultiLingualTextBox
-                        label="Short Description"
-                        value={item.description}
-                        placeholder="Short Description"
-                        onChange={e =>
-                          handleChange(e, setItem, item, "shortDescription")
-                        }
-                      />
 
                       {/*<InputText*/}
                       {/*  value={item.price.original}*/}
@@ -189,81 +184,6 @@ const ProductItemComponent: React.FC<ProductItemComponent> = props => {
                         entity={Category}
                       />
 
-                      {/*<InputRelation*/}
-                      {/*    onDelete={e => handleChange('', setItem, item, 'secondaryCategory')}*/}
-                      {/*    disabled={false}*/}
-                      {/*    label="Secondary Category"*/}
-                      {/*    value={item.secondaryCategory as string}*/}
-                      {/*    onChange={e => handleChange(e, setItem, item, 'secondaryCategory')}*/}
-                      {/*    modal={CategoryListModal}*/}
-                      {/*    entity={Category}*/}
-                      {/*/>*/}
-                      <hr className="mb-5 mt-5" />
-
-                      <h3>Price</h3>
-
-                      <PriceComponent
-                        item={item.price}
-                        errors={[]}
-                        onChange={e => handleChange(e, setItem, item, "price")}
-                        loaded={true}
-                      />
-
-                      {/*<InputManyRelation*/}
-                      {/*  disabled={false}*/}
-                      {/*  label="Primary Attributes"*/}
-                      {/*  value={item.primaryAttributes}*/}
-                      {/*  onChange={items => handleChange(items, setItem, item, 'primaryAttributes')}*/}
-                      {/*  modal={AttributeListModal}*/}
-                      {/*  entity={Attribute}*/}
-                      {/*/>*/}
-
-                      {/*{false &&*/}
-
-                      {/*  <ProductAttributeManyRelation*/}
-                      {/*      disabled={false}*/}
-                      {/*      label="Primary Attributes"*/}
-                      {/*      value={item.primaryAttributes}*/}
-                      {/*      onChange={items => handleChange(items, setItem, item, 'primaryAttributes')}*/}
-                      {/*      modal={AttributeListModal}*/}
-                      {/*      entity={Attribute}*/}
-
-                      {/*  />*/}
-
-                      {/*}*/}
-                      {/*{false &&*/}
-                      {/*  <ProductAttributeManyRelation*/}
-                      {/*      disabled={false}*/}
-                      {/*      label="Secondary Attributes"*/}
-                      {/*      value={item.secondaryAttributes}*/}
-                      {/*      onChange={items => handleChange(items, setItem, item, 'secondaryAttributes')}*/}
-                      {/*      modal={AttributeListModal}*/}
-                      {/*      entity={Attribute}*/}
-                      {/*  />*/}
-
-                      {/*}*/}
-
-                      {/*<ImageInput value={item.status} onChange={e => {}} />*/}
-                      {/*{typeof item.attributeSets !=='undefined' && item.attributeSets.map((attributes_set,index )=>*/}
-                      {/*    <>*/}
-                      {/*        <InputRelation
-                          onDelete={e=>{}} disabled={false}*/}
-                      {/*                       label="Attribute Set"*/}
-                      {/*                       value={attributes_set._id as string}*/}
-                      {/*                       onChange={e => handleChange(e, setItem, item, 'attributeSetId')}*/}
-                      {/*                       modal={AttributeSetListModal}*/}
-                      {/*                       key={index}*/}
-                      {/*        />*/}
-                      {/*        <InputText*/}
-                      {/*            value={attributes_set.group}*/}
-                      {/*            label="Attribute Set Group"*/}
-                      {/*            onChange={*/}
-                      {/*                e => handleEvent(e, setItem, item, 'attributeSetGroup')*/}
-                      {/*            }*/}
-                      {/*        />*/}
-                      {/*    </>*/}
-
-                      {/*)}*/}
                       <hr className="mb-5 mt-5" />
 
                       <BooleanInput
@@ -295,7 +215,7 @@ const ProductItemComponent: React.FC<ProductItemComponent> = props => {
                         errors={[]}
                         value={item.primaryAttributes}
                         categoryId={item.primaryCategory as string}
-                        onChange={e => setPrimaryAttributes(e)}
+                        onChange={e => setGlobalAttributes(e)}
                         filter={v => {
                           return v.scope === ItemScope.global;
                         }}
@@ -360,8 +280,6 @@ const ProductItemComponent: React.FC<ProductItemComponent> = props => {
                         Please fill the required fields. Key and Name are
                         required.
                       </p>
-                      {/*<AttributeOverridesComponent loaded={loaded} errors={[]}  value={item.attributesOverride} attributeSet={item.attributeSetId}*/}
-                      {/*                             onChange={e => handleChange(e, setItem, item, 'attributesOverride')} />*/}
                     </fieldset>
                     {/*{JSON.stringify(Object.values(item.variations))}*/}
                     <ProductVariationsComponent
@@ -369,7 +287,7 @@ const ProductItemComponent: React.FC<ProductItemComponent> = props => {
                       onEditVariation={onEditVariation}
                       onAddVariation={onAddVariation}
                       onDeleteVariation={onDeleteVariation}
-                      value={Object.values(item.variations)}
+                      value={item.variations}
                       categoryId={item.primaryCategory as string}
                     />
                   </div>
@@ -388,7 +306,10 @@ const ProductItemComponent: React.FC<ProductItemComponent> = props => {
                       </p>
                       <ProductMediaComponent
                         value={item.media}
+                        onAddMedia={onAddMedia}
                         onChange={e => {}}
+                        variation={item.variations}
+                        productId={Number(item.productId)}
                       />
                       {/*<AttributeOverridesComponent loaded={loaded} errors={[]}  value={item.attributesOverride} attributeSet={item.attributeSetId}*/}
                       {/*                             onChange={e => handleChange(e, setItem, item, 'attributesOverride')} />*/}

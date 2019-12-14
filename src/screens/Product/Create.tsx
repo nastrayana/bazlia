@@ -1,30 +1,14 @@
-import React, {
-  useState,
-  useEffect,
-  HTMLProps,
-  Fragment,
-  useContext
-} from "react";
+import React, { Fragment } from "react";
 
 import "styles/general.scss";
 
 import ProductItemComponent from "../../components/Pim/ProductItemComponent";
 import { PageComponentProps } from "../../api/datalist";
-import {
-  Product,
-  ProductItem,
-  ProductVariationInterface
-} from "../../api/product";
-import { getId, Item } from "../../api/Lib/Item";
+import { Product, ProductItem } from "../../api/product";
+import { IdObject } from "../../api/Lib/Item";
 import { Redirect } from "react-router";
-import {
-  CategoryItem,
-  useCategory,
-  useItem,
-  useProduct
-} from "../../api/category";
-import { BamanContext } from "../../App";
-import { Spinner } from "../../components/Common/Spinner";
+import { useItem } from "../../api/category";
+import { ProductVariationPayloadInterface } from "../../api/Product/variation";
 
 export default function CreateProduct({ match }: PageComponentProps) {
   // const { item, setItem, data } = useProduct<ProductItem>(match);
@@ -35,22 +19,26 @@ export default function CreateProduct({ match }: PageComponentProps) {
   return (
     <Fragment>
       {redirect && <Redirect to={redirect} />}
-      <Spinner loaded={loaded}>
-        <ProductItemComponent
-          {...data}
-          onAddVariation={v =>
-            Manager.Map<ProductVariationInterface>(
-              v,
-              getId(item.data._id),
-              "addVariation"
-            )
-          }
-          onDeleteVariation={e => {}}
-          onEditVariation={e => {}}
-          onAddMedia={e => {}}
-          onSetDefaultMedia={e => {}}
-        />
-      </Spinner>
+      <ProductItemComponent
+        {...data}
+        onAddVariation={v =>
+          Manager.Map<ProductVariationPayloadInterface>(
+            v,
+            item.data.productId as string,
+            "addVariation"
+          )
+        }
+        onDeleteVariation={e => {
+          Manager.Map<IdObject>(
+            e,
+            item.data.productId as string,
+            "deleteVariation"
+          );
+        }}
+        onEditVariation={e => {}}
+        onAddMedia={e => {}}
+        onSetDefaultMedia={e => {}}
+      />
     </Fragment>
   );
 }

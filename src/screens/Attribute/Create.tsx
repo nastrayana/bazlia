@@ -1,19 +1,18 @@
-import React, { useState, useEffect, HTMLProps, Fragment } from 'react';
+import React, { useState, useEffect, HTMLProps, Fragment } from "react";
 
-import 'styles/general.scss';
+import "styles/general.scss";
 
-import AttributeItemComponent from '../../components/Pim/AttributeItemComponent';
-import { PageComponentProps } from '../../api/datalist';
-import { Attribute, AttributeItem } from '../../api/attribute';
-import { getId, Item } from '../../api/Lib/Item';
-import AttributeSetItemComponent from '../../components/Pim/AttributeSetItemComponent';
-import { Redirect } from 'react-router';
-import { BrowserRouter as Router } from 'react-router-dom';
-import ProductItemComponent from '../../components/Pim/ProductItemComponent';
-import {Spinner} from "../../components/Common/Spinner";
+import AttributeItemComponent from "../../components/Pim/AttributeItemComponent";
+import { PageComponentProps } from "../../api/datalist";
+import { Attribute, AttributeInterface } from "../../api/attribute";
+import { getId, Item } from "../../api/Lib/Item";
+import { Redirect } from "react-router";
+import { Spinner } from "../../components/Common/Spinner";
 
 export default function CreateAttribute({ match }: PageComponentProps) {
-  const [created, setCreated] = useState(typeof match.params.id !== 'undefined');
+  const [created, setCreated] = useState(
+    typeof match.params.id !== "undefined"
+  );
 
   const [item, setItem] = useState(Attribute.entity.getItem());
 
@@ -21,7 +20,15 @@ export default function CreateAttribute({ match }: PageComponentProps) {
 
   const [errors, setErrors] = useState({});
 
-  const Manager = new Item<AttributeItem>(Attribute, setErrors, setLoaded, loaded, setItem, created, setCreated);
+  const Manager = new Item<AttributeInterface>(
+    Attribute,
+    setErrors,
+    setLoaded,
+    loaded,
+    setItem,
+    created,
+    setCreated
+  );
 
   useEffect(() => {
     // const response = Attribute.request.get(match.params.id);
@@ -37,7 +44,7 @@ export default function CreateAttribute({ match }: PageComponentProps) {
     //   console.log(attribute);
     //
     //   setItem(result.data.content);
-    //
+
     // })
     // .catch(function (reason) {
     //
@@ -46,32 +53,32 @@ export default function CreateAttribute({ match }: PageComponentProps) {
     // .finally(function () {
     //   setLoaded(true);
     // })
-  }, [match]);
+  }, [Manager, match]);
 
-  const [redirect, setRedirect] = useState('');
+  const [redirect, setRedirect] = useState("");
   useEffect(() => {
     if (loaded && !created && getId(item.data.id)) {
-      const id = getId(item.data.id);
-      setRedirect(`/pim/attribute/${id}`);
+      const id = getId(item.data.key);
+      setRedirect(`/pim/attribute/${id}/edit`);
       console.log(created);
     }
-  }, [item]);
+  }, [created, item, loaded]);
 
   return (
     <Fragment>
       {redirect && <Redirect to={redirect} />}
       <Spinner loaded={loaded}>
         <AttributeItemComponent
-            item={item.data}
-            loaded={loaded}
-            created={created}
-            onChange={e => {}}
-            onCancel={e => {}}
-            onError={e => {}}
-            onSave={e => {
-              created ? Manager.Update(e) : Manager.Create(e);
-            }}
-            errors={null}
+          item={item.data}
+          loaded={loaded}
+          created={created}
+          onChange={e => {}}
+          onCancel={e => {}}
+          onError={e => {}}
+          onSave={e => {
+            created ? Manager.Update(e) : Manager.Create(e);
+          }}
+          errors={null}
         />
       </Spinner>
     </Fragment>

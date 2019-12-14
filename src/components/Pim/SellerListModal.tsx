@@ -1,40 +1,44 @@
-import axios from 'axios';
-import React, { Component, useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { Button, Modal } from 'react-bootstrap';
-import { ItemStatus, ModalSingleSelectListInterface } from '../../api/datalist';
-import { AttributeSet } from '../../api/attribute-set';
-import { Attribute, AttributeItem } from '../../api/attribute';
-import GeneralListComponent from './GeneralListComponent';
-import { Item } from '../../api/Lib/Item';
+import React, { Component, useState, useEffect } from "react";
+import { Button, Modal } from "react-bootstrap";
+import { ItemStatus, ModalSingleSelectListInterface } from "../../api/datalist";
+import { Attribute, AttributeInterface } from "../../api/attribute";
+import GeneralListComponent from "./GeneralListComponent";
+import { Item } from "../../api/Lib/Item";
 
-const SellerListModal: React.FC<ModalSingleSelectListInterface<AttributeItem, object>> = props => {
+const SellerListModal: React.FC<
+  ModalSingleSelectListInterface<AttributeInterface, object>
+> = props => {
   const [show, setShow] = useState(props.show);
 
   const { onShow, items, onSelect, ...rest } = props;
 
   const [data, setData] = useState(Attribute.entity.getList());
 
-  const [select, setSelect] = useState('');
+  const [select, setSelect] = useState("");
 
   const [loaded, setLoaded] = useState(false);
 
   const [errors, setErrors] = useState({});
 
-  const Manager = new Item<AttributeItem>(Attribute, setErrors, setLoaded, loaded);
+  const Manager = new Item<AttributeInterface>(
+    Attribute,
+    setErrors,
+    setLoaded,
+    loaded
+  );
 
   const columns = [
     {
-      Header: 'Key',
-      accessor: 'key',
+      Header: "Key",
+      accessor: "key"
     },
     {
-      Header: 'Attribute Type',
-      accessor: 'attrType',
+      Header: "Attribute Type",
+      accessor: "attrType"
     },
     {
-      Header: 'Mandatory',
-      accessor: 'mandatory',
+      Header: "Mandatory",
+      accessor: "mandatory",
       Cell: function({ ...cell }) {
         return (
           <>
@@ -50,11 +54,11 @@ const SellerListModal: React.FC<ModalSingleSelectListInterface<AttributeItem, ob
             )}
           </>
         );
-      },
+      }
     },
     {
-      Header: 'Status',
-      accessor: 'status',
+      Header: "Status",
+      accessor: "status",
       Cell: function({ ...cell }) {
         return (
           <>
@@ -70,8 +74,8 @@ const SellerListModal: React.FC<ModalSingleSelectListInterface<AttributeItem, ob
             )}
           </>
         );
-      },
-    },
+      }
+    }
   ];
 
   useEffect(() => {
@@ -99,7 +103,7 @@ const SellerListModal: React.FC<ModalSingleSelectListInterface<AttributeItem, ob
     setShow(props.show);
   }, [props.show]);
   return (
-    <Modal show={show} onHide={handleClose} size={'xl'}>
+    <Modal show={show} onHide={handleClose} size={"xl"}>
       <Modal.Header closeButton>
         <Modal.Title>Add Existing Attributes</Modal.Title>
       </Modal.Header>

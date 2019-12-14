@@ -3,15 +3,18 @@ services:
   backoffice:
     image: ${TAG}
     volumes:
-      - .:/codes
-    working_dir: /codes
+      - .:/code
+    working_dir: /code
     restart: always
     environment:
       - REACT_APP_API_SERVER=http://staging.faza.io/api/back-office/
+      - REACT_APP_API_USER=http://staging.faza.io/api/back-office/user
+      - REACT_APP_API_PIM=http://staging.faza.io/api/back-office/pim
+      - REACT_APP_API_Inventory=http://staging.faza.io/api/back-office/inventory
     ports:
       - 3000:3000
       - 35729:35729
-    command: npm start
+#    command: npm start
     env_file:
       - ./src/.env
 

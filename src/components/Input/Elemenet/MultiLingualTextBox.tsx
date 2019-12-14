@@ -1,10 +1,21 @@
-import React, {ChangeEventHandler, HTMLAttributes, InputHTMLAttributes, useEffect, useMemo, useState} from 'react';
-import PropTypes from 'prop-types';
+import React, {
+  ChangeEventHandler,
+  HTMLAttributes,
+  InputHTMLAttributes,
+  useEffect,
+  useMemo,
+  useState
+} from "react";
+import PropTypes from "prop-types";
 // import styles from './styles.module.scss';
-import {ActiveLanguagesKey, Convert, LanguagesKey, MultiLingualText} from '../../../api/datalist';
-import {handleChange, LangFlags} from '../../../api/utils';
+import {
+  ActiveLanguagesKey,
+  Convert,
+  LanguagesKey,
+  MultiLingualText
+} from "../../../api/datalist";
+import { handleChange, LangFlags } from "../../../api/utils";
 import SingleLangTextBox from "./SingleLangTextBox";
-
 
 interface MultiLingualInputHTMLAttributes<T> extends HTMLAttributes<T> {
   accept?: string;
@@ -44,8 +55,9 @@ interface MultiLingualInputHTMLAttributes<T> extends HTMLAttributes<T> {
   onChange: any;
 }
 
-export interface MultiLingualTextProps extends MultiLingualInputHTMLAttributes<HTMLInputElement> {
-  status?: 'success' | 'danger' | 'warning';
+export interface MultiLingualTextProps
+  extends MultiLingualInputHTMLAttributes<HTMLInputElement> {
+  status?: "success" | "danger" | "warning";
   iconName?: string;
   message?: string;
   label?: string;
@@ -82,20 +94,25 @@ const MultiLingualTextBox: React.FC<MultiLingualTextProps> = props => {
 
   return (
     <>
-      <div className={'row ' + (hasError === true ? ' has-error' : '')}>
-        {ActiveLanguagesKey.map(lang=>
-            <div className="col-12 mb-1 mt-1">
-              <SingleLangTextBox language={lang} value={values[lang]} onChange={e=>{}} onToggle={e=>{}}  />
-            </div>
-        )}
+      <div className={"row " + (hasError === true ? " has-error" : "")}>
+        {ActiveLanguagesKey.map(lang => (
+          <div className="col-12 mb-1 mt-1">
+            <SingleLangTextBox
+              language={lang}
+              value={values[lang]}
+              onChange={e => {}}
+              onToggle={e => {}}
+            />
+          </div>
+        ))}
       </div>
     </>
   );
 };
 
 MultiLingualTextBox.defaultProps = {
-  defaultValue: '',
-  textarea: false,
+  defaultValue: "",
+  textarea: false
 };
 
 MultiLingualTextBox.propTypes = {
@@ -106,7 +123,7 @@ MultiLingualTextBox.propTypes = {
   label: PropTypes.string,
   required: PropTypes.bool,
   example: PropTypes.string,
-  language: PropTypes.string,
+  language: PropTypes.string
 };
 
 export default MultiLingualTextBox;

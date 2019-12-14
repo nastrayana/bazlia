@@ -6,22 +6,21 @@ import {
   ItemStatus,
   MultiLingualArray,
   MultiLingualText
-} from './datalist';
-import instance from './index';
-import { Data, getId, ItemManager } from './Lib/Item';
-import {price} from "./product";
-import {AttributeType, ProductVariationAttribute} from "./attribute";
+} from "./datalist";
+import instance from "./index";
+import { Data, getId, ItemManager } from "./Lib/Item";
+import { price } from "./product";
 
 export interface OrderItem extends Data {
-  "orderId": string,
-  "purchasedOn": string,
-  "basketSize": number,
-  "billTo": string,
-  "totalAmount": string,
-  "paidAmount": string,
-  "voucher": boolean,
-  "status": string,
-  "lastUpdated": string,
+  orderId: string;
+  purchasedOn: string;
+  basketSize: number;
+  billTo: string;
+  totalAmount: string;
+  paidAmount: string;
+  voucher: boolean;
+  status: string;
+  lastUpdated: string;
   //
   // orderId: string;
   // purchasedOn: string;
@@ -41,8 +40,7 @@ export interface OrderItem extends Data {
   // createdAt?: string;
   // updatedAt?: string;
 }
-export const OrderModel = function (item:OrderItem):OrderItem {
-
+export const OrderModel = function(item: OrderItem): OrderItem {
   return {
     _id: Convert.toStringID(item._id),
     id: Convert.toStringID(item.id),
@@ -55,15 +53,13 @@ export const OrderModel = function (item:OrderItem):OrderItem {
     paidAmount: Convert.toString(item.paidAmount),
     voucher: Convert.toBool(item.voucher),
     status: Convert.toString(item.status),
-    lastUpdated: Convert.toString(item.lastUpdated),
+    lastUpdated: Convert.toString(item.lastUpdated)
   };
-}
-
+};
 
 export interface OrderItems extends Data {
-  orders: OrderItem[]
+  orders: OrderItem[];
 }
-
 
 // export const OrdersModel = function (item:OrderItems):OrderItem {
 //
@@ -78,36 +74,46 @@ export const Order: OrderManagerInterface = {
   request: {
     list: ({ page, perPage }) => {
       return instance.request({
-        method: 'GET',
-        url: `/order/operator/orderslistview?page=${page}&perPage=${perPage}&sort=id&direction=1`,
+        method: "GET",
+        url: `/order/operator/orderslistview?page=${page}&perPage=${perPage}&sort=id&direction=1`
       });
     },
     get: id => {
       return instance.request({
-        method: 'GET',
-        url: `/pim/order/get?field=_id&value=${getId(id)}`,
+        method: "GET",
+        url:
+          process.env.REACT_APP_API_PIM +
+          `/order/get?field=orderId&value=${getId(id)}`
+      });
+    },
+    getById: id => {
+      return instance.request({
+        method: "GET",
+        url:
+          process.env.REACT_APP_API_PIM +
+          `/order/get?field=_id&value=${getId(id)}`
       });
     },
     create: item => {
       return instance.request({
-        method: 'POST',
-        url: `/pim/order/add`,
-        data: Order.mapper(item),
+        method: "POST",
+        url: process.env.REACT_APP_API_PIM + `/order/add`,
+        data: Order.mapper(item)
       });
     },
     update: item => {
       return instance.request({
-        method: 'POST',
-        url: `/pim/order/${getId(item._id)}/edit`,
-        data: Order.mapper(item),
+        method: "POST",
+        url: process.env.REACT_APP_API_PIM + `/order/${getId(item._id)}/edit`,
+        data: Order.mapper(item)
       });
     },
     delete: id => {
       return instance.request({
-        method: 'POST',
-        url: `/pim/order/${getId(id)}/delete`,
+        method: "POST",
+        url: process.env.REACT_APP_API_PIM + `/order/${getId(id)}/delete`
       });
-    },
+    }
   },
   mapper: OrderModel,
   entity: {
@@ -117,5 +123,8 @@ export const Order: OrderManagerInterface = {
     getList: response => {
       return getOrderList<OrderItem>(response, Order.mapper);
     },
-  },
+    getLink: item => {
+      return `/orders/${getId(item.orderId)}/edit`;
+    }
+  }
 };

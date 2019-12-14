@@ -1,7 +1,20 @@
-import { Convert, getItem, getList, ItemStatus, MultiLingualArray, MultiLingualText } from './datalist';
-import instance from './index';
-import { CreateItemType, Data, getId, ItemManager, ItemRequest } from './Lib/Item';
-import { PromiseDataItemResponseType } from './Lib/Promise';
+import {
+  Convert,
+  getItem,
+  getList,
+  ItemStatus,
+  MultiLingualArray,
+  MultiLingualText
+} from "./datalist";
+import instance from "./index";
+import {
+  CreateItemType,
+  Data,
+  getId,
+  ItemManager,
+  ItemRequest
+} from "./Lib/Item";
+import { PromiseDataItemResponseType } from "./Lib/Promise";
 
 export interface JobsItem extends Data {
   name: string;
@@ -18,12 +31,12 @@ export interface JobsItem extends Data {
 }
 
 export enum JobType {
-  ATTR_CSV_IMPORT = 'attribute.csv.import',
-  BRAND_CSV_IMPORT = 'brands.csv.import',
-  CATEGORY_CSV_IMPORT = 'category.csv.import',
-  PRODUCT_CSV_IMPORT = 'product.csv.import',
-  INVENTORY_CSV_IMPORT = 'inventory.csv.import',
-  SELLER_SOURCES_EXPORT = 'seller.sources.export',
+  "attribute.csv.import" = "attribute.csv.import",
+  "brands.csv.import" = "brands.csv.import",
+  "category.csv.import" = "Category CSV Import",
+  "product.csv.import" = "Product CSV Import",
+  "inventory.csv.import" = "inventory.csv.import",
+  "seller.sources.export" = "seller.sources.export"
 }
 
 export interface JobsItemInfo {
@@ -43,15 +56,17 @@ export interface JobsItemInfoFile {
   isDefault: boolean;
 }
 
-export const JobItemInfoModel = function(item: JobsItemInfo | null): JobsItemInfo {
+export const JobItemInfoModel = function(
+  item: JobsItemInfo | null
+): JobsItemInfo {
   const data: JobsItemInfo = {
-    rowsCount: '',
-    successfulRows: '',
+    rowsCount: "",
+    successfulRows: "",
     errors: [],
-    type: '',
-    file: JobItemInfoFileModel(),
+    type: "",
+    file: JobItemInfoFileModel()
   };
-  if (typeof item !== 'undefined' && item != null) {
+  if (typeof item !== "undefined" && item != null) {
     data.rowsCount = Convert.toString(item.rowsCount);
     data.successfulRows = Convert.toString(item.successfulRows);
     data.errors = Convert.toArray<string>(item.errors);
@@ -61,18 +76,20 @@ export const JobItemInfoModel = function(item: JobsItemInfo | null): JobsItemInf
 
   return data;
 };
-export const JobItemInfoFileModel = function(item?: JobsItemInfoFile | object | null): JobsItemInfoFile {
+export const JobItemInfoFileModel = function(
+  item?: JobsItemInfoFile | object | null
+): JobsItemInfoFile {
   const data: JobsItemInfoFile = {
-    fileName: '',
-    filePath: '',
-    md5Checksum: '',
+    fileName: "",
+    filePath: "",
+    md5Checksum: "",
     size: 0,
-    extension: '',
-    createdAt: '',
-    isDefault: false,
+    extension: "",
+    createdAt: "",
+    isDefault: false
   };
 
-  if (typeof item !== 'undefined' && item != null) {
+  if (typeof item !== "undefined" && item != null) {
     data.fileName = Convert.toString(data.fileName);
     data.filePath = Convert.toString(data.filePath);
     data.md5Checksum = Convert.toString(data.md5Checksum);
@@ -87,7 +104,6 @@ export const JobItemInfoFileModel = function(item?: JobsItemInfoFile | object | 
 export interface JobItemManagerRequest<T extends Data> extends ItemRequest<T> {
   brand: { (file: FormData): PromiseDataItemResponseType<T> };
   attribute: { (file: FormData): PromiseDataItemResponseType<T> };
-  attributeSet: { (file: FormData): PromiseDataItemResponseType<T> };
   product: { (file: FormData): PromiseDataItemResponseType<T> };
   category: { (file: FormData): PromiseDataItemResponseType<T> };
 }
@@ -102,77 +118,81 @@ export const Jobs: JobsManagerInterface = {
   request: {
     list: ({ page, perPage }) => {
       return instance.request({
-        method: 'GET',
-        url: `/pim/jobs/list?page=${page}&perPage=${perPage}&sort[title]=-1`,
+        method: "GET",
+        url:
+          process.env.REACT_APP_API_PIM +
+          `/jobs/list?page=${page}&perPage=${perPage}&sort[title]=-1`
       });
     },
     get: id => {
       return instance.request({
-        method: 'GET',
-        url: `/pim/job/get?field=_id&value=${getId(id)}`,
+        method: "GET",
+        url:
+          process.env.REACT_APP_API_PIM +
+          `/job/get?field=_id&value=${getId(id)}`
+      });
+    },
+    getById: id => {
+      return instance.request({
+        method: "GET",
+        url:
+          process.env.REACT_APP_API_PIM +
+          `/job/get?field=_id&value=${getId(id)}`
       });
     },
     create: (item: any) => {
       return instance.request({
-        method: 'POST',
-        url: `/pim/product/csv/import`,
+        method: "POST",
+        url: process.env.REACT_APP_API_PIM + `/product/csv/import`,
         data: item,
-        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        headers: { "X-Requested-With": "XMLHttpRequest" }
       });
     },
     update: item => {
       return instance.request({
-        method: 'POST',
-        url: `/pim/jobs/${getId(item._id)}/edit`,
-        data: Jobs.mapper(item),
+        method: "POST",
+        url: process.env.REACT_APP_API_PIM + `/jobs/${getId(item._id)}/edit`,
+        data: Jobs.mapper(item)
       });
     },
     delete: id => {
       return instance.request({
-        method: 'POST',
-        url: `/pim/jobs/${getId(id)}/delete`,
+        method: "POST",
+        url: process.env.REACT_APP_API_PIM + `/jobs/${getId(id)}/delete`
       });
     },
     brand: (item: FormData) => {
       return instance.request({
-        method: 'POST',
-        url: `/pim/brand/csv/import`,
+        method: "POST",
+        url: process.env.REACT_APP_API_PIM + `/brand/csv/import`,
         data: item,
-        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        headers: { "X-Requested-With": "XMLHttpRequest" }
       });
     },
     attribute: (item: FormData) => {
       return instance.request({
-        method: 'POST',
-        url: `/pim/attribute/csv/import`,
+        method: "POST",
+        url: process.env.REACT_APP_API_PIM + `/attribute/csv/import`,
         data: item,
-        headers: { 'X-Requested-With': 'XMLHttpRequest' },
-      });
-    },
-    attributeSet: (item: FormData) => {
-      return instance.request({
-        method: 'POST',
-        url: `/pim/attribute-set/csv/import`,
-        data: item,
-        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        headers: { "X-Requested-With": "XMLHttpRequest" }
       });
     },
     product: (item: FormData) => {
       return instance.request({
-        method: 'POST',
-        url: `/pim/product/csv/import`,
+        method: "POST",
+        url: process.env.REACT_APP_API_PIM + `/product/csv/import`,
         data: item,
-        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        headers: { "X-Requested-With": "XMLHttpRequest" }
       });
     },
     category: (item: FormData) => {
       return instance.request({
-        method: 'POST',
-        url: `/pim/category/csv/import`,
+        method: "POST",
+        url: process.env.REACT_APP_API_PIM + `/category/csv/import`,
         data: item,
-        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        headers: { "X-Requested-With": "XMLHttpRequest" }
       });
-    },
+    }
   },
   mapper: item => {
     return {
@@ -185,10 +205,10 @@ export const Jobs: JobsManagerInterface = {
       type: Convert.toEnum(JobType, item.type),
       info: JobItemInfoModel(item.info),
       csvFile: item.csvFile,
-      updatedBy: '',
-      createdBy: '',
-      createdAt: '',
-      updatedAt: '',
+      updatedBy: "",
+      createdBy: "",
+      createdAt: "",
+      updatedAt: ""
     };
   },
   entity: {
@@ -198,5 +218,8 @@ export const Jobs: JobsManagerInterface = {
     getList: response => {
       return getList<JobsItem>(response, Jobs.mapper);
     },
-  },
+    getLink: item => {
+      return `/pim/jobs/${getId(item._id)}/edit`;
+    }
+  }
 };

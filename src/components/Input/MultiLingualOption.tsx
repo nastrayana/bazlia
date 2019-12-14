@@ -4,11 +4,12 @@ import React, {
   HTMLAttributes,
   InputHTMLAttributes,
   MouseEventHandler,
-  useState,
-} from 'react';
-import PropTypes, { func } from 'prop-types';
-import styles from './styles.module.scss';
-import { LangFlags } from '../../api/utils';
+  useState
+} from "react";
+import PropTypes, { func } from "prop-types";
+import styles from "./styles.module.scss";
+import { LangFlags } from "../../api/utils";
+import { getDefaultLanguage, LanguagesKey } from "../../api/datalist";
 
 // export interface Languages{
 //     fa:{
@@ -59,8 +60,9 @@ interface MultiLingualInputHTMLAttributes<T> extends HTMLAttributes<T> {
   onChange?: any;
 }
 
-export interface MultiLingualOptionProps extends MultiLingualInputHTMLAttributes<HTMLInputElement> {
-  status?: 'success' | 'danger' | 'warning';
+export interface MultiLingualOptionProps
+  extends MultiLingualInputHTMLAttributes<HTMLInputElement> {
+  status?: "success" | "danger" | "warning";
   iconName?: string;
   message?: string;
   label?: string;
@@ -93,13 +95,17 @@ const MultiLingualOption: React.FC<MultiLingualOptionProps> = props => {
     ...rest
   } = props;
 
-  const [values, setValues] = useState(convertToMultiLingualObject(props.value));
+  const [values, setValues] = useState(
+    convertToMultiLingualObject(props.value)
+  );
 
-  function convertToMultiLingualObject(v: string | object | MultiLingualObject): MultiLingualObject {
+  function convertToMultiLingualObject(
+    v: string | object | MultiLingualObject
+  ): MultiLingualObject {
     let ml_value: MultiLingualObject = {};
-    if (typeof v === 'string') {
+    if (typeof v === "string") {
       ml_value.fa = v;
-    } else if (typeof v === 'object') {
+    } else if (typeof v === "object") {
       ml_value = v;
     } else {
       ml_value = v;
@@ -109,7 +115,9 @@ const MultiLingualOption: React.FC<MultiLingualOptionProps> = props => {
 
     return ml_value;
   }
-  const containerClassName = status ? [styles['input-container'], styles[status]].join(' ') : styles['input-container'];
+  const containerClassName = status
+    ? [styles["input-container"], styles[status]].join(" ")
+    : styles["input-container"];
   const [hasError, setHasError] = useState(false);
 
   const [toggle, setToggle] = useState(false);
@@ -118,14 +126,20 @@ const MultiLingualOption: React.FC<MultiLingualOptionProps> = props => {
       {/*{toggle &&*/}
       {/*<div className="hr-line-dashed"></div>*/}
       {/*}*/}
-      <div className={'form-group row ' + (hasError === true ? ' has-error' : '')}>
-        {label && <label className="col-sm-2 col-sm-2 col-form-label">{label}</label>}
+      <div
+        className={"form-group row " + (hasError === true ? " has-error" : "")}
+      >
+        {label && (
+          <label className="col-sm-2 col-sm-2 col-form-label">{label}</label>
+        )}
 
         {
-          <div className={label ? 'col-sm-10' : 'col-sm-12'}>
+          <div className={label ? "col-sm-10" : "col-sm-12"}>
             <div className="input-group m-b">
               <div className="input-group-prepend">
-                <span className={'input-group-addon ' + (deleted ? 'bg-muted' : '')}>
+                <span
+                  className={"input-group-addon " + (deleted ? "bg-muted" : "")}
+                >
                   <img src={LangFlags.fa} alt="" />
                 </span>
               </div>
@@ -134,14 +148,16 @@ const MultiLingualOption: React.FC<MultiLingualOptionProps> = props => {
                   className="form-control fa fa-globe"
                   placeholder={placeholder}
                   required={required}
-                  value={values.fa}
+                  value={values[getDefaultLanguage()]}
                 />
               ) : (
                 <input
-                  className={'form-control ' + (deleted ? 'todo-completed' : '')}
+                  className={
+                    "form-control " + (deleted ? "todo-completed" : "")
+                  }
                   placeholder={placeholder}
                   required={required}
-                  value={values.fa}
+                  value={values[getDefaultLanguage()]}
                   onChange={e => {
                     setValues({ ...values, fa: e.target.value });
                     onChange && onChange({ ...values, fa: e.target.value });
@@ -152,7 +168,10 @@ const MultiLingualOption: React.FC<MultiLingualOptionProps> = props => {
               )}
               <div className="input-group-append">
                 {!deleted && (
-                  <button className="btn btn-primary" onClick={e => setToggle(!toggle)}>
+                  <button
+                    className="btn btn-primary"
+                    onClick={e => setToggle(!toggle)}
+                  >
                     <i className="fa fa-globe mr-1"></i>
                     {/*Add*/}
                   </button>
@@ -170,7 +189,11 @@ const MultiLingualOption: React.FC<MultiLingualOptionProps> = props => {
                   </button>
                 )}
                 {deleted && (
-                  <button className="btn btn-primary btn-mini" type="button" onClick={onRecover}>
+                  <button
+                    className="btn btn-primary btn-mini"
+                    type="button"
+                    onClick={onRecover}
+                  >
                     <i className="fa fa-repeat"></i>
                   </button>
                 )}
@@ -185,7 +208,7 @@ const MultiLingualOption: React.FC<MultiLingualOptionProps> = props => {
           </div>
         }
         {toggle && (
-          <div className={label ? 'col-sm-10 offset-2' : 'col-sm-12'}>
+          <div className={label ? "col-sm-10 offset-2" : "col-sm-12"}>
             <div className="input-group m-b">
               <div className="input-group-prepend">
                 <span className="input-group-addon">
@@ -197,22 +220,26 @@ const MultiLingualOption: React.FC<MultiLingualOptionProps> = props => {
                   className="form-control fa fa-globe"
                   placeholder={placeholder}
                   required={required}
-                  value={values.en}
+                  value={values[LanguagesKey.en]}
                 />
               ) : (
                 <input
                   className="form-control"
                   placeholder={placeholder}
                   required={required}
-                  value={values.en}
+                  value={values[LanguagesKey.en]}
                   onChange={e => {
+                    setValues({ ...values, en: e.target.value });
                     onChange && onChange({ ...values, en: e.target.value });
                   }}
                   {...rest}
                 />
               )}
               <div className="input-group-append">
-                <button className="btn btn-secondary" onClick={e => setToggle(!toggle)}>
+                <button
+                  className="btn btn-secondary"
+                  onClick={e => setToggle(!toggle)}
+                >
                   <i className="fa fa-globe mr-1"></i>
                   {/*Add*/}
                 </button>
@@ -353,8 +380,8 @@ const MultiLingualOption: React.FC<MultiLingualOptionProps> = props => {
 };
 
 MultiLingualOption.defaultProps = {
-  defaultValue: '',
-  textarea: false,
+  defaultValue: "",
+  textarea: false
 };
 
 MultiLingualOption.propTypes = {
@@ -365,7 +392,7 @@ MultiLingualOption.propTypes = {
   label: PropTypes.string,
   required: PropTypes.bool,
   example: PropTypes.string,
-  language: PropTypes.string,
+  language: PropTypes.string
 };
 
 export default MultiLingualOption;

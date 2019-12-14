@@ -1,37 +1,33 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from "react";
 import {
   changePartial,
   getDefaultLanguage,
   LanguagesKey,
   ModalSingleSelectListInterface,
   ModelAttributeType
-} from '../../api/datalist';
-import {Data, getId, ItemManager} from '../../api/Lib/Item';
-import {RelationInputHTMLAttributes} from './InputHTMLAttributes';
-import {
-  Attribute,
-  AttributeItem,
-  AttributeType,
-  ProductAttributeInterface,
-  ProductAttributeModel, LegacyProductVariationModel, LegacyProductVariationInterface, MetaModel
-} from '../../api/attribute';
-import Relation from './Elemenet/Relation';
-import {useRelation} from "../../api/category";
-import {handleChange} from "../../api/utils";
+} from "../../api/datalist";
+import { Data, getId, ItemManager } from "../../api/Lib/Item";
+import { RelationInputHTMLAttributes } from "./InputHTMLAttributes";
+import { MetaModel } from "../../api/attribute";
+import Relation from "./Elemenet/Relation";
+import { useRelation } from "../../api/category";
+import { handleChange } from "../../api/utils";
 import GeneralListComponent from "../Pim/GeneralListComponent";
+import { ProductVariationInterface } from "../../api/Product/variation";
 
-export interface ProductVariationListProps extends RelationInputHTMLAttributes<Data> {
-  status?: 'success' | 'danger' | 'warning';
+export interface ProductVariationListProps
+  extends RelationInputHTMLAttributes<Data> {
+  status?: "success" | "danger" | "warning";
   iconName?: string;
   message?: string;
   label?: string;
   required?: boolean;
   example?: string;
-  value: LegacyProductVariationInterface[];
+  value: ProductVariationInterface[];
   // modal: React.FC<ModalSingleSelectListInterface<any, object>>;
   onChange: { (item: Data): void };
   // onDelete: { (id: string, item?: Data, key?: any): void };
-  // entity: ItemManager<AttributeItem>;
+  // entity: ItemManager<AttributeInterface>;
   // attributeType: AttributeType;
   key?: number;
 }
@@ -53,9 +49,7 @@ const ProductVariationList: React.FC<ProductVariationListProps> = props => {
     ...rest
   } = props;
 
-
-  const [value, setValue] = useState(props.value);
-
+  const [value, setValue] = useState<ProductVariationInterface[]>(props.value);
 
   // const {data,setId, onChange:onChangeValue} = useRelation(entity,value.id.toString());
   // const{item, setItem, data} = useAttribute(value._id.toString())
@@ -66,17 +60,17 @@ const ProductVariationList: React.FC<ProductVariationListProps> = props => {
 
   const columns = [
     {
-      Header: 'Key',
-      accessor: 'key',
+      Header: "Key",
+      accessor: "key"
     },
     {
-      Header: 'Attributes Type',
-      accessor: 'attrType',
+      Header: "Attributes Type",
+      accessor: "attrType"
     },
     {
-      Header: 'Status',
-      accessor: 'status',
-    },
+      Header: "Status",
+      accessor: "status"
+    }
   ];
 
   const [hasError, setHasError] = useState(false);
@@ -88,22 +82,22 @@ const ProductVariationList: React.FC<ProductVariationListProps> = props => {
   //   onChange(value)
   // },[value])
   return (
-      <>
-        <GeneralListComponent
-            link={(id,data) => `/pim/product/${data.productId}`}
-            selectable={false}
-            title="Product Variations"
-            columns={columns}
-            items={value}
-            nameField="title"
-            btnEdit={true}
-            errors={null}
-            loaded={true}
-            btnDelete={true}
-            meta={MetaModel({} as any)}
-        />
-      </>
-  )
+    <>
+      <GeneralListComponent
+        link={data => `/pim/product/${data.productId}`}
+        selectable={false}
+        title="Product Variations"
+        columns={columns}
+        items={value}
+        nameField="title"
+        btnEdit={false}
+        errors={null}
+        loaded={true}
+        btnDelete={true}
+        meta={MetaModel({} as any)}
+      />
+    </>
+  );
 };
 
 ProductVariationList.defaultProps = {};

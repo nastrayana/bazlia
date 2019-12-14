@@ -18,15 +18,8 @@ import {
   MapItemToItemType
 } from "./Lib/Item";
 import {
-  AttributeSet,
-  AttributeSetItem,
-  AttributeSetObject
-} from "./attribute-set";
-import {
   ProductAttributeInterface,
   ProductAttributeModel,
-  LegacyProductVariationModel,
-  LegacyProductVariationInterface,
   AttributeType,
   AttributeObjectInterface,
   AttributeInterface,
@@ -36,6 +29,13 @@ import {
 } from "./attribute";
 import { Category, CategoryItem, CategoryModel } from "./category";
 import { BrandItem, BrandModel } from "./brand";
+import { type } from "os";
+import {
+  ProductVariation,
+  ProductVariationInterface,
+  ProductVariationPayloadInterface,
+  ProductVariationPayloadModel
+} from "./Product/variation";
 
 export interface Price {
   original: string;
@@ -77,100 +77,18 @@ export enum ProductType {
 export interface ProductRequestInterface extends ItemRequest<ProductItem> {
   addMedia: MapIdToItemType<ProductItem>;
   setDefaultMedia: MapIdToItemType<ProductItem>;
-  addVariation: MapItemToItemType<ProductItem, LegacyProductVariationInterface>;
+  addVariation: MapItemToItemType<
+    ProductItem,
+    ProductVariationPayloadInterface
+  >;
   editVariation: MapItemToItemType<
     ProductItem,
-    LegacyProductVariationInterface
+    ProductVariationPayloadInterface
   >;
   deleteVariation: MapIdToItemType<ProductItem>;
 }
 export interface ProductManagerInterface extends ItemManager<ProductItem> {
   request: ProductRequestInterface;
-}
-
-export interface ProductVariationInterface {
-  variationId: IdObject;
-  name: string;
-  title: MultiLingualText;
-  price: Price;
-  inheritMediaFrom: number;
-  stock: number;
-  mergeAttributes: AttributeInterface[];
-  attributes: { [key: string]: MultiLingualText };
-}
-
-export function ProductVariation(
-  item: LegacyProductVariationInterface
-): ProductVariationInterface;
-
-export function ProductVariation(
-  item: ProductVariationInterface
-): ProductVariationInterface;
-
-export function ProductVariation(
-  item: LegacyProductVariationInterface | ProductVariationInterface
-): ProductVariationInterface {
-  let variationId: string = "";
-  let name: string = "";
-  let stock: number = 0;
-  let title: MultiLingualText = {} as MultiLingualText;
-  // let price: Price = {} as Price;
-  let inheritMediaFrom: number = 0;
-  let mergeAttributes: AttributeInterface[] = [];
-  let attributes: { [key: string]: MultiLingualText } = {};
-
-  let model: ProductVariationInterface = {
-    variationId,
-    name,
-    title,
-    stock,
-    price: {} as Price,
-    inheritMediaFrom,
-    mergeAttributes,
-    attributes
-  };
-
-  let legacy = item as any;
-
-  if (typeof legacy.attributeId !== "undefined") {
-    item = item as LegacyProductVariationInterface;
-    model.name = item.name;
-    // item.attributeId;
-  } else {
-    item = item as ProductVariationInterface;
-
-    model.inheritMediaFrom = Convert.toNumber(item.inheritMediaFrom);
-    model.price = price(item.price);
-    model.title = Convert.toMLText(item.title);
-    if (
-      typeof item.mergeAttributes !== "undefined" &&
-      item.mergeAttributes.length > 0
-    ) {
-      model.mergeAttributes = Convert.toArrayObject(
-        Attribute.mapper,
-        item.mergeAttributes
-      );
-    } else {
-      if (typeof item.attributes !== "undefined" && item.attributes) {
-        // console.log(item.attributes)
-        // Object.entries(item.attributes).forEach((k, v : any)=>{
-        //   console.log(k, v)
-        //   model.mergeAttributes.push(
-        //       Attribute.mapper({
-        //         title: Convert.toMLText(v),
-        //         name: k
-        //       })
-        //   )
-        // })
-      }
-    }
-
-    // model.attributes = Convert.toObject(function (item) {
-    //
-    // },item.attributes )
-  }
-
-  return model;
 }
 
 export interface ProductItem extends Data {
@@ -182,7 +100,7 @@ export interface ProductItem extends Data {
   // price: Price;
   brand?: BrandItem;
   brandId?: string;
-  productId: string;
+  productId: number | string;
   primaryCategory: string | CategoryItem;
   secondaryCategory?: string | CategoryItem;
   primaryAttributes: ProductAttributeInterface[];
@@ -191,7 +109,7 @@ export interface ProductItem extends Data {
 
   media: ImageFileInterface[];
 
-  variations: { [key: string]: LegacyProductVariationInterface };
+  variations: ProductVariationInterface[];
 
   updatedBy?: string;
   createdBy?: string;
@@ -227,15 +145,16 @@ export function ProductModel(item: ProductItem): ProductItem {
     if (typeof item.brand === "object" && item.brand) {
       model.brandId = Convert.toString(getId(item.brand._id));
     }
-  }
-
-  if (typeof item.brand === "object" && item.brand) {
-    model.brand = BrandModel(item.brand);
+  } else {
+    if (typeof item.brand === "object" && item.brand) {
+      model.brand = BrandModel(item.brand);
+      model.brandId = Convert.toString(getId(item.brand._id));
+    }
   }
 
   model.name = Convert.toString(item.productId);
 
-  model.productId = Convert.toString(item.productId);
+  model.productId = Convert.toNumber(item.productId);
 
   model.id = Convert.toStringID(item._id);
 
@@ -273,10 +192,15 @@ export function ProductModel(item: ProductItem): ProductItem {
 
   model.status = Convert.toEnum<ItemStatus>(ItemStatus, item.status);
 
-  model.variations =
-    typeof item.variations !== "undefined" && item.variations
-      ? item.variations
-      : {};
+  console.log(item.variations);
+
+  if (typeof item.variations !== "undefined" && item.variations) {
+    item.variations = !Array.isArray(item.variations)
+      ? Object.values(item.variations)
+      : item.variations;
+  }
+
+  model.variations = Convert.toArrayObject(ProductVariation, item.variations);
 
   return model;
 }
@@ -325,8 +249,6 @@ export interface ProductItemPayload {
   status: ItemStatus;
 
   media: ImageFileInterface[];
-
-  variations?: { [key: string]: LegacyProductVariationInterface };
 
   updatedBy?: string;
   createdBy?: string;
@@ -383,9 +305,6 @@ export function ProductItemPayloadModel(
   // model.price = Convert.toObject<Price>(price, item.price);
 
   model.status = Convert.toEnum<ItemStatus>(ItemStatus, item.status);
-
-  // model.variations = typeof item.variations !== 'undefined' && item.variations ? item.variations : {};
-  // model.variations = {};
 
   if (typeof item.title !== "undefined") {
     item = item as ProductItem;
@@ -504,7 +423,7 @@ export const Product: ProductManagerInterface = {
       });
     },
     addVariation: (child, parent) => {
-      let model = LegacyProductVariationModel(child);
+      let model = ProductVariationPayloadModel(child);
       return instance.request({
         method: "POST",
         url: process.env.REACT_APP_API_PIM + `/product/${parent}/variation/add`,
@@ -512,7 +431,7 @@ export const Product: ProductManagerInterface = {
       });
     },
     editVariation: (child, parent) => {
-      let model = LegacyProductVariationModel(child);
+      let model = ProductVariationPayloadModel(child);
       return instance.request({
         method: "POST",
         url: process.env.REACT_APP_API_PIM + `/product/${parent}/variation/add`,
@@ -522,7 +441,8 @@ export const Product: ProductManagerInterface = {
     deleteVariation: (child, parent) => {
       return instance.request({
         method: "POST",
-        url: process.env.REACT_APP_API_PIM + `/product/${parent}/variation/add`,
+        url:
+          process.env.REACT_APP_API_PIM + `/product/${parent}/variation/delete`,
         data: {
           variationId: child
         }

@@ -1,14 +1,23 @@
-import React, {BaseSyntheticEvent, Fragment, HTMLAttributes, useEffect, useMemo, useState} from 'react';
-import styles from './styles.module.scss';
-import { ModalSingleSelectListInterface } from '../../api/datalist';
-import { Data, DataItem, getId, Item, ItemManager } from '../../api/Lib/Item';
-import InputHTMLAttributes, { RelationInputHTMLAttributes } from './InputHTMLAttributes';
-import Relation from './Elemenet/Relation';
-import {useRelation} from "../../api/category";
-import {Spinner} from "../Common/Spinner";
+import React, {
+  BaseSyntheticEvent,
+  Fragment,
+  HTMLAttributes,
+  useEffect,
+  useMemo,
+  useState
+} from "react";
+import styles from "./styles.module.scss";
+import { ModalSingleSelectListInterface } from "../../api/datalist";
+import { Data, DataItem, getId, Item, ItemManager } from "../../api/Lib/Item";
+import InputHTMLAttributes, {
+  RelationInputHTMLAttributes
+} from "./InputHTMLAttributes";
+import Relation from "./Elemenet/Relation";
+import { useRelation } from "../../api/category";
+import { Spinner } from "../Common/Spinner";
 
 export interface InputRelationProps extends RelationInputHTMLAttributes<Data> {
-  status?: 'success' | 'danger' | 'warning';
+  status?: "success" | "danger" | "warning";
   iconName?: string;
   message?: string;
   label?: string;
@@ -41,14 +50,13 @@ const InputRelation: React.FC<InputRelationProps> = props => {
     ...rest
   } = props;
 
-
   const [value, setValue] = useState(props.value);
 
   // const {item} = useRelation(entity,value);
 
-
-
-  const [key, setKey] = useState(typeof props.key !== 'undefined' ? props.key : -1);
+  const [key, setKey] = useState(
+    typeof props.key !== "undefined" ? props.key : -1
+  );
   const [hasError, setHasError] = useState(false);
 
   const [showModal, setShowModal] = useState(false);
@@ -95,16 +103,16 @@ const InputRelation: React.FC<InputRelationProps> = props => {
   //   onChange(getId(item.data._id), item.data);
   // }, [item]);
   useEffect(() => {
-    if(typeof value !== 'undefined'){
+    if (typeof value !== "undefined") {
       onChange(getId(value));
     }
-  }, [value]);
+  }, [onChange, value]);
   useEffect(() => {
-    setValue(props.value)
+    setValue(props.value);
   }, [props.value]);
   useEffect(() => {
-    console.log('line:70', props.key);
-    setKey(typeof props.key !== 'undefined' ? props.key : -1);
+    console.log("line:70", props.key);
+    setKey(typeof props.key !== "undefined" ? props.key : -1);
   }, [props.key]);
 
   const RelationType = () => {
@@ -112,13 +120,19 @@ const InputRelation: React.FC<InputRelationProps> = props => {
       <div>
         <div className="input-group m-b">
           <div className="input-group-prepend">
-            <button className="btn btn-primary" onClick={e => setShowModal(true)}>
+            <button
+              className="btn btn-primary"
+              onClick={e => setShowModal(true)}
+            >
               <i className="fa fa-list" />
             </button>
           </div>
           <Relation entity={entity} value={value} />
           <div className="input-group-append">
-            <button className="btn btn-danger" onClick={e => onDelete(value as string)}>
+            <button
+              className="btn btn-danger"
+              onClick={e => onDelete(value as string)}
+            >
               <i className="fa fa-trash" />
             </button>
           </div>
@@ -132,38 +146,63 @@ const InputRelation: React.FC<InputRelationProps> = props => {
       </div>
     );
   };
-  return(
+  return (
     <>
       {label && (
-        <div className={'form-group row ' + (hasError === true ? ' has-error' : '')}>
+        <div
+          className={
+            "form-group row " + (hasError === true ? " has-error" : "")
+          }
+        >
           <label className="col-sm-2 col-sm-2 col-form-label">{label}</label>
           <div className="col-sm-10">
-            <RelationType />
+            {/*<RelationType />*/}
+            <div>
+              <div className="input-group m-b">
+                <div className="input-group-prepend">
+                  <button
+                    className="btn btn-primary"
+                    onClick={e => setShowModal(true)}
+                  >
+                    <i className="fa fa-list" />
+                  </button>
+                </div>
+                <Relation
+                  entity={entity}
+                  value={value}
+                  onClick={e => setShowModal(true)}
+                />
+                <div className="input-group-append">
+                  <button
+                    className="btn btn-danger"
+                    onClick={e => onDelete(value as string)}
+                  >
+                    <i className="fa fa-trash" />
+                  </button>
+                </div>
+              </div>
+              {example && <span className="form-text">{example}</span>}
+              {hasError && (
+                <span className="form-text">
+                  <span className="text-danger">{message}</span>
+                </span>
+              )}
+            </div>
           </div>
         </div>
       )}
-      {!label && <RelationType />}
+      {/*{!label && <RelationType />}*/}
       {modal({
         show: showModal,
         onShow: setShowModal,
         onSelect: e => {
           setValue(e as string);
-
         },
         errors: null,
-        loaded: true,
+        loaded: true
       })}
     </>
   );
 };
 
 export default InputRelation;
-
-
-
-
-
-
-
-
-

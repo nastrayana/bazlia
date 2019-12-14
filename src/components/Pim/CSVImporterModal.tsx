@@ -1,23 +1,26 @@
-import axios from 'axios';
-import React, { Component, useState, useEffect, ChangeEventHandler, InputHTMLAttributes, useCallback } from 'react';
-import { Link } from 'react-router-dom';
-import { Button, Modal } from 'react-bootstrap';
-import { ItemStatus, ModalSingleInterface, ModalSingleSelectListInterface, Notify } from '../../api/datalist';
-import { AttributeSet } from '../../api/attribute-set';
-import { Attribute, AttributeItem } from '../../api/attribute';
-import GeneralListComponent from './GeneralListComponent';
-import { Data, Item } from '../../api/Lib/Item';
-import ImageInput from '../Input/ImageInput';
-import Dropzone from 'react-dropzone';
-import { func } from 'prop-types';
-import { useDropzone } from 'react-dropzone';
+import React, {
+  Component,
+  useState,
+  useEffect,
+  ChangeEventHandler,
+  InputHTMLAttributes,
+  useCallback
+} from "react";
+import { Button, Modal } from "react-bootstrap";
+import {
+  ItemStatus,
+  ModalSingleInterface,
+  ModalSingleSelectListInterface,
+  Notify
+} from "../../api/datalist";
+import { Data, Item } from "../../api/Lib/Item";
+import { useDropzone } from "react-dropzone";
+import { Jobs, JobsItem } from "../../api/jobs";
+import JobsItemComponent from "./JobsItemComponent";
 
-import instance from '../../api/index';
-import { Jobs, JobsItem } from '../../api/jobs';
-import JobsItemComponent from './JobsItemComponent';
-
-interface CSVImporterModalSingleInterface extends ModalSingleInterface<Data, object> {
-  csvType: 'brand' | 'product' | 'attribute' | 'attributeSet' | 'category';
+interface CSVImporterModalSingleInterface
+  extends ModalSingleInterface<Data, object> {
+  csvType: "brand" | "product" | "attribute" | "category";
 }
 
 const CSVImporterModal: React.FC<CSVImporterModalSingleInterface> = props => {
@@ -29,23 +32,6 @@ const CSVImporterModal: React.FC<CSVImporterModalSingleInterface> = props => {
 
   const csvType = props.csvType;
 
-  // useEffect(() => {
-  //   if (props.show) {
-  //     const response = Attribute.request.list({ page: 1, perPage: 5 });
-  //
-  //     response
-  //       .then(function(result) {
-  //         console.log(result.data.content);
-  //         // setData(result.data.content);
-  //       })
-  //       .catch(function(reason) {
-  //         console.log(reason);
-  //       })
-  //
-  //       .finally(function() {});
-  //   }
-  // }, [props.show]);
-
   const handleClose = function() {
     setShow(false);
     onShow(false);
@@ -55,18 +41,13 @@ const CSVImporterModal: React.FC<CSVImporterModalSingleInterface> = props => {
     const uploaders = acceptedFiles.map((file: any) => {
       // Initial FormData
       const formData = new FormData();
-      formData.append('csvFile', file);
-      // formData.append("tags", `codeinfuse, medium, gist`);
-      // formData.append("upload_preset", "pvhilzh7"); // Replace the preset name with your own
-      // formData.append("api_key", "1234567"); // Replace API key with your own Cloudinary key
-      // formData.append("timestamp", (Date.now() / 1000) | 0);
-
+      formData.append("csvFile", file);
       // Make an AJAX upload request using Axios (replace Cloudinary URL below with your own)
 
       const response = Jobs.request[csvType](formData as any)
         .then(function(result) {
           console.log(result.data.content);
-          Notify.Success('File Uploaded!');
+          Notify.Success("File Uploaded!");
           setItem(Jobs.entity.getItem(result));
           setLoaded(true);
           // setData(result.data.content);
@@ -101,7 +82,7 @@ const CSVImporterModal: React.FC<CSVImporterModalSingleInterface> = props => {
     //   // ... perform after upload is successful operation
     // });
     // setImages(fl);
-  }, []);
+  }, [csvType]);
   const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });
 
   useEffect(() => {
@@ -109,7 +90,7 @@ const CSVImporterModal: React.FC<CSVImporterModalSingleInterface> = props => {
   }, [props.show]);
 
   return (
-    <Modal show={show} onHide={handleClose} size={'xl'}>
+    <Modal show={show} onHide={handleClose} size={"xl"}>
       <Modal.Header closeButton>
         <Modal.Title>CSV Importer</Modal.Title>
       </Modal.Header>

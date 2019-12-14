@@ -1,25 +1,22 @@
-import React, { BaseSyntheticEvent, HTMLAttributes, useEffect, useState } from 'react';
-import InputSelect from './Select';
-import InputText, { InputProps } from './Text';
-import { Attribute, AttributeItem, AttributeType } from '../../api/attribute';
-import MultiLingualAttributeOptions from './MultiLingualAttributeOptions';
-import styles from './styles.module.scss';
-import { ModalSingleSelectListInterface } from '../../api/datalist';
-import { Data, getId, Item, ItemManager } from '../../api/Lib/Item';
-import AttributeListModal from '../Pim/AttributeListModal';
-import { Category, CategoryItem } from '../../api/category';
-import { AttributeSet, AttributeSetItem } from '../../api/attribute-set';
+import React, {
+  BaseSyntheticEvent,
+  HTMLAttributes,
+  useEffect,
+  useState
+} from "react";
+import styles from "./styles.module.scss";
+import { ModalSingleSelectListInterface } from "../../api/datalist";
+import { Data, getId, Item, ItemManager } from "../../api/Lib/Item";
 import InputHTMLAttributes, {
   MultipleRelationInputHTMLAttributes,
-  RelationInputHTMLAttributes,
-} from './InputHTMLAttributes';
-import { handleChange } from '../../api/utils';
-import InputRelation from './InputRelation';
-import AttributeSetListModal from '../Pim/AttributeSetListModal';
-import ProductAttributeRelation from './ProductAttributeRelation';
+  RelationInputHTMLAttributes
+} from "./InputHTMLAttributes";
+import { handleChange } from "../../api/utils";
+import InputRelation from "./InputRelation";
 
-export interface InputManyRelationProps extends MultipleRelationInputHTMLAttributes<Data> {
-  status?: 'success' | 'danger' | 'warning';
+export interface InputManyRelationProps
+  extends MultipleRelationInputHTMLAttributes<Data> {
+  status?: "success" | "danger" | "warning";
   iconName?: string;
   message?: string;
   label?: string;
@@ -47,8 +44,10 @@ const InputManyRelation: React.FC<InputManyRelationProps> = props => {
     ...rest
   } = props;
   const [value, setValue] = useState(props.value);
-  const [name, setName] = useState('');
-  const containerClassName = status ? [styles['input-container'], styles[status]].join(' ') : styles['input-container'];
+  const [name, setName] = useState("");
+  const containerClassName = status
+    ? [styles["input-container"], styles[status]].join(" ")
+    : styles["input-container"];
   const [hasError, setHasError] = useState(false);
 
   const [showModal, setShowModal] = useState(false);
@@ -58,14 +57,18 @@ const InputManyRelation: React.FC<InputManyRelationProps> = props => {
 
   const [errors, setErrors] = useState({});
 
-  const [item, setItem] = useState(props.value.length > 0 ? props.value : [entity.entity.getItem()['data']]);
+  const [item, setItem] = useState(
+    props.value.length > 0 ? props.value : [entity.entity.getItem()["data"]]
+  );
 
   useEffect(() => {
     onChange(item);
-  }, [item]);
+  }, [item, onChange]);
   return (
     <>
-      <div className={'form-group row ' + (hasError === true ? ' has-error' : '')}>
+      <div
+        className={"form-group row " + (hasError === true ? " has-error" : "")}
+      >
         <label className="col-sm-2 col-sm-2 col-form-label">{label}</label>
 
         {/*<pre>{Array.isArray(item) && 'a'}</pre>*/}
@@ -77,7 +80,7 @@ const InputManyRelation: React.FC<InputManyRelationProps> = props => {
                 setItem(
                   item.filter(function(v, i) {
                     return k !== i;
-                  }),
+                  })
                 );
               }}
               disabled={false}
@@ -95,9 +98,9 @@ const InputManyRelation: React.FC<InputManyRelationProps> = props => {
             <button
               className="btn btn-primary btn-sm"
               onClick={e => {
-                console.log(entity.entity.getItem()['data']);
+                console.log(entity.entity.getItem()["data"]);
                 console.log(item);
-                const newItem = entity.entity.getItem()['data'];
+                const newItem = entity.entity.getItem()["data"];
                 if (item.length == 0) {
                   setItem([newItem]);
                 } else {

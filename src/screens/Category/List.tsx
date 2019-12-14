@@ -1,44 +1,45 @@
 // @ts-ignore
-import React, { useState, useEffect, HTMLProps } from 'react';
+import React, { useState, useEffect, HTMLProps } from "react";
 
-import axios from 'axios';
+import axios from "axios";
 
-import 'styles/general.scss';
+import "styles/general.scss";
 
-import { BootstrapTable, TableHeaderColumn } from 'react-bootstrap-table';
-import { Link } from 'react-router-dom';
-import GeneralListComponent from '../../components/Pim/GeneralListComponent';
-import Button from 'react-bootstrap/Button';
-import {Category, CategoryItem, useItemList} from '../../api/category';
-import CSVImporterModal from '../../components/Pim/CSVImporterModal';
-import {BooleanCell, StatusCell} from "../../components/Common/DataTable/Cells";
-import {Brand} from "../../api/brand";
+import { BootstrapTable, TableHeaderColumn } from "react-bootstrap-table";
+import { Link } from "react-router-dom";
+import GeneralListComponent from "../../components/Pim/GeneralListComponent";
+import Button from "react-bootstrap/Button";
+import { Category, CategoryItem, useItemList } from "../../api/category";
+import CSVImporterModal from "../../components/Pim/CSVImporterModal";
+import {
+  BooleanCell,
+  StatusCell
+} from "../../components/Common/DataTable/Cells";
+import { Brand } from "../../api/brand";
 
 export default function CategoryList(): any {
   // const response = Category.request.list({ page: 1, perPage: 5 });
   const columns = [
     {
-      Header: 'Key',
-      accessor: 'key',
+      Header: "Commission",
+      accessor: "commission"
     },
     {
-      Header: 'Commission',
-      accessor: 'commission',
+      Header: "Path",
+      accessor: "path"
     },
-    BooleanCell('Variation Allowed', 'variationAllowed'),
-    StatusCell('Status', 'status'),
+    StatusCell("Status", "status")
   ];
   const attr = {
-    link:(id:any) => `/pim/category/${id}`,
-    selectable:false,
-    title:"Categories",
-    columns:columns,
-    btnDelete:true,
-    nameField:"nameTranslations",
-    iconField:"icon",
-  }
-  const {data}  = useItemList(attr, Category)
-
+    link: (id: any) => `/pim/category/${id}/edit`,
+    selectable: false,
+    title: "Categories",
+    columns: columns,
+    btnDelete: true,
+    nameField: "nameTranslations",
+    iconField: "icon"
+  };
+  const { data } = useItemList(attr, Category);
 
   // const [items, setItems] = useState(Category.entity.getList());
   const [csvimporter, setCsvImporter] = useState(false);
@@ -66,15 +67,18 @@ export default function CategoryList(): any {
       <div className="ibox-content m-b-sm border-bottom ">
         <h3>Category Management</h3>
         <p>Please fill the required fields. Key and Name are required.</p>
-        <Link to={'/pim/category/create'} className="btn btn-primary btn-mini btn-delete">
+        <Link
+          to={"/pim/category/create"}
+          className="btn btn-primary btn-mini btn-delete"
+        >
           <i className="fa fa-plus"></i> Create New
-        </Link>{' '}
+        </Link>{" "}
         <button className="btn btn-primary" onClick={e => setCsvImporter(true)}>
           <i className="fa fa-arrow-circle-right"></i> CSV Import
-        </button>{' '}
+        </button>{" "}
         <button className="btn btn-info">
           <i className="fa fa-arrow-circle-down"></i> CSV Export
-        </button>{' '}
+        </button>{" "}
         <hr />
         {/*<GeneralListComponent*/}
         {/*  link={id => `/pim/category/${id}`}*/}
@@ -89,10 +93,12 @@ export default function CategoryList(): any {
         {/*  iconField="icon"*/}
         {/*  nameField="nameTranslations"*/}
         {/*/>*/}
-        <GeneralListComponent
-            {...data}
+        <GeneralListComponent {...data} />
+        <CSVImporterModal
+          onShow={e => setCsvImporter(false)}
+          show={csvimporter}
+          csvType="category"
         />
-        <CSVImporterModal onShow={e => setCsvImporter(false)} show={csvimporter} csvType="category" />
       </div>
     </>
   );

@@ -30,6 +30,21 @@ endif
 	PORT=$(PORT) docker build -t $(TAG) -f Dockerfile .
 	PORT=$(PORT) docker-compose up -d
 
+compose-dev:
+ifeq (,$(wildcard ./src/.env))
+	$(error env file not found)
+endif
+ifndef PORT
+	$(error PORT is not set)
+endif
+ifndef TAG
+	$(error TAG is not set)
+endif
+	@echo building docker image $(TAG)
+	PORT=$(PORT) docker-compose kill
+	PORT=$(PORT) docker build -t $(TAG) -f Dockerfile-dev .
+	PORT=$(PORT) docker-compose up -d
+
 compose-debug:
 ifeq (,$(wildcard ./src/.env))
 	$(error env file not found)

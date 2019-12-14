@@ -64,7 +64,9 @@ export interface GeneralListComponentInterface<T, C extends object = {}>
   onPageChange?: { (page: number): void };
   onPerPageChange?: { (perPage: number): void };
   onCriteriaChange?: { (criteria: ListCriteriaInterface): void };
+  deletedAtField?: keyof T;
   header?: boolean;
+  customBtn?: { (item: T): JSX.Element }[];
 }
 
 export default function GeneralListComponent<T, C extends object>(
@@ -91,6 +93,14 @@ export default function GeneralListComponent<T, C extends object>(
     Convert.toBool(props.firstColumn)
   );
 
+  const customBtn =
+    typeof props.customBtn !== "undefined" ? props.customBtn : [];
+
+  const deletedAtField =
+    typeof props.deletedAtField !== "undefined"
+      ? props.deletedAtField
+      : "deletedAt";
+
   const [meta, setMeta] = useState<MetaInterface>(props.meta);
 
   let tmp: { page?: number; perPage?: number } = {};
@@ -104,6 +114,10 @@ export default function GeneralListComponent<T, C extends object>(
   const [criteria, setCriteria] = useState(
     ListCriteriaModel(tmp as ListCriteriaInterface)
   );
+
+  const isDeleted = (item: T | any): boolean => {
+    return typeof item[deletedAtField] !== "undefined" && item[deletedAtField];
+  };
 
   const [loaded, setLoaded] = useState(props.loaded);
   useEffect(() => {
@@ -189,11 +203,18 @@ export default function GeneralListComponent<T, C extends object>(
                 </div>
               )}
               <div className="d-inline-block">
-                <Link to={link(cell.row.original, value)}>
+                {isDeleted(cell.row.original) && (
                   <span className="p-2 font-weight-bolder">
                     {cell.row.original.name}
                   </span>
-                </Link>
+                )}
+                {!isDeleted(cell.row.original) && (
+                  <Link to={link(cell.row.original, value)}>
+                    <span className="p-2 font-weight-bolder">
+                      {cell.row.original.name}
+                    </span>
+                  </Link>
+                )}
               </div>
             </div>
           );
@@ -241,7 +262,7 @@ export default function GeneralListComponent<T, C extends object>(
         const value = cell.row.original._id;
         return (
           <>
-            {btnEdit && (
+            {!isDeleted(cell.row.original) && btnEdit && (
               <Link
                 className="btn btn-primary btn-mini mr-1"
                 to={link(cell.row.original, value)}
@@ -249,7 +270,7 @@ export default function GeneralListComponent<T, C extends object>(
                 <i className="fa fa-edit" />
               </Link>
             )}
-            {btnDelete && (
+            {!isDeleted(cell.row.original) && btnDelete && (
               <button
                 className="btn btn-danger btn-mini"
                 onClick={e => onDelete && onDelete(cell.cell.value)}
@@ -257,11 +278,12 @@ export default function GeneralListComponent<T, C extends object>(
                 <i className="fa fa-trash"></i>
               </button>
             )}
-            {btnSelect && (
+            {!isDeleted(cell.row.original) && btnSelect && (
               <button className="btn btn-outline-primary btn-mini">
                 <i className="fa fa-check"></i>
               </button>
             )}
+            {customBtn.map(el => el(cell.row.original))}
           </>
         );
       },
@@ -352,7 +374,7 @@ export default function GeneralListComponent<T, C extends object>(
       ...tmp
     });
     // setCriteria({...criteria, ...{page: meta.page}})
-  }, [gotoPage, meta, setPageSize]);
+  }, [criteria, gotoPage, meta, setPageSize]);
 
   useEffect(() => {
     // setPageSize(props.meta.perPage)
@@ -451,7 +473,12 @@ export default function GeneralListComponent<T, C extends object>(
               page.map((row, i) => {
                 prepareRow(row);
                 return (
-                  <tr {...row.getRowProps()}>
+                  <tr
+                    {...row.getRowProps()}
+                    className={
+                      isDeleted(row.original) ? "bg-muted deactive" : ""
+                    }
+                  >
                     {row.cells.map(cell => {
                       return (
                         <td {...cell.getCellProps()}>{cell.render("Cell")}</td>

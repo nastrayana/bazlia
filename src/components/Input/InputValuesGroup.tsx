@@ -5,15 +5,15 @@ import React, {
   InputHTMLAttributes,
   MouseEventHandler,
   useEffect,
-  useState,
-} from 'react';
-import Bootstrap from 'react-bootstrap';
-import styles from './styles.module.scss';
-import { KeyValue } from './AttributeForm';
-import { SelectHTMLAttributes } from './InputHTMLAttributes';
+  useState
+} from "react";
+import Bootstrap from "react-bootstrap";
+import styles from "./styles.module.scss";
+import { SelectHTMLAttributes } from "./InputHTMLAttributes";
 
-export interface InputValuesGroupProps extends SelectHTMLAttributes<HTMLSelectElement> {
-  status?: 'success' | 'danger' | 'warning';
+export interface InputValuesGroupProps
+  extends SelectHTMLAttributes<HTMLSelectElement> {
+  status?: "success" | "danger" | "warning";
   iconName?: string;
   message?: string;
   label?: string;
@@ -36,7 +36,7 @@ export interface KeyValueDeleted {
 class OptionManager {
   options: KeyValueDeleted[];
 
-  constructor(values: KeyValue[], selected: string) {
+  constructor(values: any[], selected: string) {
     const options: KeyValueDeleted[] = [];
 
     values.forEach(function(v, i, kv) {
@@ -75,7 +75,9 @@ const InputValuesGroup: React.FC<InputValuesGroupProps> = props => {
 
   const [value, setValue] = useState(defaultValue);
 
-  const containerClassName = status ? [styles['input-container'], styles[status]].join(' ') : styles['input-container'];
+  const containerClassName = status
+    ? [styles["input-container"], styles[status]].join(" ")
+    : styles["input-container"];
 
   const [hasError, setHasError] = useState(false);
 
@@ -92,12 +94,12 @@ const InputValuesGroup: React.FC<InputValuesGroupProps> = props => {
   function getOptions(data: KeyValueDeleted[]) {
     const values = new Map();
 
-    if (typeof data !== 'undefined') {
+    if (typeof data !== "undefined") {
       data.forEach(function(v, k) {
         const option = getOption(v);
         values.set(v.key, option);
-        console.log('forEach v', v);
-        console.log('forEach k', k);
+        console.log("forEach v", v);
+        console.log("forEach k", k);
       });
       // console.log(Array.from( values.values() ));
     }
@@ -107,10 +109,12 @@ const InputValuesGroup: React.FC<InputValuesGroupProps> = props => {
 
   function getOption(option: KeyValueDeleted) {
     const object: any = {};
-    object.key = typeof option.key !== 'undefined' ? option.key : false;
-    object.value = typeof option.value !== 'undefined' ? option.value : false;
-    object.deleted = typeof option.deleted !== 'undefined' ? option.deleted : false;
-    object.deleted = typeof option.deleted !== 'undefined' ? option.deleted : false;
+    object.key = typeof option.key !== "undefined" ? option.key : false;
+    object.value = typeof option.value !== "undefined" ? option.value : false;
+    object.deleted =
+      typeof option.deleted !== "undefined" ? option.deleted : false;
+    object.deleted =
+      typeof option.deleted !== "undefined" ? option.deleted : false;
     return object;
   }
 
@@ -122,7 +126,7 @@ const InputValuesGroup: React.FC<InputValuesGroupProps> = props => {
   function deleteOption(event: any, id?: string) {
     // if(optionValues.)
 
-    console.log('deleteOption', id);
+    console.log("deleteOption", id);
     const item = optionValues.get(id);
 
     const values = new Map(optionValues);
@@ -134,10 +138,10 @@ const InputValuesGroup: React.FC<InputValuesGroupProps> = props => {
     setOptionValues(values);
     // event.target.value = values;
 
-    console.log('deleteOption');
+    console.log("deleteOption");
     console.log(optionValues);
     const vakues = Array.from(optionValues.values());
-    console.log(['a', 'b']);
+    console.log(["a", "b"]);
     console.log(vakues);
     console.log(JSON.parse(JSON.stringify(vakues)));
     fireChangeValueEvent();
@@ -156,7 +160,7 @@ const InputValuesGroup: React.FC<InputValuesGroupProps> = props => {
 
     setOptionValues(values);
     const vakues = Array.from(optionValues.values());
-    console.log(['a', 'b']);
+    console.log(["a", "b"]);
     console.log(vakues);
     console.log(JSON.parse(JSON.stringify(vakues)));
     fireChangeValueEvent();
@@ -177,10 +181,10 @@ const InputValuesGroup: React.FC<InputValuesGroupProps> = props => {
   }
 
   function fireChangeValueEvent() {
-    const values: KeyValue[] = [];
+    const values: any = [];
 
     optionValues.forEach(function(v, i, kv) {
-      if (typeof v.deleted === 'undefined') {
+      if (typeof v.deleted === "undefined") {
         v.deleted = false;
       }
 
@@ -200,7 +204,7 @@ const InputValuesGroup: React.FC<InputValuesGroupProps> = props => {
     let selected = false;
     let first = false;
 
-    if (typeof optionValues !== 'undefined') {
+    if (typeof optionValues !== "undefined") {
       optionValues.forEach(function(option, k) {
         if (!option.deleted) {
           if (option.key === defaultValue) {
@@ -218,16 +222,18 @@ const InputValuesGroup: React.FC<InputValuesGroupProps> = props => {
       // setValue(first);
       onChange && onChange(first);
     }
-    console.log('Selected', selected, first);
+    console.log("Selected", selected, first);
   }
 
   useEffect(() => {
-    console.log('value changed!');
+    console.log("value changed!");
     setOptionValues(getOptions(props.values));
-  }, [props.values]);
+  }, [getOptions, props.values]);
 
   return (
-    <div className={'form-group row ' + (hasError === true ? ' has-error' : '')}>
+    <div
+      className={"form-group row " + (hasError === true ? " has-error" : "")}
+    >
       <label className="col-sm-2 col-sm-2 col-form-label">{label}</label>
       <fieldset className="col-sm-10">
         {Array.from(optionValues.values()).map((item: any) => (
@@ -246,7 +252,10 @@ const InputValuesGroup: React.FC<InputValuesGroupProps> = props => {
               </div>
               <input
                 type="text"
-                className={'form-control ' + (item.deleted === true ? 'todo-completed' : '')}
+                className={
+                  "form-control " +
+                  (item.deleted === true ? "todo-completed" : "")
+                }
                 value={item.value}
                 onChange={event => changeText(event, item.key)}
                 disabled={item.deleted === true}
@@ -434,7 +443,7 @@ const InputValuesGroup: React.FC<InputValuesGroupProps> = props => {
 // }
 
 InputValuesGroup.defaultProps = {
-  defaultValue: '',
+  defaultValue: ""
 };
 
 export default InputValuesGroup;

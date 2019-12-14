@@ -1,11 +1,11 @@
-import React, { useState, useEffect, HTMLProps, Fragment } from 'react';
+import React, { useState, useEffect, HTMLProps, Fragment } from "react";
 
-import 'styles/general.scss';
+import "styles/general.scss";
 
-import { Brand, BrandItem } from '../../api/brand';
+import { Brand, BrandItem } from "../../api/brand";
 
-import BrandItemComponent from '../../components/Pim/BrandItemComponent';
-import { PageComponentProps } from '../../api/datalist';
+import BrandItemComponent from "../../components/Pim/BrandItemComponent";
+import { PageComponentProps } from "../../api/datalist";
 
 export default function CreateBrand({ match }: PageComponentProps) {
   const [item, setItem] = useState(Brand.entity.getItem());
@@ -22,10 +22,6 @@ export default function CreateBrand({ match }: PageComponentProps) {
     response
       .then(function(result) {
         console.log(result.data);
-
-        const attributeset = Brand.entity.getItem(result);
-
-        console.log(attributeset);
 
         setItem(result.data.content);
       })

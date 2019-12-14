@@ -1,21 +1,25 @@
-import axios from 'axios';
-import React, { Component, useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { Button, Modal } from 'react-bootstrap';
-import { ItemStatus, ModalSingleSelectListInterface } from '../../api/datalist';
-import {Category, CategoryItem, useItemList} from '../../api/category';
-import GeneralListComponent from './GeneralListComponent';
-import { Item } from '../../api/Lib/Item';
-import {BooleanCell, StatusCell} from "../Common/DataTable/Cells";
+import axios from "axios";
+import React, { Component, useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { Button, Modal } from "react-bootstrap";
+import { ItemStatus, ModalSingleSelectListInterface } from "../../api/datalist";
+import { Category, CategoryItem, useItemList } from "../../api/category";
+import GeneralListComponent, {
+  GeneralListComponentInterface
+} from "./GeneralListComponent";
+import { Item } from "../../api/Lib/Item";
+import { BooleanCell, StatusCell } from "../Common/DataTable/Cells";
 
-const CategoryListModal: React.FC<ModalSingleSelectListInterface<CategoryItem, object>> = props => {
+const CategoryListModal: React.FC<
+  ModalSingleSelectListInterface<CategoryItem, object>
+> = props => {
   const [show, setShow] = useState(props.show);
 
   const { onShow, items, onSelect, ...rest } = props;
 
   // const [data, setData] = useState(Category.entity.getList());
 
-  const [select, setSelect] = useState('');
+  const [select, setSelect] = useState("");
 
   // const [loaded, setLoaded] = useState(false);
 
@@ -25,26 +29,26 @@ const CategoryListModal: React.FC<ModalSingleSelectListInterface<CategoryItem, o
 
   const columns = [
     {
-      Header: 'Key',
-      accessor: 'key',
+      Header: "Key",
+      accessor: "key"
     },
     {
-      Header: 'Commission',
-      accessor: 'commission',
+      Header: "Commission",
+      accessor: "commission"
     },
-    BooleanCell('Variation Allowed', 'variationAllowed'),
-    StatusCell('Status', 'status'),
+    BooleanCell("Variation Allowed", "variationAllowed"),
+    StatusCell("Status", "status")
   ];
   const attr = {
-    link:(id:any) => `/pim/category/${id}`,
-    selectable:true,
-    title:"Categories",
-    columns:columns,
-    btnDelete:true,
-    nameField:"nameTranslations",
-    iconField:"icon",
-  }
-  const {data}  = useItemList(attr, Category)
+    link: (id: any) => `/pim/category/${id}`,
+    selectable: true,
+    title: "Categories",
+    columns: columns,
+    btnDelete: true,
+    nameField: "nameTranslations",
+    iconField: "icon"
+  };
+  const { data, load } = useItemList(attr, Category, true);
 
   //
   // const columns = [
@@ -121,20 +125,20 @@ const CategoryListModal: React.FC<ModalSingleSelectListInterface<CategoryItem, o
     onShow(false);
   };
   useEffect(() => {
+    if (props.show) {
+      console.log("Load");
+      load();
+    }
     setShow(props.show);
-  }, [props.show]);
+  }, [load, props.show]);
   return (
-    <Modal show={show} onHide={handleClose} size={'xl'}>
+    <Modal show={show} onHide={handleClose} size={"xl"}>
       <Modal.Header closeButton>
         <Modal.Title>Add Existing Categorys</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {/*{JSON.stringify(items.data)}*/}
-        <GeneralListComponent
-          {...rest}
-          {...data}
-          onSelect={setSelect}
-        />
+        <GeneralListComponent {...rest} {...data} onSelect={setSelect} />
       </Modal.Body>
       <Modal.Footer>
         <Button variant="secondary" onClick={handleClose}>

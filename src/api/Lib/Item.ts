@@ -1,16 +1,20 @@
-import { ResponseData } from './Response';
-import { FuncIdReturnPromiseDataItem, PromiseDataItemResponseType } from './Promise';
+import { ResponseData } from "./Response";
+import {
+  FuncIdReturnPromiseDataItem,
+  PromiseDataItemResponseType
+} from "./Promise";
 
-import { FuncSetList } from './List';
+import { FuncSetList } from "./List";
 import {
   FuncIdReturnPromiseDataResult,
   FuncItemReturnPromiseDataItem,
   FuncPageListReturnPromiseDataList,
   FuncResponseDataItemReturnDataItem,
   FuncResponseDataListReturnDataList,
-  PageList,
-} from '../datalist';
-import { processItem, processList } from './Processor';
+  Notify,
+  PageList
+} from "../datalist";
+import { processDelete, processItem, processList } from "./Processor";
 
 export interface Data {
   _id: IdObject;
@@ -29,7 +33,7 @@ export type IdOid = { $oid: string };
 export type IdObject = IdString | IdOid;
 
 export function getId(id: IdObject): string {
-  if (typeof id === 'string') {
+  if (typeof id === "string") {
     return id;
   } else {
     return id.$oid;
@@ -38,8 +42,12 @@ export function getId(id: IdObject): string {
 
 export type GetItemType<T extends Data> = FuncIdReturnPromiseDataItem<T>;
 
-export type MapIdToItemType<T extends Data> = { (child: IdObject, parent: IdObject): Promise<ResponseData<T>> };
-export type MapItemToItemType<T extends Data, R> = { (child: R, parent: IdObject): Promise<ResponseData<T>> };
+export type MapIdToItemType<T extends Data> = {
+  (child: IdObject, parent: IdObject): Promise<ResponseData<T>>;
+};
+export type MapItemToItemType<T extends Data, R> = {
+  (child: R, parent: IdObject): Promise<ResponseData<T>>;
+};
 // export type MapIdToItemType<T extends Data> = { (child: IdObject, parent: IdObject): Promise<ResponseData<T>> };
 
 export type FuncSetItem<T extends Data> = { (item: DataItem<T>): void };
@@ -57,17 +65,24 @@ export type GetEntity<T extends Data> = FuncResponseDataItemReturnDataItem<T>;
 
 export type GetEntities<T extends Data> = FuncResponseDataListReturnDataList<T>;
 
+export type GetLink<T extends Data> = { (item: T): string };
+
 export type GetGeneralEntity<T extends Data> = {
-  (response: ResponseData<DataItem<T>> | undefined, mapper: (element: T) => T): DataItem<T>;
+  (
+    response: ResponseData<DataItem<T>> | undefined,
+    mapper: (element: T) => T
+  ): DataItem<T>;
 };
 
 export interface ItemEntity<T extends Data> {
   getItem: GetEntity<T>;
   getList: GetEntities<T>;
+  getLink: GetLink<T>;
 }
 export interface ItemRequest<T extends Data> {
   list: ListItemType<T>;
   get: GetItemType<T>;
+  getById: GetItemType<T>;
   create: CreateItemType<T>;
   update: UpdateItemType<T>;
   delete: DeleteItemType;
@@ -89,9 +104,13 @@ export interface ItemManager<T extends Data> {
 
 type ValidationErrorType = {};
 
-type FuncValidationErrorSetterType<T extends Data> = { (errors: ValidationErrorType): void };
+type FuncValidationErrorSetterType<T extends Data> = {
+  (errors: ValidationErrorType): void;
+};
 
-type FuncCreateItemType<T extends Data> = { (manager: ItemManager<T>, item: T): void };
+type FuncCreateItemType<T extends Data> = {
+  (manager: ItemManager<T>, item: T): void;
+};
 
 export type FuncSetLoaded = { (val: boolean): void };
 
@@ -135,7 +154,7 @@ export class Item<T extends Data> implements ItemInterface<T> {
     loaded: boolean,
     setItem?: FuncSetItem<T>,
     created = false,
-    setCreated?: FuncSetBoolean,
+    setCreated?: FuncSetBoolean
   ) {
     this.errors = setErrors;
 
@@ -149,25 +168,89 @@ export class Item<T extends Data> implements ItemInterface<T> {
 
     this.created = created;
 
-    if (typeof setCreated !== 'undefined') {
+    if (typeof setCreated !== "undefined") {
       this.setCreated = setCreated;
     }
   }
 
   Create(item: T): void {
-    if (typeof this.setter !== 'undefined') {
+    if (typeof this.setter !== "undefined") {
       const request = this.manager.request.create(item);
 
-      processItem<T>(request, this.setter, this.manager.entity.getItem, this.setLoaded, 'Created Successfully!');
+      processItem<T>(
+        request,
+        this.setter,
+        this.manager.entity.getItem,
+        this.setLoaded,
+        "Created Successfully!",
+        function(response, setter, getter) {
+          let data: any = typeof response.data.content.data
+            ? response.data.content.data
+            : false;
+          if (data && data.status !== "OK") {
+            setter(getter(response));
+          }
+        }
+      );
     }
   }
 
   Get(id: string | IdOid | undefined): void {
-    if (typeof this.setter !== 'undefined') {
-      if (typeof id !== 'undefined') {
+    if (typeof this.setter !== "undefined") {
+      if (typeof id !== "undefined") {
         const request = this.manager.request.get(id);
-        processItem<T>(request, this.setter, this.manager.entity.getItem, this.setLoaded, '');
-        if (typeof this.setCreated !== 'undefined') {
+        processItem<T>(
+          request,
+          this.setter,
+          this.manager.entity.getItem,
+          this.setLoaded,
+          "",
+          function(response, setter, getter) {
+            setter(getter(response));
+          }
+        );
+        if (typeof this.setCreated !== "undefined") {
+          this.setCreated(true);
+        }
+      } else {
+        this.setter(this.manager.entity.getItem());
+        this.setLoaded(true);
+      }
+    }
+  }
+
+  GetById(id: string | IdOid | undefined): void {
+    if (typeof this.setter !== "undefined") {
+      if (typeof id !== "undefined") {
+        let setter: FuncSetItem<T> = this.setter;
+
+        const setCache = function(item: DataItem<T>) {
+          localStorage.setItem(
+            getId(item.data.id) as string,
+            JSON.stringify(item)
+          );
+          setter(item);
+        };
+
+        let str = localStorage.getItem(getId(id));
+        if (str) {
+          setter(JSON.parse(str));
+          this.setLoaded(true);
+        } else {
+          const request = this.manager.request.getById(id);
+          processItem<T>(
+            request,
+            setCache,
+            this.manager.entity.getItem,
+            this.setLoaded,
+            "",
+            function(response, setter, getter) {
+              setter(getter(response));
+            }
+          );
+        }
+
+        if (typeof this.setCreated !== "undefined") {
           this.setCreated(true);
         }
       } else {
@@ -180,24 +263,72 @@ export class Item<T extends Data> implements ItemInterface<T> {
   List(page: PageList, setter: FuncSetList<T>): void {
     const request = this.manager.request.list(page);
 
-    processList<T>(request, setter, this.manager.entity.getList, this.setLoaded);
+    processList<T>(
+      request,
+      setter,
+      this.manager.entity.getList,
+      this.setLoaded
+    );
   }
 
   Update(item: T): void {
-    if (typeof this.setter !== 'undefined') {
+    if (typeof this.setter !== "undefined") {
       const request = this.manager.request.update(item);
 
-      processItem<T>(request, this.setter, this.manager.entity.getItem, this.setLoaded, 'Updated Successfully!');
+      processItem<T>(
+        request,
+        this.setter,
+        this.manager.entity.getItem,
+        this.setLoaded,
+        "Updated Successfully!",
+        function(response, setter, getter) {
+          if (
+            response &&
+            typeof response.data !== "undefined" &&
+            typeof response.data.content !== "undefined"
+          ) {
+            let data: any = typeof response.data.content.data
+              ? response.data.content.data
+              : false;
+            if (data && data.status !== "OK") {
+              setter(getter(response));
+            } else {
+              window.location.reload();
+            }
+          }
+        }
+      );
+    }
+  }
+
+  Delete(id: string): void {
+    if (Notify.Confirm("Are you sure?")) {
+      const request = this.manager.request.delete(id);
+      processDelete<T>(
+        request,
+        this.manager.entity.getItem,
+        this.setLoaded,
+        "Deleted Successfully!"
+      );
     }
   }
 
   Map<R>(child: R, parent: string, mapper: string): void {
-    if (typeof this.setter !== 'undefined') {
+    if (typeof this.setter !== "undefined") {
       const req: any = this.manager.request;
-      if (typeof req[mapper] !== 'undefined') {
+      if (typeof req[mapper] !== "undefined") {
         const request = req[mapper](child, parent);
 
-        processItem<T>(request, this.setter, this.manager.entity.getItem, this.setLoaded, 'Saved Successfully!');
+        processItem<T>(
+          request,
+          this.setter,
+          this.manager.entity.getItem,
+          this.setLoaded,
+          "Saved Successfully!",
+          function(response, setter, getter) {
+            setter(getter(response));
+          }
+        );
       }
     }
   }
