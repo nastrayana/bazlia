@@ -252,3 +252,8 @@ export const User: UserManagerInterface = {
     }
   }
 };
+//
+//
+// /user/verification/check : check verification code
+// /user/address : userAddressAdd
+// /user/address/{addressId} : userAddressEdit

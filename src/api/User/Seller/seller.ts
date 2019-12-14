@@ -19,6 +19,12 @@ export const SellerInfoModel = function(
   item: SellerInfoInterface
 ): SellerInfoInterface {
   let model: SellerInfoInterface = <SellerInfoInterface>{};
+
+  if(!item){
+    item = model;
+
+  }
+
   model.generalInfo = SellerGeneralInfoModel(
     typeof item.generalInfo !== "undefined"
       ? item.generalInfo

@@ -31,12 +31,12 @@ import { createStore } from "redux";
 import { MenuModel, reducerAll } from "./api/utils";
 import { CreateJobsPage, JobsListPage } from "./screens/Jobs";
 import {
-  CreateOperatorUserPage,
+  CreateOperatorUserPage, CreateRolePage,
   CreateSellerUserPage,
   CreateUserPage,
-  EditOperatorUserPage,
+  EditOperatorUserPage, EditRolePage,
   EditSellerUserPage,
-  UserListPage,
+  UserListPage,RoleListPage,
   // RoleListPage,
   UserOperatorListPage,
   UserSellerListPage
@@ -116,15 +116,21 @@ const App: React.FC = () => {
             static: false
           },
           {
-            name: "user.role.list",
-            title: "Seller List",
-            link: "/user/seller",
-            static: false
-          },
-          {
             name: "user.seller.create",
             title: "Create Seller",
             link: "/user/seller/create",
+            static: false
+          },
+          {
+            name: "user.role.list",
+            title: "Role List",
+            link: "/user/role",
+            static: false
+          },
+          {
+            name: "user.role.create",
+            title: "Create Role",
+            link: "/user/role/create",
             static: false
           }
         ]
@@ -451,6 +457,19 @@ const App: React.FC = () => {
                       <Route
                         path="/user/seller/:id/edit"
                         component={EditSellerUserPage}
+                      />
+
+
+                      <Route exact path="/user/role">
+                        <RoleListPage />
+                      </Route>
+                      <Route
+                        path="/user/role/create"
+                        component={CreateRolePage}
+                      />
+                      <Route
+                        path="/user/role/:id/edit"
+                        component={EditRolePage}
                       />
 
                       <Route exact path="/user/operator">

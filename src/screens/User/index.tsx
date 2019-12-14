@@ -16,6 +16,8 @@ import UserSellerList from "./SellerList";
 import CreateSellerUser from "./SellerCreate";
 import EditSellerUser from "./SellerEdit";
 import UserOperatorList from "./OperatorList";
+import RoleList from "./RoleList";
+import CreateRole from "./CreateRole";
 
 export const CreateUserPage = CreateUser;
 export const UserListPage = UserList;
@@ -26,3 +28,7 @@ export const UserSellerListPage = UserSellerList;
 export const EditOperatorUserPage = EditSellerUser;
 export const CreateOperatorUserPage = CreateSellerUser;
 export const UserOperatorListPage = UserOperatorList;
+
+export const EditRolePage = CreateRole;
+export const CreateRolePage = CreateRole;
+export const RoleListPage = RoleList;

@@ -17,16 +17,13 @@ import {
 } from "../../components/Common/DataTable/Cells";
 import { Category, useItemList } from "../../api/category";
 import { Seller } from "../../api/User/seller";
+import {Role} from "../../api/User/role";
 
-export default function UserSellerList(): any {
+export default function RoleList(): any {
   // const response = User.request.list({ page: 1, perPage: 5 });
 
   const columns = [
-    StringCell("First Name", "firstName"),
-    StringCell("Last Name", "lastName"),
-    StringCell("Mobile", "mobile"),
-    StringCell("Email", "email"),
-    StringCell("userId", "userId")
+    StringCell("Name", "name"),
     // StringCell('userType','userType' ),
     // {
     //     Header: 'userType',
@@ -44,60 +41,27 @@ export default function UserSellerList(): any {
   const attr = {
     link: (id: any, data: UserItem) => `/user/${data.userId}`,
     selectable: false,
-    title: "Users",
-    nameField: "title",
+    title: "Roles",
+    nameField: "name",
     columns: columns,
-    btnDelete: false,
+    btnDelete: true,
     iconField: "icon"
   };
-  const { data } = useItemList(attr, Seller);
-  // const [items, setItems] = useState(User.entity.getList());
-  const [csvimporter, setCsvImporter] = useState(false);
-
-  // useEffect(() => {
-  //   response
-  //     .then(function(result) {
-  //       console.log(result.data);
-  //       const userlist = User.entity.getList(result);
-  //       console.log(userlist);
-  //
-  //       setItems(result.data.content);
-  //     })
-  //     .catch(function(reason) {
-  //       console.log(reason);
-  //     })
-  //
-  //     .finally(function() {});
-  // }, []);
+  const { data } = useItemList(attr, Role);
   return (
     <div className="ibox-content m-b-sm border-bottom ">
-      <h3>Seller Management</h3>
+      <h3>Role Management</h3>
       <p>Please fill the required fields. Key and Name are required.</p>
       <Link
-        to={"/user/seller/create"}
+        to={"/user/role/create"}
         className="btn btn-primary btn-mini btn-delete"
       >
-        <i className="fa fa-plus"></i> Create New Seller
+        <i className="fa fa-plus" /> Create New Role
       </Link>{" "}
       <hr />
       <GeneralListComponent
         {...data}
-        nameField="lastName"
-        // firstColumn={true}
       />
-      {/*<GeneralListComponent*/}
-      {/*  link={(id,data) => `/pim/user/${data.userId}`}*/}
-      {/*  selectable={false}*/}
-      {/*  title="Users"*/}
-      {/*  columns={columns}*/}
-      {/*  items={items.data}*/}
-      {/*  meta={items.meta}*/}
-      {/*  nameField="title"*/}
-      {/*  btnEdit={true}*/}
-      {/*  errors={null}*/}
-      {/*  loaded={true}*/}
-      {/*  btnDelete={true}*/}
-      {/*/>*/}
     </div>
   );
 }
