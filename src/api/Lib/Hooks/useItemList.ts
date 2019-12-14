@@ -43,7 +43,7 @@ export const useItemList = function<
 
   const Manager = new Item<T>(entity, setErrors, setLoaded, loaded);
 
-  const getList = useCallback(function() {
+  const getList = function() {
     console.log(!loaded, lazyLoaded);
     if (!loaded && lazyLoaded) {
       Manager.List(
@@ -55,7 +55,7 @@ export const useItemList = function<
         setItems
       );
     }
-  });
+  };
 
   useEffect(() => {
     getList();
