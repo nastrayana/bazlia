@@ -5,19 +5,23 @@ import {ProvinceModel} from "../province";
 import {CityModel} from "../city";
 import {NeighborhoodModel} from "../neighborhood";
 
-export interface SellerReturnInfoInterface extends AddressItem {}
+export interface SellerContactPersonInterface {
+    email: string,
+    familyName: string,
+    firstName: string,
+    mobilePhone: string,
+}
 
 
-export const SellerReturnInfoModel = function(
-    item: SellerReturnInfoInterface
-): SellerReturnInfoInterface {
-    let model: SellerReturnInfoInterface = <SellerReturnInfoInterface>{};
-    model.postalCode = Convert.toString(item.postalCode);
-    model.postalAddress = Convert.toString(item.postalAddress);
-    model.country = CountryModel(item.country);
-    model.province = ProvinceModel(item.province);
-    model.city = CityModel(item.city);
-    model.neighborhood = NeighborhoodModel(item.neighborhood);
+export const SellerContactPersonModel = function(
+    item: SellerContactPersonInterface
+): SellerContactPersonInterface {
+    let model: SellerContactPersonInterface = <SellerContactPersonInterface>{};
+
+    model.email = Convert.toString(item.email);
+    model.familyName = Convert.toString(item.familyName);
+    model.firstName = Convert.toString(item.firstName);
+    model.mobilePhone = Convert.toString(item.mobilePhone);
 
     return model;
 };

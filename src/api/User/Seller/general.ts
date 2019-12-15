@@ -7,6 +7,7 @@ export interface SellerGeneralInfoInterface extends AddressItem {
   email: string;
   landPhone: string;
   mobilePhone: string;
+  isVatObliged: boolean;
 }
 
 export const SellerGeneralInfoModel = function(
@@ -22,6 +23,12 @@ export const SellerGeneralInfoModel = function(
     model.type = Convert.toString(item.type);
 
     model.email = Convert.toString(item.email);
+
+    model.mobilePhone = Convert.toString(item.mobilePhone);
+
+    model.isVatObliged = Convert.toBool(item.isVatObliged);
+
+    model.landPhone = Convert.toString(item.landPhone);
   }
 
   return model;

@@ -1,7 +1,7 @@
 import { ResponseData } from "./Response";
 import {
   FuncIdReturnPromiseDataItem,
-  PromiseDataItemResponseType
+  PromiseDataItemResponseType, PromiseDataListResponseType
 } from "./Promise";
 
 import { FuncSetList } from "./List";
@@ -57,7 +57,7 @@ export type DeleteItemType = FuncIdReturnPromiseDataResult;
 export type CreateItemType<T extends Data> = FuncItemReturnPromiseDataItem<T>;
 export type UpdateItemType<T extends Data> = FuncItemReturnPromiseDataItem<T>;
 
-export type ListItemType<T extends Data> = FuncPageListReturnPromiseDataList<T>;
+export type ListItemType<T extends Data, P = T> = FuncPageListReturnPromiseDataList<T,P>;
 
 export type ItemMapperType<T extends Data> = { (item: T | any): T };
 
@@ -79,16 +79,16 @@ export interface ItemEntity<T extends Data> {
   getList: GetEntities<T>;
   getLink: GetLink<T>;
 }
-export interface ItemRequest<T extends Data> {
-  list: ListItemType<T>;
+export interface ItemRequest<T extends Data, P = T> {
+  list: ListItemType<T, P>;
   get: GetItemType<T>;
   getById: GetItemType<T>;
   create: CreateItemType<T>;
   update: UpdateItemType<T>;
   delete: DeleteItemType;
 }
-export interface ItemManager<T extends Data> {
-  request: ItemRequest<T>;
+export interface ItemManager<T extends Data, P = T> {
+  request: ItemRequest<T, P>;
   entity: ItemEntity<T>;
   mapper: ItemMapperType<T>;
 }
@@ -102,27 +102,45 @@ export interface ItemManager<T extends Data> {
 //
 // }
 
+
+export const EmptyPromise  = function<T extends Data, P>(page: PageList<T, P>): PromiseDataListResponseType<T> {
+
+  let model: PromiseDataListResponseType<T> = {
+
+    then : function<T>(){
+      return {} as Promise<T>;
+    },
+    catch : function<T>(){
+    return {} as Promise<T>;
+    }
+  } as PromiseDataListResponseType<T>;
+
+
+  return model;
+}
+
+
 type ValidationErrorType = {};
 
 type FuncValidationErrorSetterType<T extends Data> = {
   (errors: ValidationErrorType): void;
 };
 
-type FuncCreateItemType<T extends Data> = {
-  (manager: ItemManager<T>, item: T): void;
+type FuncCreateItemType<T extends Data, P> = {
+  (manager: ItemManager<T, P>, item: T): void;
 };
 
 export type FuncSetLoaded = { (val: boolean): void };
 
 export type FuncSetBoolean = { (val: boolean): void };
 
-interface ItemInterface<T extends Data> {
+interface ItemInterface<T extends Data, P> {
   setter?: FuncSetItem<T>;
   errors: FuncValidationErrorSetterType<T>;
-  manager: ItemManager<T>;
+  manager: ItemManager<T, P>;
   Create(item: T): void;
   Update(item: T): void;
-  List(page: PageList, setter: FuncSetList<T>): void;
+  List(page: PageList<T, P>, setter: FuncSetList<T>): void;
   Get(id: IdObject): void;
   setLoaded: FuncSetLoaded;
   loaded: boolean;
@@ -130,12 +148,13 @@ interface ItemInterface<T extends Data> {
   created?: boolean;
 }
 
-export class Item<T extends Data> implements ItemInterface<T> {
+// export class Item<T extends Data, E extends ItemManager<T,P>, P = T> implements ItemInterface<T, P> {
+export class Item<T extends Data, P = T> implements ItemInterface<T, P> {
   errors: FuncValidationErrorSetterType<T>;
 
   setter?: FuncSetItem<T>;
 
-  manager: ItemManager<T>;
+  manager: ItemManager<T, P>;
 
   setLoaded: FuncSetLoaded;
 
@@ -148,7 +167,7 @@ export class Item<T extends Data> implements ItemInterface<T> {
   private _this: any;
 
   constructor(
-    manager: ItemManager<T>,
+    manager: ItemManager<T, P>,
     setErrors: FuncValidationErrorSetterType<T>,
     setLoaded: FuncSetLoaded,
     loaded: boolean,
@@ -260,7 +279,8 @@ export class Item<T extends Data> implements ItemInterface<T> {
     }
   }
 
-  List(page: PageList, setter: FuncSetList<T>): void {
+  List(page: PageList<T, P>, setter: FuncSetList<T>): void {
+
     const request = this.manager.request.list(page);
 
     processList<T>(

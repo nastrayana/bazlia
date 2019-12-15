@@ -14,6 +14,10 @@ const SellerShipmentInfoCityComponent: React.FC<
     setItem(props.item);
   }, [props.item]);
 
+
+    useEffect(() => {
+        onChange(item)
+    }, [item]);
   return (
     <>
       <InputText

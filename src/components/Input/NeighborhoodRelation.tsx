@@ -9,21 +9,21 @@ import InputHTMLAttributes, {
 import Select from "react-select";
 import {useItemList, UseItemListPropsInterface} from "../../api/Lib/Hooks/useItemList";
 import {StringCell} from "../Common/DataTable/Cells";
-import {Country,  CountryItem} from "../../api/User/country";
-import {Province, ProvinceItem, ProvinceListPayloadItem} from "../../api/User/province";
+import {City,  CityItem} from "../../api/User/city";
+import {Neighborhood, NeighborhoodItem, NeighborhoodListPayloadItem} from "../../api/User/neighborhood";
 
-export interface ProvinceRelationProps
+export interface NeighborhoodRelationProps
   extends MultipleRelationInputHTMLAttributes<Data> {
   label?: string;
   required?: boolean;
   example?: string;
-  value: ProvinceItem;
-  country: CountryItem;
-  onChange: { (items: ProvinceItem): void };
+  value: NeighborhoodItem;
+  city: CityItem;
+  onChange: { (items: NeighborhoodItem): void };
 }
 
 
-const ProvinceRelation: React.FC<ProvinceRelationProps> = props => {
+const NeighborhoodRelation: React.FC<NeighborhoodRelationProps> = props => {
   const {
     defaultValue,
     placeholder,
@@ -34,7 +34,7 @@ const ProvinceRelation: React.FC<ProvinceRelationProps> = props => {
     ...rest
   } = props;
 
-  const [value, setValue] = useState<ProvinceItem>(props.value);
+  const [value, setValue] = useState<NeighborhoodItem>(props.value);
 
   const [hasError, setHasError] = useState(false);
 
@@ -44,7 +44,7 @@ const ProvinceRelation: React.FC<ProvinceRelationProps> = props => {
     ];
 
   const attr = {
-    link: (id: any, data: ProvinceItem) => `/user/${data.id}`,
+    link: (id: any, data: NeighborhoodItem) => `/user/${data.id}`,
     selectable: false,
     title: "Permissions",
     nameField: "name",
@@ -53,14 +53,14 @@ const ProvinceRelation: React.FC<ProvinceRelationProps> = props => {
     iconField: "icon"
   } ;
 
-  const { items, data, load, loaded, reload, setPageItem, pageItem, setLazyLoaded } = useItemList(attr, Province, false);
+  const { items, data, load, loaded, reload, setPageItem, pageItem, setLazyLoaded } = useItemList(attr, Neighborhood, false);
 
 
   useEffect(() => {
-    if(typeof props.country.id !== "undefined" && props.country.id){
+    if(typeof props.city.id !== "undefined" && props.city.id){
       // setLazyLoaded(true);
       setPageItem({
-        countryId: props.country._id as string
+        cityId: props.city.id as string
       })
     }
   }, []);
@@ -73,10 +73,10 @@ const ProvinceRelation: React.FC<ProvinceRelationProps> = props => {
   useEffect(() => {
     if(!loaded){
       setPageItem({
-        countryId: props.country.id
+        cityId: props.city.id
       })
     }
-  }, [ props.country]);
+  }, [ props.city]);
 
   useEffect(() => {
   }, []);
@@ -108,10 +108,10 @@ const ProvinceRelation: React.FC<ProvinceRelationProps> = props => {
                 className="full-width"
                 value={value}
                 options={items.data.list}
-                getOptionLabel={(v: ProvinceItem) => {
+                getOptionLabel={(v: NeighborhoodItem) => {
                   return v.name;
                 }}
-                getOptionValue={(v: ProvinceItem) => {
+                getOptionValue={(v: NeighborhoodItem) => {
                   return v.id as string;
                 }}
                 isMulti={false}
@@ -124,6 +124,6 @@ const ProvinceRelation: React.FC<ProvinceRelationProps> = props => {
   );
 };
 
-ProvinceRelation.defaultProps = {};
+NeighborhoodRelation.defaultProps = {};
 
-export default ProvinceRelation;
+export default NeighborhoodRelation;

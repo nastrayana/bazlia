@@ -14,6 +14,10 @@ const SellerIndivInfoComponent: React.FC<
     setItem(props.item);
   }, [props.item]);
 
+    useEffect(() => {
+        onChange(item)
+    }, [item]);
+
   return (
     <>
       <InputText
@@ -30,6 +34,16 @@ const SellerIndivInfoComponent: React.FC<
         label="National ID"
         value={item.nationalID}
         onChange={e => handleEvent(e, setItem, item, "nationalID")}
+      />
+      <InputText
+        label="National ID Front URL"
+        value={item.nationalIDfrontURL}
+        onChange={e => handleEvent(e, setItem, item, "nationalIDfrontURL")}
+      />
+      <InputText
+        label="National ID Back URL"
+        value={item.nationalIDbackURL}
+        onChange={e => handleEvent(e, setItem, item, "nationalIDbackURL")}
       />
     </>
   );

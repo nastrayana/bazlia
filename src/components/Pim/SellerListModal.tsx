@@ -20,13 +20,6 @@ const SellerListModal: React.FC<
 
   const [errors, setErrors] = useState({});
 
-  const Manager = new Item<AttributeInterface>(
-    Attribute,
-    setErrors,
-    setLoaded,
-    loaded
-  );
-
   const columns = [
     {
       Header: "Key",

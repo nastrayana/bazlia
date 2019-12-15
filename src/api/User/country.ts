@@ -1,68 +1,52 @@
 import {
   Convert,
-  getItem, getList
+  getItem, getList, getSimpleList
 } from "../datalist";
 import instance from "../index";
 import { Data, getId, ItemManager } from "../Lib/Item";
 
-export interface CountryItem extends Data {
-  orderId: string;
-  purchasedOn: string;
-  basketSize: number;
-  billTo: string;
-  totalAmount: string;
-  paidAmount: string;
-  voucher: boolean;
-  status: string;
-  lastUpdated: string;
-  //
-  // orderId: string;
-  // purchasedOn: string;
-  // basketSize: string;
-  // billTo: string;
-  // totalAmount: string;
-  // paidAmount: string;
-  // voucher: string;
-  // status: string;
-  // lastUpdated: string;
-
-  // nameTranslations: MultiLingualText;
-  // description: MultiLingualText;
-  // status: ItemStatus;
-  // updatedBy?: string;
-  // createdBy?: string;
-  // createdAt?: string;
-  // updatedAt?: string;
+export interface CountryItem  extends LocationInterface  {
+  name: string;
 }
 export const CountryModel = function(item: CountryItem): CountryItem {
   return {
-    _id: Convert.toStringID(item._id),
+    _id: Convert.toStringID(item.id),
     id: Convert.toStringID(item.id),
     name: Convert.toStringID(item.name),
-    orderId: Convert.toString(item.orderId),
-    purchasedOn: Convert.toString(item.purchasedOn),
-    basketSize: Convert.toNumber(item.basketSize),
-    billTo: Convert.toString(item.billTo),
-    totalAmount: Convert.toString(item.totalAmount),
-    paidAmount: Convert.toString(item.paidAmount),
-    voucher: Convert.toBool(item.voucher),
-    status: Convert.toString(item.status),
-    lastUpdated: Convert.toString(item.lastUpdated)
   };
 };
 
-export interface CountryItems extends Data {
-  orders: CountryItem[];
+export interface LocationInterface extends Data{
+  id: string;
+  name: string;
 }
+
+export interface ProvinceItem extends LocationInterface {}
+export const LocationModel = function<T extends LocationInterface>(
+    item?: T
+): T {
+  let model: T = {} as T;
+
+  if (typeof item !== "undefined" && item) {
+    model.id = Convert.toString(item.id);
+    model.name = Convert.toString(item.name);
+  }
+
+  return model;
+};
 
 export interface CountryManagerInterface extends ItemManager<CountryItem> {}
 
 export const Country: CountryManagerInterface = {
   request: {
-    list: ({ page, perPage }) => {
+    list: (pg) => {
+      const { page, perPage } = pg;
+      console.log(pg);
       return instance.request({
         method: "GET",
-        url: `/order/operator/orderslistview?page=${page}&perPage=${perPage}&sort=id&direction=1`
+        url:
+            process.env.REACT_APP_API_GEO +
+            `/countries?page=${page}&perPage=${perPage}&sort=id&direction=1`
       });
     },
     get: id => {
@@ -108,10 +92,10 @@ export const Country: CountryManagerInterface = {
       return getItem<CountryItem>(response, Country.mapper);
     },
     getList: response => {
-      return getList<CountryItem>(response, Country.mapper);
+      return getSimpleList<CountryItem>(response, Country.mapper);
     },
     getLink: item => {
-      return `/orders/${getId(item.orderId)}/edit`;
+      return `/orders/${getId(item.id)}/edit`;
     }
   }
 };

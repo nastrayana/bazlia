@@ -26,7 +26,8 @@ export default function UserSellerList(): any {
     StringCell("Last Name", "lastName"),
     StringCell("Mobile", "mobile"),
     StringCell("Email", "email"),
-    StringCell("userId", "userId")
+    StringCell("userId", "userId"),
+    StatusCell('Status', 'status')
     // StringCell('userType','userType' ),
     // {
     //     Header: 'userType',

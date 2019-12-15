@@ -9,19 +9,20 @@ import InputHTMLAttributes, {
 import Select from "react-select";
 import {useItemList} from "../../api/Lib/Hooks/useItemList";
 import {StringCell} from "../Common/DataTable/Cells";
-import {Permission, PermissionItem} from "../../api/User/permission";
+import {Permission,} from "../../api/User/permission";
 import {log} from "util";
+import {Country, CountryItem} from "../../api/User/country";
 
-export interface PermissionsRelationProps
+export interface CountryRelationProps
   extends MultipleRelationInputHTMLAttributes<Data> {
   label?: string;
   required?: boolean;
   example?: string;
-  value: PermissionItem[];
-  onChange: { (items: PermissionItem[]): void };
+  value: CountryItem;
+  onChange: { (items: CountryItem): void };
 }
 
-const PermissionsRelation: React.FC<PermissionsRelationProps> = props => {
+const CountryRelation: React.FC<CountryRelationProps> = props => {
   const {
     defaultValue,
     placeholder,
@@ -31,7 +32,7 @@ const PermissionsRelation: React.FC<PermissionsRelationProps> = props => {
     example,
     ...rest
   } = props;
-  const [value, setValue] = useState<PermissionItem[]>(props.value);
+  const [value, setValue] = useState<CountryItem>(props.value);
 
   const [hasError, setHasError] = useState(false);
 
@@ -40,7 +41,7 @@ const PermissionsRelation: React.FC<PermissionsRelationProps> = props => {
     StringCell("Name", "name"),
     ];
   const attr = {
-    link: (id: any, data: PermissionItem) => `/user/${data.key}`,
+    link: (id: any, data: CountryItem) => `/user/${data.id}`,
     selectable: false,
     title: "Permissions",
     nameField: "name",
@@ -48,11 +49,13 @@ const PermissionsRelation: React.FC<PermissionsRelationProps> = props => {
     btnDelete: false,
     iconField: "icon"
   };
-  const { items, data, load, loaded } = useItemList(attr, Permission, true);
+  const { items, data, load, loaded } = useItemList(attr, Country, true);
 
   useEffect(() => {
     setValue(props.value);
-    load();
+    if(!loaded){
+      load();
+    }
   }, [props.value]);
   // useEffect(() => {
   //   onChange(item);
@@ -75,13 +78,13 @@ const PermissionsRelation: React.FC<PermissionsRelationProps> = props => {
                 className="full-width"
                 value={value}
                 options={items.data.list}
-                getOptionLabel={(v: PermissionItem) => {
-                  return v.key;
+                getOptionLabel={(v: CountryItem) => {
+                  return v.name;
                 }}
-                getOptionValue={(v: PermissionItem) => {
-                  return v.key;
+                getOptionValue={(v: CountryItem) => {
+                  return v.id as string;
                 }}
-                isMulti={true}
+                isMulti={false}
 
                 onChange={(e:any)=>onChange(e)}
             />
@@ -91,6 +94,6 @@ const PermissionsRelation: React.FC<PermissionsRelationProps> = props => {
   );
 };
 
-PermissionsRelation.defaultProps = {};
+CountryRelation.defaultProps = {};
 
-export default PermissionsRelation;
+export default CountryRelation;

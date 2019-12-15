@@ -1,36 +1,22 @@
 import { Tab, Tabs } from "react-bootstrap";
 import InputText from "../Input/Text";
 import { handleChange, handleEvent, TParams } from "../../api/utils";
-import MultiLingualTextBox from "../Input/MultiLingualTextBox";
-import BooleanInput from "../Input/BooleanInput";
-import {
-  Category,
-  CategoryAttributeInterface,
-  CategoryEventAddAttribute,
-  CategoryItem
-} from "../../api/category";
 import React, { useEffect, useMemo, useState } from "react";
 import { ItemStatus, MainComponentInterface } from "../../api/datalist";
-import InputRelation from "../Input/InputRelation";
-import AttributeListModal from "./AttributeListModal";
-import CategoryAttributesComponent from "./CategoryAttributesComponent";
-import CategoryListModal from "./CategoryListModal";
 import {
-  UserGender,
   UserGenderArray,
-  UserItem,
-  UserType
 } from "../../api/user";
 import { SellerItem } from "../../api/User/seller";
 import InputSelect from "../Input/Select";
 import SellerInfoComponent from "../User/Seller/SellerInfoComponent";
 const EditSellerItemComponent: React.FC<
-  MainComponentInterface<SellerItem>
+  MainComponentInterface<SellerItem> & {
+  onSaveSellerProfile: {(item:SellerItem):void}
+}
 > = props => {
-  const { onChange, onSave, onError, onCancel, ...rest } = props;
+  const { onChange, onSave, onError, onCancel, onSaveSellerProfile, ...rest } = props;
   const [item, setItem] = useState(props.item);
   const [loaded, setLoaded] = useState(false);
-  const [created, setCreated] = useState(props.created);
   const [tab, setTab] = useState("basic");
 
   useEffect(() => {
@@ -131,6 +117,21 @@ const EditSellerItemComponent: React.FC<
                   </div>
                 </div>
               </div>
+              <div className="panel-body no-top-border">
+                {/*<hr/>*/}
+                <button
+                    className="btn btn-primary mr-1"
+                    onClick={e => {
+                      console.log(item);
+                      onSave(item);
+                    }}
+                >
+                  <i className="fa fa-save"></i> <span>Save</span>
+                </button>
+                <button className="btn btn-default mr-1">
+                  <i className="fa fa-close"></i> <span>Cancel</span>
+                </button>
+              </div>
             </Tab>
 
             <Tab eventKey="seller" title="Seller">
@@ -157,27 +158,26 @@ const EditSellerItemComponent: React.FC<
                   </div>
                 </div>
               </div>
+              <div className="panel-body no-top-border">
+                {/*<hr/>*/}
+
+            {/*    <pre style={{ height: "500px" }}>*/}
+            {/*  {JSON.stringify(item, null, 1)}*/}
+            {/*</pre>*/}
+                <button
+                    className="btn btn-primary mr-1"
+                    onClick={e => {
+                      onSaveSellerProfile(item);
+                    }}
+                >
+                  <i className="fa fa-save"></i> <span>Save</span>
+                </button>
+                <button className="btn btn-default mr-1">
+                  <i className="fa fa-close"></i> <span>Cancel</span>
+                </button>
+              </div>
             </Tab>
           </Tabs>
-          <div className="panel-body no-top-border">
-            {/*<hr/>*/}
-
-            <pre style={{ height: "500px" }}>
-              {JSON.stringify(item, null, 1)}
-            </pre>
-            <button
-              className="btn btn-primary mr-1"
-              onClick={e => {
-                console.log(item);
-                onSave(item);
-              }}
-            >
-              <i className="fa fa-save"></i> <span>Save</span>
-            </button>
-            <button className="btn btn-default mr-1">
-              <i className="fa fa-close"></i> <span>Cancel</span>
-            </button>
-          </div>
         </div>
       )}
     </div>

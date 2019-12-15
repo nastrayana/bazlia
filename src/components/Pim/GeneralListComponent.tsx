@@ -51,7 +51,7 @@ declare module "./GeneralListComponent" {
 }
 // export function GeneralListComponent <T>(props : MainListComponentInterface<Data<T>,object>):React.FC<T>;
 
-export interface GeneralListComponentInterface<T, C extends object = {}>
+export interface GeneralListComponentInterface<T, C extends object = {}, V  = {}>
   extends MainListComponentInterface<T, C> {
   title: string;
   selectable: boolean;
@@ -64,13 +64,14 @@ export interface GeneralListComponentInterface<T, C extends object = {}>
   onPageChange?: { (page: number): void };
   onPerPageChange?: { (perPage: number): void };
   onCriteriaChange?: { (criteria: ListCriteriaInterface): void };
+  onPageItemChange?: { (item: V): void };
   deletedAtField?: keyof T;
   header?: boolean;
   customBtn?: { (item: T): JSX.Element }[];
 }
 
-export default function GeneralListComponent<T, C extends object>(
-  props: GeneralListComponentInterface<T, C>
+export default function GeneralListComponent<T, C extends object, V = {}>(
+  props: GeneralListComponentInterface<T, C, V>
 ) {
   // export const GeneralListComponent:React.FC<Mai/**/nListComponentInterface<Data<any>,object>> = props => {
 

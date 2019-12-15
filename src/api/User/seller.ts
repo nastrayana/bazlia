@@ -1,22 +1,9 @@
 import instance from "api/index";
-import { Convert, getItem, getList } from "../datalist";
-import {
-  Data,
-  getId,
-  ItemManager,
-  ItemRequest,
-  MapItemToItemType
-} from "../Lib/Item";
-import { InventoryInterface, InventorySourceInterface } from "../inventory";
-import {
-  CustomerUserType,
-  OperatorUserType,
-  SellerUserType,
-  UserGender,
-  UserRolesInterface,
-  UserType
-} from "../user";
-import { SellerInfoInterface, SellerInfoModel } from "./Seller/seller";
+import {Convert, getItem, getList, ItemStatus} from "../datalist";
+import {Data, getId, ItemManager, ItemRequest, MapItemToItemType} from "../Lib/Item";
+import {InventoryInterface, InventorySourceInterface} from "../inventory";
+import {CustomerUserType, OperatorUserType, SellerUserType, UserGender, UserRolesInterface, UserType} from "../user";
+import {SellerInfoInterface, SellerInfoModel} from "./Seller/seller";
 
 // export interface SellerItem extends Data {
 //   key: string;
@@ -41,7 +28,9 @@ export interface SellerItem<
   nationalCode: string;
   userType: UserType[];
 
-  seller?: T extends SellerUserType ? SellerInfoInterface : null;
+  status: ItemStatus;
+
+  seller: T extends SellerUserType ? SellerInfoInterface : null;
 
   roles: UserRolesInterface[];
 
@@ -331,6 +320,7 @@ const user = {
 export interface SellerRequestInterface extends ItemRequest<SellerItem> {
   // addMedia: MapIdToItemType<InventoryInterface>;
   // setDefaultMedia: MapIdToItemType<InventoryInterface>;
+  setSellerProfile: MapItemToItemType<SellerItem, SellerInfoInterface>;
   addSource: MapItemToItemType<InventoryInterface, InventorySourceInterface>;
   editSource: MapItemToItemType<InventoryInterface, InventorySourceInterface>;
   listSource: MapItemToItemType<InventoryInterface, InventorySourceInterface>;
@@ -393,6 +383,13 @@ export const Seller: SellerManagerInterface = {
         url: process.env.REACT_APP_API_USER + `/${getId(id)}/delete`
       });
     },
+    setSellerProfile: (item, parent) => {
+      return instance.request({
+        method: "POST",
+        url: process.env.REACT_APP_API_USER + `/seller/${parent}/profile/edit`,
+        data: SellerInfoModel(item)
+      });
+    },
     addSource: item => {
       return instance.request({
         method: "POST",
@@ -430,36 +427,7 @@ export const Seller: SellerManagerInterface = {
       });
     }
   },
-  mapper: item => {
-    // let model:UserItem = {} as UserItem;
-    item = typeof item.data !== "undefined" ? item.data : item;
-    return {
-      id: Convert.toStringID(item.id),
-      _id: Convert.toStringID(item.id),
-      name: Convert.toString(item.mobile),
-      key: Convert.toString(item.key),
-      userId: Convert.toString(item.userId),
-      firstName: Convert.toString(item.firstName),
-      lastName: Convert.toString(item.lastName),
-      gender: Convert.toEnum(UserGender, item.gender),
-      nationalCode: Convert.toString(item.nationalCode),
-      cardNumber: Convert.toString(item.cardNumber),
-      iban: Convert.toString(item.iban),
-      mobile: Convert.toString(item.mobile),
-      email: Convert.toString(item.email),
-      roles: Convert.toArray(item.roles),
-      userType: Convert.toArray(item.userType),
-      seller: SellerInfoModel(
-        typeof item.seller !== "undefined"
-          ? item.seller
-          : ({} as SellerInfoInterface)
-      ),
-      updatedBy: "",
-      createdBy: "",
-      createdAt: "",
-      updatedAt: ""
-    };
-  },
+  mapper: item =>SellerModel(item),
   entity: {
     getItem: response => {
       return getItem<SellerItem>(response, Seller.mapper);
@@ -472,6 +440,50 @@ export const Seller: SellerManagerInterface = {
     }
   }
 };
+
+export const SellerModel = function(item: SellerItem): SellerItem {
+
+  let model:SellerItem = {} as SellerItem;
+
+
+  if(typeof item.data !== 'undefined' && item.data){
+    item = item.data;
+  }
+  item = typeof item.data !== "undefined" ? item.data : item;
+
+
+  model.id =  Convert.toStringID(item.id);
+  model._id =  Convert.toStringID(item.id);
+  model.name =  Convert.toString(item.mobile);
+  model.key =  Convert.toString(item.key);
+  model.userId =  Convert.toString(item.userId);
+  model.firstName =  Convert.toString(item.firstName);
+  model.lastName =  Convert.toString(item.lastName);
+  model.gender =  Convert.toEnum(UserGender, item.gender);
+  model.nationalCode =  Convert.toString(item.nationalCode);
+  model.cardNumber =  Convert.toString(item.cardNumber);
+  model.iban =  Convert.toString(item.iban);
+  model.mobile =  Convert.toString(item.mobile);
+  model.email =  Convert.toString(item.email);
+  model.roles =  Convert.toArray(item.roles);
+  model.userType =  Convert.toArray(item.userType);
+  model.seller = SellerInfoModel(
+      typeof item.seller !== "undefined"
+          ? item.seller
+          : ({} as SellerInfoInterface)
+  );
+
+  model.status = typeof item.seller !== "undefined" && item.seller ? ItemStatus.active : ItemStatus.inactive;
+
+  model.updatedBy = ""
+  model.createdBy = ""
+  model.createdAt = ""
+  model.updatedAt = ""
+
+  return  model;
+};
+
+
 
 export interface SellerRequestInterface extends ItemRequest<SellerItem> {
   // addMedia: MapIdToItemType<InventoryInterface>;

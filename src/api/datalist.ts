@@ -20,7 +20,7 @@ import {
   PromiseDataResultResponseType
 } from "./Lib/Promise";
 import { DataList } from "./Lib/List";
-import { Page } from "./Lib/Page";
+import {PageInterface} from "./Lib/Page";
 import {
   MetaInterface,
   MetaModel,
@@ -354,9 +354,9 @@ export const Convert = {
 
 // export const getMultiLingualText
 
-export type PageList = Page.List.Page;
+export type PageList<T, V> = PageInterface<T, V>;
 
-export type PageItem<T> = Page.Item.Page<T>;
+// export type PageItem<T> = Page.Item.Page<T>;
 
 export type FuncItemReturnPromiseDataItem<T extends Data> = {
   (item: T): PromiseDataItemResponseType<T>;
@@ -364,8 +364,8 @@ export type FuncItemReturnPromiseDataItem<T extends Data> = {
 export type FuncIdReturnPromiseDataResult = {
   (id: IdObject): PromiseDataResultResponseType;
 };
-export type FuncPageListReturnPromiseDataList<T extends Data> = {
-  (page: PageList): PromiseDataListResponseType<T>;
+export type FuncPageListReturnPromiseDataList<T extends Data, P > = {
+  (page: PageList<T, P>): PromiseDataListResponseType<T>;
 };
 
 export type FuncResponseDataItemReturnDataItem<T extends Data> = {
@@ -443,6 +443,56 @@ export const getList = function<T extends Data>(
       response.data.content.data.list !== null
     ) {
       response.data.content.data.list.forEach(function(value, index) {
+        items.push(mapper(value));
+      });
+    }
+  }
+
+  model.data.list = items;
+
+  return model;
+};
+export const getSimpleList = function<T extends Data>(
+  response: ResponseData<DataList<T>> | undefined,
+  mapper: (element: T) => T
+): DataList<T> {
+  const items: T[] = [];
+
+  if (typeof response === "undefined") {
+    response = {
+      data: {
+        content: {
+          meta: MetaModel({} as any)
+        }
+      }
+    } as ResponseData<DataList<T>>;
+  }
+
+  // console.log(response);
+
+  const model: DataList<T> = {
+    data: {
+      list: items
+    },
+    // meta: {
+    //   found: response.data.content.meta.found as number,
+    //   total: response.data.content.meta.total ? response.data.content.meta.total : (0 as number),
+    //   page: response.data.content.meta.page as number,
+    //   perPage: response.data.content.meta.perPage as number,
+    // },
+    meta: MetaModel(response.data.content.meta)
+  };
+
+  if (
+    typeof response.data.content.data !== "undefined" &&
+    response.data.content.data !== null
+  ) {
+    if (
+      typeof response.data.content.data !== "undefined" &&
+      response.data.content.data !== null
+    ) {
+      let model:T[] = response.data.content.data as any;
+      model.forEach(function(value, index) {
         items.push(mapper(value));
       });
     }

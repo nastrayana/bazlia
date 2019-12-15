@@ -139,11 +139,6 @@ const CreateSellerItemComponent: React.FC<
             </Tab>
           </Tabs>
           <div className="panel-body no-top-border">
-            {/*<hr/>*/}
-
-            {/*<pre style={{height:"500px"}}>*/}
-            {/*              {JSON.stringify(item, null, 1)}*/}
-            {/*          </pre>*/}
             <button
               className="btn btn-primary mr-1"
               onClick={e => {

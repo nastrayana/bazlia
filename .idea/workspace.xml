@@ -2,19 +2,68 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="8c4b83ab-b4a5-4a1e-b006-06a15e0c4896" name="Default Changelist" comment="User login added">
-      <change afterPath="$PROJECT_DIR$/src/api/User/country.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/User/permission.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/User/role.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/components/Input/PermissionsRelation.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/components/User/RoleItemComponent.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/screens/User/CreateRole.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/App.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Lib/Hooks/useItemList.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Lib/Hooks/useItemList.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Lib/Item.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Lib/Item.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Lib/Page.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Lib/Page.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/api/User/Seller/address.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User/Seller/address.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/User/Seller/contactPerson.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User/Seller/contactPerson.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/User/Seller/financeInfo.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User/Seller/financeInfo.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/User/Seller/general.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User/Seller/general.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/User/Seller/returnInfo.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User/Seller/returnInfo.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/api/User/Seller/seller.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User/Seller/seller.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/user.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/screens/User/RoleList.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/screens/User/RoleList.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/screens/User/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/screens/User/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/User/Seller/shipment.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User/Seller/shipment.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/User/city.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User/city.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/User/country.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User/country.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/User/neighborhood.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User/neighborhood.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/User/province.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User/province.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/User/seller.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User/seller.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/datalist.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/datalist.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assets/images/svg/baman.svg" beforeDir="false" afterPath="$PROJECT_DIR$/src/assets/images/svg/baman.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assets/images/svg/email.svg" beforeDir="false" afterPath="$PROJECT_DIR$/src/assets/images/svg/email.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assets/images/svg/lock.svg" beforeDir="false" afterPath="$PROJECT_DIR$/src/assets/images/svg/lock.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assets/images/svg/mobile.svg" beforeDir="false" afterPath="$PROJECT_DIR$/src/assets/images/svg/mobile.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assets/images/svg/right-arrow.svg" beforeDir="false" afterPath="$PROJECT_DIR$/src/assets/images/svg/right-arrow.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assets/images/svg/tick.svg" beforeDir="false" afterPath="$PROJECT_DIR$/src/assets/images/svg/tick.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assets/images/svg/user.svg" beforeDir="false" afterPath="$PROJECT_DIR$/src/assets/images/svg/user.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/Input/CityRelation.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Input/CityRelation.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/Input/CountryRelation.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Input/CountryRelation.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/Input/NeighborhoodRelation.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Input/NeighborhoodRelation.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/Input/ProvinceRelation.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Input/ProvinceRelation.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/Pim/CreateSellerItemComponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Pim/CreateSellerItemComponent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/Pim/EditSellerItemComponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Pim/EditSellerItemComponent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/Pim/GeneralListComponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Pim/GeneralListComponent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/Pim/SellerListModal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Pim/SellerListModal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/User/Seller/SellerContactPersonComponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/User/Seller/SellerContactPersonComponent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/User/Seller/SellerCorpInfoComponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/User/Seller/SellerCorpInfoComponent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/User/Seller/SellerFinanceDataComponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/User/Seller/SellerFinanceDataComponent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/User/Seller/SellerGeneralInfoComponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/User/Seller/SellerGeneralInfoComponent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/User/Seller/SellerIndivInfoComponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/User/Seller/SellerIndivInfoComponent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/User/Seller/SellerInfoComponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/User/Seller/SellerInfoComponent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/User/Seller/SellerReturnInfoComponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/User/Seller/SellerReturnInfoComponent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/User/Seller/SellerShipmentInfoCityComponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/User/Seller/SellerShipmentInfoCityComponent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/User/Seller/SellerShipmentInfoComponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/User/Seller/SellerShipmentInfoComponent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/screens/User/SellerEdit.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/screens/User/SellerEdit.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/screens/User/SellerList.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/screens/User/SellerList.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/badges_labels.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/badges_labels.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/base.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/base.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/buttons.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/buttons.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/chat.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/chat.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/custom.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/custom.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/elements.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/elements.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/landing.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/landing.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/media.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/media.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/navigation.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/navigation.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/pages.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/pages.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/rtl.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/rtl.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/sidebar.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/sidebar.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/skins.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/skins.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/spinners.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/spinners.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/theme-config.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/theme-config.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/top_navigation.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/top_navigation.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/typography.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/typography.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/styles/inspinia/variables.scss" beforeDir="false" afterPath="$PROJECT_DIR$/src/styles/inspinia/variables.scss" afterDir="false" />
     </list>
     <ignored path="$PROJECT_DIR$/node_modules/" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
@@ -37,12 +86,12 @@
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="262">
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/api/User/country.ts">
+        <entry file="file://$PROJECT_DIR$/src/api/User/province.ts">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="285">
-              <caret line="19" column="25" lean-forward="true" selection-start-line="19" selection-start-column="25" selection-end-line="19" selection-end-column="25" />
+            <state relative-caret-position="150">
+              <caret line="10" column="20" selection-start-line="10" selection-start-column="20" selection-end-line="10" selection-end-column="20" />
               <folding>
-                <element signature="e#0#134#0" expanded="true" />
+                <element signature="e#0#32#0" expanded="true" />
               </folding>
             </state>
           </provider>
@@ -52,249 +101,39 @@
         <entry file="file://$PROJECT_DIR$/src/api/User/role.ts">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="163">
-              <caret line="87" column="30" selection-start-line="87" selection-start-column="30" selection-end-line="87" selection-end-column="30" />
+              <caret line="87" column="30" lean-forward="true" selection-start-line="87" selection-start-column="30" selection-end-line="87" selection-end-column="30" />
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/api/User/permission.ts">
+        <entry file="file://$PROJECT_DIR$/src/api/User/seller.ts">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-75">
-              <caret line="10" column="2" selection-start-line="10" selection-start-column="2" selection-end-line="10" selection-end-column="2" />
+            <state relative-caret-position="451">
+              <caret line="43" column="23" lean-forward="true" selection-start-line="43" selection-start-column="23" selection-end-line="43" selection-end-column="23" />
               <folding>
-                <element signature="e#0#60#0" expanded="true" />
+                <element signature="e#0#33#0" expanded="true" />
               </folding>
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/components/Input/PermissionsRelation.tsx">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="358">
-              <caret line="85" column="32" selection-start-line="85" selection-start-column="32" selection-end-line="85" selection-end-column="32" />
-              <folding>
-                <element signature="e#0#55#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/components/User/RoleItemComponent.tsx">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="388">
-              <caret line="59" column="34" lean-forward="true" selection-start-line="59" selection-start-column="34" selection-end-line="59" selection-end-column="34" />
-              <folding>
-                <element signature="e#0#44#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/src/components/User/Seller/SellerGeneralInfoComponent.tsx">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="255">
-              <caret line="17" column="6" lean-forward="true" selection-start-line="17" selection-start-column="6" selection-end-line="17" selection-end-column="6" />
-              <folding>
-                <element signature="e#0#51#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/api/Lib/List.ts">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="90">
-              <caret line="6" column="4" selection-start-line="6" selection-start-column="4" selection-end-line="6" selection-end-column="4" />
-              <folding>
-                <element signature="e#0#40#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/screens/User/RoleList.tsx">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="240">
-              <caret line="46" column="19" selection-start-line="46" selection-start-column="19" selection-end-line="46" selection-end-column="19" />
-              <folding>
-                <element signature="e#14#88#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/components/Common/Form/Generator/FormValue.tsx">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-306">
-              <caret line="44" column="49" lean-forward="true" selection-start-line="44" selection-start-column="49" selection-end-line="44" selection-end-column="49" />
-              <folding>
-                <element signature="e#0#67#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/screens/User/CreateRole.tsx">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="315">
-              <caret line="21" column="21" selection-start-line="21" selection-start-column="21" selection-end-line="21" selection-end-column="21" />
-              <folding>
-                <element signature="e#0#72#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/api/Lib/Hooks/useItemList.ts">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="15">
-              <caret line="7" column="13" selection-start-line="7" selection-start-column="13" selection-end-line="7" selection-end-column="13" />
-              <folding>
-                <element signature="e#0#50#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/node_modules/typescript/lib/lib.dom.d.ts">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="611">
-              <caret line="11864" column="12" selection-start-line="11864" selection-start-column="12" selection-end-line="11864" selection-end-column="12" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/components/Input/Text.tsx">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="165">
-              <caret line="13" column="6" selection-start-line="13" selection-start-column="6" selection-end-line="13" selection-end-column="6" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/components/Input/ProductAttributeRelation.tsx">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-242">
-              <folding>
-                <element signature="e#0#51#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/components/Input/InputManyRelation.tsx">
-          <provider selected="true" editor-type-id="text-editor">
-            <state>
-              <folding>
-                <element signature="e#0#95#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/components/Input/InputHTMLAttributes.tsx">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="491">
-              <caret line="65" column="17" selection-start-line="65" selection-start-column="17" selection-end-line="65" selection-end-column="17" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/node_modules/@types/react-select/src/Select.d.ts">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-526">
-              <caret line="232" column="21" selection-start-line="232" selection-start-column="21" selection-end-line="232" selection-end-column="21" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/node_modules/@types/react-select/src/types.d.ts">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="90">
-              <caret line="7" column="50" lean-forward="true" selection-start-line="7" selection-start-column="50" selection-end-line="7" selection-end-column="50" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/node_modules/@types/react-select/index.d.ts">
+        <entry file="file://$PROJECT_DIR$/src/api/User/Seller/individual.ts">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="30">
-              <caret line="10" column="9" selection-start-line="10" selection-start-column="9" selection-end-line="10" selection-end-column="9" />
+              <caret line="2" column="17" selection-start-line="2" selection-start-column="17" selection-end-line="2" selection-end-column="17" />
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/api/datalist.ts">
+        <entry file="file://$PROJECT_DIR$/src/components/User/Seller/SellerGeneralInfoComponent.tsx">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="204">
-              <caret line="635" column="2" selection-start-line="635" selection-start-column="2" selection-end-line="635" selection-end-column="2" />
+            <state relative-caret-position="1035">
+              <caret line="69" column="36" selection-start-line="69" selection-start-column="24" selection-end-line="69" selection-end-column="36" />
               <folding>
-                <element signature="e#0#55#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/components/Input/MultiLingualTextBox.tsx">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-912">
-              <caret line="57" column="6" selection-start-line="57" selection-start-column="6" selection-end-line="57" selection-end-column="6" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/components/Pim/SellerListModal.tsx">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-182">
-              <caret line="97" column="34" selection-start-line="97" selection-start-column="34" selection-end-line="97" selection-end-column="34" />
-              <folding>
-                <element signature="e#0#62#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/App.tsx">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="433">
-              <caret line="470" column="34" selection-start-line="470" selection-start-column="34" selection-end-line="470" selection-end-column="34" />
-              <folding>
-                <element signature="e#30#124#0" expanded="true" />
-                <element signature="e#182#309#0" expanded="true" />
-                <element signature="e#460#535#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/api/User/Seller/address.ts">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="199">
-              <caret line="63" column="25" lean-forward="true" selection-start-line="63" selection-start-column="25" selection-end-line="63" selection-end-column="25" />
-              <folding>
-                <element signature="e#0#120#0" expanded="true" />
+                <element signature="e#0#51#0" expanded="true" />
               </folding>
             </state>
           </provider>
@@ -303,50 +142,21 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/src/api/User/Seller/returnInfo.ts">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="30">
-              <caret line="2" column="51" selection-start-line="2" selection-start-column="51" selection-end-line="2" selection-end-column="51" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/api/Lib/Hooks/useItem.ts">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-975">
-              <caret line="16" lean-forward="true" selection-start-line="16" selection-end-line="16" />
+            <state>
               <folding>
-                <element signature="e#0#65#0" expanded="true" />
+                <element signature="e#0#54#0" expanded="true" />
               </folding>
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/api/attribute.ts">
+        <entry file="file://$PROJECT_DIR$/src/api/User/Seller/seller.ts">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="528">
-              <caret line="469" column="2" lean-forward="true" selection-start-line="405" selection-end-line="469" selection-end-column="2" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/screens/User/index.tsx">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="480">
-              <caret line="32" column="13" selection-start-line="32" selection-start-column="13" selection-end-line="32" selection-end-column="13" />
+            <state>
               <folding>
-                <element signature="e#0#51#0" expanded="true" />
+                <element signature="e#0#79#0" expanded="true" />
               </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$USER_HOME$/Downloads/user-service.openapi.yaml">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="429">
-              <caret line="236" column="19" lean-forward="true" selection-start-line="236" selection-start-column="19" selection-end-line="236" selection-end-column="19" />
             </state>
           </provider>
         </entry>
@@ -354,8 +164,125 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/src/api/User/Seller/general.ts">
           <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="90">
+              <caret line="6" column="16" selection-start-line="6" selection-start-column="16" selection-end-line="6" selection-end-column="16" />
+              <folding>
+                <element signature="e#0#41#0" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/package.json">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="301">
+              <caret line="75" column="39" selection-start-line="75" selection-start-column="39" selection-end-line="75" selection-end-column="39" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/api/User/Seller/financeInfo.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="60">
+              <caret line="4" column="35" selection-start-line="4" selection-start-column="35" selection-end-line="4" selection-end-column="35" />
+              <folding>
+                <element signature="e#0#54#0" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/api/User/Seller/corp.ts">
+          <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="30">
-              <caret line="3" column="58" selection-start-line="3" selection-start-column="58" selection-end-line="3" selection-end-column="58" />
+              <caret line="2" column="17" selection-start-line="2" selection-start-column="17" selection-end-line="2" selection-end-column="17" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/api/User/Seller/contactPerson.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="75">
+              <caret line="10" column="22" lean-forward="true" selection-start-line="10" selection-start-column="22" selection-end-line="10" selection-end-column="22" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/api/User/Seller/address.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state>
+              <folding>
+                <element signature="e#0#120#0" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/api/User/Seller/shipment.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="-163">
+              <caret line="2" column="17" selection-start-line="2" selection-start-column="17" selection-end-line="2" selection-end-column="17" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/api/User/city.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="585">
+              <caret line="49" column="6" selection-start-line="49" selection-start-column="6" selection-end-line="49" selection-end-column="6" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/api/User/country.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state>
+              <folding>
+                <element signature="e#0#75#0" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/api/User/neighborhood.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="165">
+              <caret line="16" column="2" selection-start-line="16" selection-start-column="2" selection-end-line="16" selection-end-column="2" />
+              <folding>
+                <element signature="e#0#32#0" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/api/User/operator.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state>
+              <folding>
+                <element signature="e#0#33#0" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/api/User/permission.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="15">
+              <caret line="10" column="2" selection-start-line="10" selection-start-column="2" selection-end-line="10" selection-end-column="2" />
+              <folding>
+                <element signature="e#0#60#0" expanded="true" />
+              </folding>
             </state>
           </provider>
         </entry>
@@ -371,8 +298,6 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>UserItem</find>
-      <find>SellerGeneralInfoInterface</find>
       <find>generalInfo</find>
       <find>value</find>
       <find>value.</find>
@@ -401,9 +326,10 @@
       <find>reload</find>
       <find>onMenuOpen</find>
       <find>Role</find>
+      <find>Country</find>
+      <find>isVatObliged</find>
     </findStrings>
     <replaceStrings>
-      <replace>User</replace>
       <replace>user</replace>
       <replace>/user/</replace>
       <replace>/user</replace>
@@ -433,6 +359,7 @@
       <replace>/role/</replace>
       <replace>PermissionItem</replace>
       <replace>Permission</replace>
+      <replace>City</replace>
     </replaceStrings>
     <dirStrings>
       <dir>$PROJECT_DIR$/src/components/</dir>
@@ -448,7 +375,6 @@
   <component name="IdeDocumentHistory">
     <option name="CHANGED_PATHS">
       <list>
-        <option value="$PROJECT_DIR$/src/screens/Jobs/Create.tsx" />
         <option value="$PROJECT_DIR$/src/screens/Category/Create.tsx" />
         <option value="$PROJECT_DIR$/src/api/category.ts" />
         <option value="$PROJECT_DIR$/src/api/Lib/Item.ts" />
@@ -499,6 +425,7 @@
         <option value="$PROJECT_DIR$/src/screens/User/RoleList.tsx" />
         <option value="$PROJECT_DIR$/src/components/User/RoleItemComponent.tsx" />
         <option value="$PROJECT_DIR$/src/api/User/role.ts" />
+        <option value="$PROJECT_DIR$/package.json" />
       </list>
     </option>
   </component>
@@ -520,7 +447,6 @@
       <foldersAlwaysOnTop value="true" />
     </navigator>
     <panes>
-      <pane id="Scope" />
       <pane id="ProjectPane">
         <subPane>
           <expand>
@@ -537,40 +463,19 @@
               <item name="backoffic-react" type="b2602c69:ProjectViewProjectNode" />
               <item name="backoffic-react" type="462c0819:PsiDirectoryNode" />
               <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="components" type="462c0819:PsiDirectoryNode" />
+              <item name="api" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="backoffic-react" type="b2602c69:ProjectViewProjectNode" />
               <item name="backoffic-react" type="462c0819:PsiDirectoryNode" />
               <item name="src" type="462c0819:PsiDirectoryNode" />
               <item name="components" type="462c0819:PsiDirectoryNode" />
-              <item name="User" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="backoffic-react" type="b2602c69:ProjectViewProjectNode" />
-              <item name="backoffic-react" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="components" type="462c0819:PsiDirectoryNode" />
-              <item name="User" type="462c0819:PsiDirectoryNode" />
-              <item name="Seller" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="backoffic-react" type="b2602c69:ProjectViewProjectNode" />
-              <item name="backoffic-react" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="screens" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="backoffic-react" type="b2602c69:ProjectViewProjectNode" />
-              <item name="backoffic-react" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="screens" type="462c0819:PsiDirectoryNode" />
-              <item name="User" type="462c0819:PsiDirectoryNode" />
             </path>
           </expand>
           <select />
         </subPane>
       </pane>
+      <pane id="Scope" />
     </panes>
   </component>
   <component name="PropertiesComponent">
@@ -590,19 +495,19 @@
     <property name="ts.external.directory.path" value="$PROJECT_DIR$/node_modules/typescript/lib" />
   </component>
   <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/src/api/User" />
-      <recent name="$PROJECT_DIR$/src/components/Input" />
-      <recent name="$PROJECT_DIR$/src/components/User" />
-      <recent name="$PROJECT_DIR$/src/screens/User" />
-      <recent name="$PROJECT_DIR$/src/api/User/Seller" />
-    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src/api/User/Seller" />
       <recent name="$PROJECT_DIR$/src/api/User" />
       <recent name="$PROJECT_DIR$/src/components/Common/Form/Generator" />
       <recent name="$PROJECT_DIR$/src/components/Common/Form" />
       <recent name="$PROJECT_DIR$/src/components/Common/Form/Options" />
+    </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/api/User" />
+      <recent name="$PROJECT_DIR$/src/components/Input" />
+      <recent name="$PROJECT_DIR$/src/components/User" />
+      <recent name="$PROJECT_DIR$/src/screens/User" />
+      <recent name="$PROJECT_DIR$/src/api/User/Seller" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -652,6 +557,7 @@
       <workItem from="1575902281570" duration="9924000" />
       <workItem from="1576314032488" duration="6444000" />
       <workItem from="1576322160605" duration="15340000" />
+      <workItem from="1576418787405" duration="280000" />
     </task>
     <task id="LOCAL-00001" summary="User login added">
       <created>1574757222355</created>
@@ -846,22 +752,22 @@
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="272686000" />
+    <option name="totallyTimeSpent" value="273415000" />
   </component>
   <component name="ToolWindowManager">
-    <frame x="1952" y="28" width="1888" height="1052" extended-state="6" />
+    <frame x="1968" y="28" width="1872" height="1052" extended-state="6" />
     <editor active="true" />
     <layout>
       <window_info id="Favorites" order="0" side_tool="true" />
       <window_info id="npm" order="1" side_tool="true" />
-      <window_info active="true" content_ui="combo" id="Project" order="2" sideWeight="0.46333852" visible="true" weight="0.21926007" />
-      <window_info id="Structure" order="3" sideWeight="0.53666145" side_tool="true" visible="true" weight="0.21926007" />
+      <window_info active="true" content_ui="combo" id="Project" order="2" sideWeight="0.5788618" visible="true" weight="0.2211855" />
+      <window_info id="Structure" order="3" sideWeight="0.4211382" side_tool="true" visible="true" weight="0.2211855" />
       <window_info anchor="bottom" id="Docker" order="0" weight="0.22645503" />
       <window_info anchor="bottom" id="JIRA" order="1" />
       <window_info anchor="bottom" id="Database Changes" order="2" />
       <window_info anchor="bottom" id="Event Log" order="3" sideWeight="0.50054586" side_tool="true" weight="0.3293348" />
-      <window_info anchor="bottom" id="Version Control" order="4" sideWeight="0.49945354" weight="0.32910052" />
-      <window_info anchor="bottom" id="Terminal" order="5" sideWeight="0.4989071" visible="true" weight="0.30098146" />
+      <window_info anchor="bottom" id="Version Control" order="4" sideWeight="0.49945354" visible="true" weight="0.3293348" />
+      <window_info anchor="bottom" id="Terminal" order="5" sideWeight="0.4989071" weight="0.302072" />
       <window_info anchor="bottom" id="Message" order="6" />
       <window_info anchor="bottom" id="TypeScript" order="7" sideWeight="0.49945414" weight="0.3293348" />
       <window_info anchor="bottom" id="Find" order="8" weight="0.32883316" />
@@ -934,235 +840,6 @@
     </breakpoint-manager>
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/src/components/Input/ProductMediaModal.tsx">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="405">
-          <caret line="27" column="21" lean-forward="true" selection-start-line="27" selection-start-column="21" selection-end-line="27" selection-end-column="21" />
-          <folding>
-            <element signature="e#0#93#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/components/Pim/GeneralListComponent.tsx">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="4500">
-          <caret line="323" column="38" selection-start-line="323" selection-start-column="38" selection-end-line="323" selection-end-column="38" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/tsconfig.json">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="360">
-          <caret line="24" column="1" lean-forward="true" selection-start-line="24" selection-start-column="1" selection-end-line="24" selection-end-column="1" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/product.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="393">
-          <caret line="144" column="55" lean-forward="true" selection-start-line="144" selection-start-column="55" selection-end-line="144" selection-end-column="55" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/category.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="175">
-          <caret line="336" column="16" selection-start-line="336" selection-start-column="4" selection-end-line="336" selection-end-column="16" />
-          <folding>
-            <element signature="e#0#138#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/brand.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="463">
-          <caret line="91" column="37" lean-forward="true" selection-start-line="91" selection-start-column="37" selection-end-line="91" selection-end-column="37" />
-          <folding>
-            <element signature="e#0#83#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/screens/Category/Create.tsx">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="508">
-          <caret line="44" column="30" selection-start-line="44" selection-start-column="24" selection-end-line="44" selection-end-column="30" />
-          <folding>
-            <element signature="e#0#72#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/screens/Attribute/index.tsx">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="30">
-          <caret line="9" column="44" selection-start-line="9" selection-start-column="44" selection-end-line="9" selection-end-column="44" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/screens/Brand/Create.tsx">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="330">
-          <caret line="22" column="31" selection-start-line="22" selection-start-column="31" selection-end-line="22" selection-end-column="31" />
-          <folding>
-            <element signature="e#0#72#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/screens/Attribute/Create.tsx">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="345">
-          <caret line="23" column="20" selection-start-line="23" selection-start-column="20" selection-end-line="23" selection-end-column="20" />
-          <folding>
-            <element signature="e#0#72#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/components/Pim/AttributeItemComponent.tsx">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="283">
-          <caret line="280" column="19" lean-forward="true" selection-start-line="280" selection-start-column="19" selection-end-line="280" selection-end-column="19" />
-          <folding>
-            <element signature="e#0#44#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/Lib/Hooks/useRelation.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="225">
-          <caret line="15" lean-forward="true" selection-start-line="15" selection-end-line="15" />
-          <folding>
-            <element signature="e#0#58#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/Lib/Item.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="174">
-          <caret line="313" column="3" lean-forward="true" selection-start-line="313" selection-start-column="3" selection-end-line="313" selection-end-column="3" />
-          <folding>
-            <element signature="e#0#42#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/User/Seller/seller.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="330">
-          <caret line="31" column="4" lean-forward="true" selection-start-line="31" selection-start-column="4" selection-end-line="31" selection-end-column="4" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/user.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="523">
-          <caret line="259" lean-forward="true" selection-start-line="254" selection-end-line="259" />
-          <folding>
-            <element signature="e#0#35#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/styles/inspinia.scss">
-      <provider selected="true" editor-type-id="text-editor" />
-    </entry>
-    <entry file="file://$USER_HOME$/Downloads/user-service.openapi.yaml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="429">
-          <caret line="236" column="19" lean-forward="true" selection-start-line="236" selection-start-column="19" selection-end-line="236" selection-end-column="19" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/Lib/Hooks/useItem.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-975">
-          <caret line="16" lean-forward="true" selection-start-line="16" selection-end-line="16" />
-          <folding>
-            <element signature="e#0#65#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/attribute.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="528">
-          <caret line="469" column="2" lean-forward="true" selection-start-line="405" selection-end-line="469" selection-end-column="2" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/User/Seller/returnInfo.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="30">
-          <caret line="2" column="51" selection-start-line="2" selection-start-column="51" selection-end-line="2" selection-end-column="51" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/User/Seller/general.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="30">
-          <caret line="3" column="58" selection-start-line="3" selection-start-column="58" selection-end-line="3" selection-end-column="58" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/toastr.d.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state>
-          <folding>
-            <element signature="n#!!doc" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/User/Seller/address.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="199">
-          <caret line="63" column="25" lean-forward="true" selection-start-line="63" selection-start-column="25" selection-end-line="63" selection-end-column="25" />
-          <folding>
-            <element signature="e#0#120#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/User/country.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="285">
-          <caret line="19" column="25" lean-forward="true" selection-start-line="19" selection-start-column="25" selection-end-line="19" selection-end-column="25" />
-          <folding>
-            <element signature="e#0#134#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/order.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="148">
-          <caret line="72" column="21" lean-forward="true" selection-start-line="72" selection-start-column="21" selection-end-line="72" selection-end-column="21" />
-          <folding>
-            <element signature="e#0#132#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/Dockerfile">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="75">
-          <caret line="5" column="13" lean-forward="true" selection-start-line="5" selection-start-column="13" selection-end-line="8" selection-end-column="66" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/docker-compose.yml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="195">
-          <caret line="13" column="10" lean-forward="true" selection-start-line="13" selection-start-column="10" selection-end-line="13" selection-end-column="10" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/src/screens/User/index.tsx">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="480">
@@ -1319,16 +996,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/User/permission.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-75">
-          <caret line="10" column="2" selection-start-line="10" selection-start-column="2" selection-end-line="10" selection-end-column="2" />
-          <folding>
-            <element signature="e#0#60#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/src/components/Input/PermissionsRelation.tsx">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="358">
@@ -1349,13 +1016,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/src/api/User/role.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="163">
-          <caret line="87" column="30" selection-start-line="87" selection-start-column="30" selection-end-line="87" selection-end-column="30" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/src/components/User/RoleItemComponent.tsx">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="388">
@@ -1366,13 +1026,253 @@
         </state>
       </provider>
     </entry>
+    <entry file="file://$PROJECT_DIR$/src/components/User/Seller/SellerInfoComponent.tsx">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="600">
+          <caret line="46" column="8" selection-start-line="46" selection-start-column="8" selection-end-line="46" selection-end-column="8" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/components/Pim/CategoryItemComponent.tsx">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="514">
+          <caret line="168" selection-start-line="168" selection-end-line="175" selection-end-column="24" />
+          <folding>
+            <element signature="e#0#44#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/components/User/Seller/SellerFinanceDataComponent.tsx">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="420">
+          <caret line="36" column="37" selection-start-line="36" selection-start-column="37" selection-end-line="36" selection-end-column="37" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/components/User/Seller/SellerContactPersonComponent.tsx">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="540">
+          <caret line="43" column="8" selection-start-line="43" selection-start-column="8" selection-end-line="43" selection-end-column="8" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/components/User/Seller/SellerReturnInfoComponent.tsx">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="360">
+          <caret line="27" selection-start-line="27" selection-end-line="27" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/components/Input/NeighborhoodRelation.tsx">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="195">
+          <caret line="49" column="22" selection-start-line="49" selection-start-column="22" selection-end-line="49" selection-end-column="22" />
+          <folding>
+            <element signature="e#0#55#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/components/Pim/EditSellerItemComponent.tsx">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="544">
+          <caret line="133" column="18" selection-start-line="133" selection-start-column="18" selection-end-line="133" selection-end-column="18" />
+          <folding>
+            <element signature="e#0#44#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/screens/User/SellerEdit.tsx">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="645">
+          <caret line="66" column="23" selection-start-line="66" selection-start-column="23" selection-end-line="66" selection-end-column="23" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/components/User/Seller/SellerIndivInfoComponent.tsx">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="270">
+          <caret line="22" column="8" selection-start-line="22" selection-start-column="8" selection-end-line="22" selection-end-column="8" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/components/User/Seller/SellerShipmentInfoComponent.tsx">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="15">
+          <caret line="5" column="6" selection-start-line="5" selection-start-column="6" selection-end-line="5" selection-end-column="6" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/components/User/Seller/SellerShipmentInfoCityComponent.tsx">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="30">
+          <caret line="6" column="6" selection-start-line="6" selection-start-column="6" selection-end-line="6" selection-end-column="6" />
+        </state>
+      </provider>
+    </entry>
     <entry file="file://$PROJECT_DIR$/src/components/User/Seller/SellerGeneralInfoComponent.tsx">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="255">
-          <caret line="17" column="6" lean-forward="true" selection-start-line="17" selection-start-column="6" selection-end-line="17" selection-end-column="6" />
+        <state relative-caret-position="1035">
+          <caret line="69" column="36" selection-start-line="69" selection-start-column="24" selection-end-line="69" selection-end-column="36" />
           <folding>
             <element signature="e#0#51#0" expanded="true" />
           </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/Seller/returnInfo.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <folding>
+            <element signature="e#0#54#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/Seller/seller.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <folding>
+            <element signature="e#0#79#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/Seller/financeInfo.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="60">
+          <caret line="4" column="35" selection-start-line="4" selection-start-column="35" selection-end-line="4" selection-end-column="35" />
+          <folding>
+            <element signature="e#0#54#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/Seller/corp.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="30">
+          <caret line="2" column="17" selection-start-line="2" selection-start-column="17" selection-end-line="2" selection-end-column="17" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/Seller/contactPerson.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="75">
+          <caret line="10" column="22" lean-forward="true" selection-start-line="10" selection-start-column="22" selection-end-line="10" selection-end-column="22" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/Seller/address.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <folding>
+            <element signature="e#0#120#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/Seller/shipment.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-163">
+          <caret line="2" column="17" selection-start-line="2" selection-start-column="17" selection-end-line="2" selection-end-column="17" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/city.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="585">
+          <caret line="49" column="6" selection-start-line="49" selection-start-column="6" selection-end-line="49" selection-end-column="6" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/country.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <folding>
+            <element signature="e#0#75#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/neighborhood.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="165">
+          <caret line="16" column="2" selection-start-line="16" selection-start-column="2" selection-end-line="16" selection-end-column="2" />
+          <folding>
+            <element signature="e#0#32#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/operator.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <folding>
+            <element signature="e#0#33#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/permission.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="15">
+          <caret line="10" column="2" selection-start-line="10" selection-start-column="2" selection-end-line="10" selection-end-column="2" />
+          <folding>
+            <element signature="e#0#60#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/province.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="150">
+          <caret line="10" column="20" selection-start-line="10" selection-start-column="20" selection-end-line="10" selection-end-column="20" />
+          <folding>
+            <element signature="e#0#32#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/role.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="163">
+          <caret line="87" column="30" lean-forward="true" selection-start-line="87" selection-start-column="30" selection-end-line="87" selection-end-column="30" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/seller.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="451">
+          <caret line="43" column="23" lean-forward="true" selection-start-line="43" selection-start-column="23" selection-end-line="43" selection-end-column="23" />
+          <folding>
+            <element signature="e#0#33#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/Seller/individual.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="30">
+          <caret line="2" column="17" selection-start-line="2" selection-start-column="17" selection-end-line="2" selection-end-column="17" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/api/User/Seller/general.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="90">
+          <caret line="6" column="16" selection-start-line="6" selection-start-column="16" selection-end-line="6" selection-end-column="16" />
+          <folding>
+            <element signature="e#0#41#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/package.json">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="301">
+          <caret line="75" column="39" selection-start-line="75" selection-start-column="39" selection-end-line="75" selection-end-column="39" />
         </state>
       </provider>
     </entry>

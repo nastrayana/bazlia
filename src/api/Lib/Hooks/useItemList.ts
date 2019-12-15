@@ -4,22 +4,28 @@ import { useEffect, useState } from "react";
 import { ListCriteriaInterface } from "../../attribute";
 import { GeneralListComponentInterface } from "../../../components/Pim/GeneralListComponent";
 import { Convert } from "../../datalist";
+import {PageFilterInterface, PageFilterModel, PageModel} from "../Page";
+
+export interface UseItemListPropsInterface<T,V> {
+
+  title: string;
+  link: { (id: string, data: any): string };
+  nameField?: string;
+  idField?: string;
+  iconField?: string;
+  columns: Column<any>[];
+  selectable?: boolean;
+  page?: number;
+  perPage?: number;
+  pageItem?: V;
+  filters?: PageFilterInterface<T, keyof T>[];
+  btnDelete?: boolean;
+}
 
 export const useItemList = function<
   T extends Data,
-  P extends {
-    title: string;
-    link: { (id: string, data: any): string };
-    nameField?: string;
-    idField?: string;
-    iconField?: string;
-    columns: Column<any>[];
-    selectable?: boolean;
-    page?: number;
-    perPage?: number;
-    btnDelete?: boolean;
-  }
->(props: P, entity: ItemManager<T>, lazy: boolean = false) {
+  V
+>(props: UseItemListPropsInterface<T, V>, entity: ItemManager<T, V>, lazy: boolean = false) {
   const btnDelete =
     typeof props.btnDelete !== "undefined" ? props.btnDelete : true;
 
@@ -31,6 +37,19 @@ export const useItemList = function<
     typeof props.perPage !== "undefined" ? props.perPage : 20
   );
 
+  const [filters, setFilters] = useState(
+
+
+      Convert.toArrayObject<PageFilterInterface<T, keyof T>>(PageFilterModel, typeof props.filters !== "undefined" ? props.filters : [{} as PageFilterInterface<T, keyof T> ])
+
+  );
+
+  const [pageItem, setPageItem] = useState<V>(
+    typeof props.pageItem !== "undefined" ? props.pageItem : {} as V
+  );
+
+
+
   // const [sort, setSort] = useState(typeof props.sort !== 'undefined' ? props.sort  : 20);
 
   const [loaded, setLoaded] = useState(false);
@@ -41,17 +60,19 @@ export const useItemList = function<
 
   const [errors, setErrors] = useState();
 
-  const Manager = new Item<T>(entity, setErrors, setLoaded, loaded);
+  const Manager = new Item<T, V>(entity, setErrors, setLoaded, loaded);
 
   const getList = function() {
     console.log(!loaded, lazyLoaded);
     if (!loaded && lazyLoaded) {
       Manager.List(
-        {
+        PageModel({
           page: page,
           perPage: perPage,
-          filters: []
-        },
+          filters: filters,
+          item: pageItem,
+
+        }),
         setItems
       );
     }
@@ -61,11 +82,12 @@ export const useItemList = function<
     getList();
   }, [props]);
 
+
   useEffect(() => {
     setLoaded(false);
     getList();
     console.log(page, perPage);
-  }, [page, perPage, lazyLoaded]);
+  }, [page, perPage, lazyLoaded, pageItem]);
 
   const reload = function() {
     if (loaded) {
@@ -95,7 +117,7 @@ export const useItemList = function<
     }
   };
 
-  const data: GeneralListComponentInterface<T> = {
+  const data: GeneralListComponentInterface<T,{},V> = {
     link: entity.entity.getLink,
     selectable: Convert.toBool(props.selectable),
     title: props.title,
@@ -111,6 +133,7 @@ export const useItemList = function<
     idField: props.idField,
 
     onPageChange: setPage,
+    onPageItemChange: setPageItem,
     onPerPageChange: setPerPage,
     onCriteriaChange: onCriteriaChange,
     meta: items.meta
@@ -120,6 +143,8 @@ export const useItemList = function<
     items,
     setItems,
     setLoaded,
+    setPageItem,
+    pageItem,
     loaded,
     errors,
     setErrors,

@@ -9,20 +9,20 @@ import InputHTMLAttributes, {
 import Select from "react-select";
 import {useItemList} from "../../api/Lib/Hooks/useItemList";
 import {StringCell} from "../Common/DataTable/Cells";
-import {Permission,} from "../../api/User/permission";
-import {log} from "util";
-import {Country, CountryItem} from "../../api/User/country";
+import {City, CityItem} from "../../api/User/city";
+import {ProvinceItem} from "../../api/User/province";
 
-export interface CountryRelationProps
+export interface CityRelationProps
   extends MultipleRelationInputHTMLAttributes<Data> {
   label?: string;
   required?: boolean;
   example?: string;
-  value: CountryItem;
-  onChange: { (items: CountryItem): void };
+  value: CityItem;
+  province: ProvinceItem;
+  onChange: { (items: CityItem): void };
 }
 
-const CountryRelation: React.FC<CountryRelationProps> = props => {
+const CityRelation: React.FC<CityRelationProps> = props => {
   const {
     defaultValue,
     placeholder,
@@ -32,16 +32,18 @@ const CountryRelation: React.FC<CountryRelationProps> = props => {
     example,
     ...rest
   } = props;
-  const [value, setValue] = useState<CountryItem>(props.value);
+
+  const [value, setValue] = useState<CityItem>(props.value);
+
+  const [province, setProvince] = useState<ProvinceItem>(props.province);
 
   const [hasError, setHasError] = useState(false);
-
 
   const columns = [
     StringCell("Name", "name"),
     ];
   const attr = {
-    link: (id: any, data: CountryItem) => `/user/${data.id}`,
+    link: (id: any, data: CityItem) => `/user/${data.id}`,
     selectable: false,
     title: "Permissions",
     nameField: "name",
@@ -49,12 +51,35 @@ const CountryRelation: React.FC<CountryRelationProps> = props => {
     btnDelete: false,
     iconField: "icon"
   };
-  const { items, data, load, loaded } = useItemList(attr, Country, true);
+  const { items, data, load, loaded, setPageItem } = useItemList(attr, City, true);
 
   useEffect(() => {
     setValue(props.value);
-    load();
+    // load();
   }, [props.value]);
+
+
+  useEffect(() => {
+    if(typeof props.province.id !== "undefined" && props.province.id){
+      setProvince(props.province);
+      setPageItem({
+        provinceId: props.province._id as string
+      })
+      if(!loaded){
+
+        load();
+      }
+    }
+  }, [props.province]);
+
+  useEffect(() => {
+    if(!loaded){
+      setPageItem({
+        provinceId: props.province.id
+      })
+    }
+  }, [ props.province]);
+
   // useEffect(() => {
   //   onChange(item);
   // }, [item, onChange]);
@@ -76,15 +101,15 @@ const CountryRelation: React.FC<CountryRelationProps> = props => {
                 className="full-width"
                 value={value}
                 options={items.data.list}
-                getOptionLabel={(v: CountryItem) => {
+                getOptionLabel={(v: CityItem) => {
                   return v.name;
                 }}
-                getOptionValue={(v: CountryItem) => {
+                getOptionValue={(v: CityItem) => {
                   return v.id as string;
                 }}
                 isMulti={false}
-
-                onChange={(e:any)=>onChange(e)}
+                isDisabled={!loaded}
+                onChange={(e:any)=>typeof e !== "undefined" && onChange(e)}
             />
         </div>
       </div>
@@ -92,6 +117,6 @@ const CountryRelation: React.FC<CountryRelationProps> = props => {
   );
 };
 
-CountryRelation.defaultProps = {};
+CityRelation.defaultProps = {};
 
-export default CountryRelation;
+export default CityRelation;

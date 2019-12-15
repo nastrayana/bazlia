@@ -8,37 +8,19 @@ import {
 } from "../../datalist";
 import {Data, getId, ItemManager} from "../../Lib/Item";
 import instance from "../../index";
-
-export interface LocationInterface {
-  id: string;
-  name: string;
-}
-
-export interface CountryItem extends LocationInterface {}
-export interface ProvinceItem extends LocationInterface {}
-export interface CityItem extends LocationInterface {}
+import { CountryItem, LocationModel, ProvinceItem} from "../country";
+import {CityItem} from "../city";
+import {NeighborhoodItem} from "../neighborhood";
 
 export interface AddressItem {
   country: CountryItem;
   province: ProvinceItem;
   city: CityItem;
-  neighborhood: CityItem;
+  neighborhood: NeighborhoodItem;
   postalAddress: string;
   postalCode: string;
 }
 
-export const LocationModel = function<T extends LocationInterface>(
-  item?: T
-): T {
-  let model: T = {} as T;
-
-  if (typeof item !== "undefined" && item) {
-    model.id = Convert.toString(item.id);
-    model.name = Convert.toString(item.name);
-  }
-
-  return model;
-};
 
 export const AddressModel = function<T extends AddressItem>(item?: T): T {
   let model: T = {} as T;
@@ -61,7 +43,7 @@ export interface AddressInterface extends Data{
   country: CountryItem;
   province: ProvinceItem;
   city: CityItem;
-  neighborhood: CityItem;
+  neighborhood: NeighborhoodItem;
   postalAddress: string;
   postalCode: string;
 }

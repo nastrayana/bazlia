@@ -1,14 +1,13 @@
-import {
-  Convert,
-  getItem, getList, getSimpleList
-} from "../datalist";
 import instance from "../index";
-import { Data, getId, ItemManager } from "../Lib/Item";
+import {EmptyPromise, getId, ItemManager} from "../Lib/Item";
+import {Convert, getItem, getSimpleList} from "../datalist";
+import {CountryItem, LocationInterface} from "./country";
 
-export interface CountryItem  extends LocationInterface  {
+
+export interface CityItem  extends LocationInterface  {
   name: string;
 }
-export const CountryModel = function(item: CountryItem): CountryItem {
+export const CityModel = function(item: CityItem): CityItem {
   return {
     _id: Convert.toStringID(item.id),
     id: Convert.toStringID(item.id),
@@ -16,66 +15,56 @@ export const CountryModel = function(item: CountryItem): CountryItem {
   };
 };
 
-export interface LocationInterface extends Data{
-  id: string;
-  name: string;
+
+
+export interface CityListPayloadItem {
+  provinceId: string;
 }
 
-export interface ProvinceItem extends LocationInterface {}
-export interface CityItem extends LocationInterface {}
-export const LocationModel = function<T extends LocationInterface>(
-    item?: T
-): T {
-  let model: T = {} as T;
-
-  if (typeof item !== "undefined" && item) {
-    model.id = Convert.toString(item.id);
-    model.name = Convert.toString(item.name);
-  }
-
-  return model;
-};
-
-export interface CountryManagerInterface extends ItemManager<CountryItem> {}
-
-export const Country: CountryManagerInterface = {
+export interface CityManagerInterface extends ItemManager<CityItem, CityListPayloadItem> {}
+export const City: CityManagerInterface = {
   request: {
-    list: ({ page, perPage }) => {
-      return instance.request({
-        method: "GET",
-        url:
-            process.env.REACT_APP_API_GEO +
-            `/countries?page=${page}&perPage=${perPage}&sort=id&direction=1`
-      });
+    list: ({ page, perPage, item }) => {
+      let provinceId = '';
+      if(typeof item !== 'undefined' && typeof item.provinceId !== 'undefined' && item.provinceId){
+        provinceId = item.provinceId;
+        return instance.request({
+          method: "GET",
+          url:
+              process.env.REACT_APP_API_GEO +
+              `/cities?provinceId=${provinceId}&page=${page}&perPage=${perPage}&sort=id&direction=1`
+        });
+      }
+      return EmptyPromise({ page, perPage, item });
     },
     get: id => {
       return instance.request({
         method: "GET",
         url:
-          process.env.REACT_APP_API_PIM +
-          `/order/get?field=orderId&value=${getId(id)}`
+            process.env.REACT_APP_API_PIM +
+            `/order/get?field=orderId&value=${getId(id)}`
       });
     },
     getById: id => {
       return instance.request({
         method: "GET",
         url:
-          process.env.REACT_APP_API_PIM +
-          `/order/get?field=_id&value=${getId(id)}`
+            process.env.REACT_APP_API_PIM +
+            `/order/get?field=_id&value=${getId(id)}`
       });
     },
     create: item => {
       return instance.request({
         method: "POST",
         url: process.env.REACT_APP_API_PIM + `/order/add`,
-        data: Country.mapper(item)
+        data: City.mapper(item)
       });
     },
     update: item => {
       return instance.request({
         method: "POST",
         url: process.env.REACT_APP_API_PIM + `/order/${getId(item._id)}/edit`,
-        data: Country.mapper(item)
+        data: City.mapper(item)
       });
     },
     delete: id => {
@@ -85,13 +74,13 @@ export const Country: CountryManagerInterface = {
       });
     }
   },
-  mapper: CountryModel,
+  mapper: CityModel,
   entity: {
     getItem: response => {
-      return getItem<CountryItem>(response, Country.mapper);
+      return getItem<CityItem>(response, City.mapper);
     },
     getList: response => {
-      return getSimpleList<CountryItem>(response, Country.mapper);
+      return getSimpleList<CityItem>(response, City.mapper);
     },
     getLink: item => {
       return `/orders/${getId(item.id)}/edit`;

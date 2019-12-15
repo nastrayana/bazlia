@@ -39,8 +39,8 @@ export const SellerShipmentInfoCityModel = function(
   let model: SellerShipmentInfoCityInterface = <
     SellerShipmentInfoCityInterface
   >{};
-  model.threshold = Convert.toString(item.threshold);
-  model.belowPrice = Convert.toString(item.belowPrice);
-  model.reactionTimeDays = Convert.toString(item.reactionTimeDays);
+  model.threshold = Convert.toNumber(item.threshold);
+  model.belowPrice = Convert.toNumber(item.belowPrice);
+  model.reactionTimeDays = Convert.toNumber(item.reactionTimeDays);
   return model;
 };

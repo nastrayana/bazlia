@@ -6,12 +6,13 @@ import { SellerShipmentInfoCityInterface } from "../../../api/User/Seller/shipme
 import {SellerCorpInfoInterface} from "../../../api/User/Seller/corp";
 import {SellerReturnInfoInterface} from "../../../api/User/Seller/returnInfo";
 import {SellerContactPersonInterface} from "../../../api/User/Seller/contactPerson";
+import {SellerFinanceDataInterface} from "../../../api/User/Seller/financeInfo";
 
-const SellerContactPersonComponent: React.FC<
-  GeneralComponent<SellerContactPersonInterface>
+const SellerFinanceDataComponent: React.FC<
+  GeneralComponent<SellerFinanceDataInterface>
 > = props => {
   const { onChange, ...rest } = props;
-  const [item, setItem] = useState<SellerContactPersonInterface>(props.item);
+  const [item, setItem] = useState<SellerFinanceDataInterface>(props.item);
 
   useEffect(() => {
     setItem(props.item);
@@ -24,27 +25,22 @@ const SellerContactPersonComponent: React.FC<
   return (
     <>
       <InputText
-        label="Company Rational ID"
-        value={item.companyRationalID}
-        onChange={e => handleEvent(e, setItem, item, "companyRationalID")}
+        label="Iban"
+        value={item.iban}
+        onChange={e => handleEvent(e, setItem, item, "iban")}
       />
       <InputText
-        label="Company Registered Name"
-        value={item.companyRegisteredName}
-        onChange={e => handleEvent(e, setItem, item, "companyRegisteredName")}
+          label="Account Holder First Name"
+        value={item.accountHolderFirstName}
+        onChange={e => handleEvent(e, setItem, item, "accountHolderFirstName")}
       />
       <InputText
-        label="Company Registration Number"
-        value={item.companyRegistrationNumber}
-        onChange={e => handleEvent(e, setItem, item, "companyRegistrationNumber")}
-      />
-      <InputText
-        label="Trade Number"
-        value={item.tradeNumber}
-        onChange={e => handleEvent(e, setItem, item, "tradeNumber")}
+        label="Account Holder Family Name"
+        value={item.accountHolderFamilyName}
+        onChange={e => handleEvent(e, setItem, item, "accountHolderFamilyName")}
       />
     </>
   );
 };
 
-export default SellerContactPersonComponent;
+export default SellerFinanceDataComponent;

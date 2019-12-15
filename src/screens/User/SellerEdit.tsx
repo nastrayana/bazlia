@@ -21,6 +21,8 @@ import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import Nav from "react-bootstrap/Nav";
 import { Tab } from "react-bootstrap";
+import {getId} from "../../api/Lib/Item";
+import {SellerInfoInterface} from "../../api/User/Seller/seller";
 
 export default function EditSellerUser({ match }: PageComponentProps) {
   // const { item, setItem, data } = useProduct<ProductItem>(match);
@@ -64,7 +66,10 @@ export default function EditSellerUser({ match }: PageComponentProps) {
       {/*</Tab.Container>*/}
 
       <Spinner loaded={loaded}>
-        <EditSellerItemComponent {...data} />
+        <EditSellerItemComponent
+            {...data}
+            onSaveSellerProfile={e => Manager.Map<SellerInfoInterface>(e.seller, getId(data.item.id), 'setSellerProfile')}
+        />
       </Spinner>
     </Fragment>
   );

@@ -1,13 +1,14 @@
 import instance from "../index";
-import {getId, ItemManager} from "../Lib/Item";
-import {Convert, getItem, getSimpleList} from "../datalist";
+import {Data, EmptyPromise, getId, ItemManager, ItemRequest, ListItemType} from "../Lib/Item";
+import {Convert, getItem, getSimpleList, PageList} from "../datalist";
 import {CountryItem, LocationInterface} from "./country";
+import {PromiseDataListResponseType} from "../Lib/Promise";
 
 
-export interface CityItem  extends LocationInterface  {
+export interface ProvinceItem  extends LocationInterface  {
   name: string;
 }
-export const CityModel = function(item: CityItem): CityItem {
+export const ProvinceModel = function(item: ProvinceItem): ProvinceItem {
   return {
     _id: Convert.toStringID(item.id),
     id: Convert.toStringID(item.id),
@@ -16,17 +17,31 @@ export const CityModel = function(item: CityItem): CityItem {
 };
 
 
+export interface ProvinceListPayloadItem {
+  countryId: string;
+}
 
-export interface CityManagerInterface extends ItemManager<CityItem> {}
-export const City: CityManagerInterface = {
+// export interface ProvinceManagerRequestInterface extends ItemRequest<ProvinceItem>{
+//   list: ListItemType<ProvinceItem, ProvinceListPayloadItem>;
+// }
+
+
+export interface ProvinceManagerInterface extends ItemManager<ProvinceItem, ProvinceListPayloadItem> {
+  // request: ProvinceManagerRequestInterface;
+
+}
+export const Province: ProvinceManagerInterface = {
   request: {
-    list: ({ page, perPage }) => {
-      return instance.request({
-        method: "GET",
-        url:
-            process.env.REACT_APP_API_GEO +
-            `/countries?page=${page}&perPage=${perPage}&sort=id&direction=1`
-      });
+    list: ({ page, perPage, item }) => {
+      if(typeof item !== 'undefined' && typeof item.countryId !== 'undefined'){
+        return instance.request({
+          method: "GET",
+          url:
+              process.env.REACT_APP_API_GEO +
+              `/provinces?countryId=${item.countryId}&page=${page}&perPage=${perPage}&sort=id&direction=1`
+        });
+      }
+      return EmptyPromise({ page, perPage, item });
     },
     get: id => {
       return instance.request({
@@ -48,14 +63,14 @@ export const City: CityManagerInterface = {
       return instance.request({
         method: "POST",
         url: process.env.REACT_APP_API_PIM + `/order/add`,
-        data: City.mapper(item)
+        data: Province.mapper(item)
       });
     },
     update: item => {
       return instance.request({
         method: "POST",
         url: process.env.REACT_APP_API_PIM + `/order/${getId(item._id)}/edit`,
-        data: City.mapper(item)
+        data: Province.mapper(item)
       });
     },
     delete: id => {
@@ -65,13 +80,13 @@ export const City: CityManagerInterface = {
       });
     }
   },
-  mapper: CityModel,
+  mapper: ProvinceModel,
   entity: {
     getItem: response => {
-      return getItem<CityItem>(response, City.mapper);
+      return getItem<ProvinceItem>(response, Province.mapper);
     },
     getList: response => {
-      return getSimpleList<CityItem>(response, City.mapper);
+      return getSimpleList<ProvinceItem>(response, Province.mapper);
     },
     getLink: item => {
       return `/orders/${getId(item.id)}/edit`;

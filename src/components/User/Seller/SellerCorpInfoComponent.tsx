@@ -3,12 +3,13 @@ import { GeneralComponent } from "../../../api/datalist";
 import InputText from "../../Input/Text";
 import { handleEvent } from "../../../api/utils";
 import { SellerShipmentInfoCityInterface } from "../../../api/User/Seller/shipment";
+import {SellerCorpInfoInterface} from "../../../api/User/Seller/corp";
 
-const SellerShipmentInfoCityComponent: React.FC<
-  GeneralComponent<SellerShipmentInfoCityInterface>
+const SellerCorpInfoComponent: React.FC<
+  GeneralComponent<SellerCorpInfoInterface>
 > = props => {
   const { onChange, ...rest } = props;
-  const [item, setItem] = useState<SellerShipmentInfoCityInterface>(props.item);
+  const [item, setItem] = useState<SellerCorpInfoInterface>(props.item);
 
   useEffect(() => {
     setItem(props.item);
@@ -21,22 +22,27 @@ const SellerShipmentInfoCityComponent: React.FC<
   return (
     <>
       <InputText
-        label="Below Price"
-        value={item.belowPrice}
-        onChange={e => handleEvent(e, setItem, item, "belowPrice")}
+        label="Company Rational ID"
+        value={item.companyRationalID}
+        onChange={e => handleEvent(e, setItem, item, "companyRationalID")}
       />
       <InputText
-        label="Reaction Time Days"
-        value={item.reactionTimeDays}
-        onChange={e => handleEvent(e, setItem, item, "reactionTimeDays")}
+        label="Company Registered Name"
+        value={item.companyRegisteredName}
+        onChange={e => handleEvent(e, setItem, item, "companyRegisteredName")}
       />
       <InputText
-        label="threshold"
-        value={item.threshold}
-        onChange={e => handleEvent(e, setItem, item, "threshold")}
+        label="Company Registration Number"
+        value={item.companyRegistrationNumber}
+        onChange={e => handleEvent(e, setItem, item, "companyRegistrationNumber")}
+      />
+      <InputText
+        label="Trade Number"
+        value={item.tradeNumber}
+        onChange={e => handleEvent(e, setItem, item, "tradeNumber")}
       />
     </>
   );
 };
 
-export default SellerShipmentInfoCityComponent;
+export default SellerCorpInfoComponent;
