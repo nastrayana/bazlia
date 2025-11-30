@@ -21,23 +21,27 @@ import {
   BooleanCell,
   StatusCell
 } from "../../components/Common/DataTable/Cells";
+import {StringFilter} from "../../components/Common/DataTable/Filters/StringFilter";
+import {StringCell} from "../../components/Common/DataTable/Cells/StringCell";
 
 export default function AttributeList(): any {
   const columns = [
     {
+        id: "key",
       Header: "Key",
-      accessor: "key"
+      accessor: "key",
+      disableFilters: false,
+      disableSorting: false,
+      Filter: StringFilter
+
     },
     {
       Header: "Attribute Type",
       accessor: "attrType"
     },
-    {
-      Header: "Deleted At",
-      accessor: "deletedAt"
-    },
-    BooleanCell("Mandatory", "mandatory"),
-    StatusCell("Status", "status")
+    StringCell("Deleted At", "deletedAt", true),
+    BooleanCell("Mandatory", "mandatory", true),
+    StatusCell("Status", "status", true, true)
   ];
 
   const attr = {

@@ -7,7 +7,7 @@ import InputHTMLAttributes, {
   MultipleRelationInputHTMLAttributes,
 } from "./InputHTMLAttributes";
 import Select from "react-select";
-import {useItemList} from "../../api/Lib/Hooks/useItemList";
+import {useItemList, UseItemListPropsInterface} from "../../api/Lib/Hooks/useItemList";
 import {StringCell} from "../Common/DataTable/Cells";
 import {City, CityItem} from "../../api/User/city";
 import {ProvinceItem} from "../../api/User/province";
@@ -48,8 +48,7 @@ const CityRelation: React.FC<CityRelationProps> = props => {
     title: "Permissions",
     nameField: "name",
     columns: columns,
-    btnDelete: false,
-    iconField: "icon"
+    btnDelete: false
   };
   const { items, data, load, loaded, setPageItem } = useItemList(attr, City, true);
 
@@ -95,7 +94,6 @@ const CityRelation: React.FC<CityRelationProps> = props => {
         {/*<pre>{JSON.stringify(items.data.list,null,2)}</pre>*/}
         {/*<pre>{JSON.stringify(value,null,2)}</pre>*/}
         <div className="col-sm-10">
-
             <Select
                 // defaultValue={value}
                 className="full-width"

@@ -11,6 +11,7 @@ import {
 import BooleanInput from "../Input/BooleanInput";
 import { handleChange } from "../../api/utils";
 import { BooleanCell, StatusCell } from "../Common/DataTable/Cells";
+import {StringFilter} from "../Common/DataTable/Filters/StringFilter";
 
 const AttributeListModal: React.FC<
   ModalSingleSelectListInterface<CategoryAttributePayloadInterface, object>
@@ -34,7 +35,10 @@ const AttributeListModal: React.FC<
   const columns = [
     {
       Header: "Key",
-      accessor: "key"
+      accessor: "key",
+      disableFilters: false,
+      disableSorting: false,
+      Filter: StringFilter
     },
     {
       Header: "Attribute Type",

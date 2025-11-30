@@ -1,7 +1,8 @@
 #FROM registry.faza.io/pwa/npm-ready:latest
 #FROM registry.faza.io/backoffice/packages as repo
 
-FROM registry.faza.io/node:12-stretch-slim as builder
+#FROM registry.faza.io/node:12-stretch-slim as builder
+FROM node:12-stretch-slim as builder
 ADD . /code
 WORKDIR /code
 ENV REACT_APP_API_SERVER="http://staging.faza.io/api/back-office/"
@@ -9,7 +10,8 @@ ENV REACT_APP_API_USER="http://staging.faza.io/api/back-office/user"
 ENV REACT_APP_API_PIM="http://staging.faza.io/api/back-office/pim"
 RUN npm run build
 
-FROM registry.faza.io/node:12-stretch-slim
+# FROM registry.faza.io/node:12-stretch-slim
+FROM node:12-stretch-slim
 WORKDIR /code
 RUN npm install -g serve
 COPY --from=builder /code/build /code/

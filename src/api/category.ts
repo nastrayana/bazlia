@@ -42,6 +42,8 @@ import { type } from "os";
 import { useItem as legacyUseItem } from "./Lib/Hooks/useItem";
 import { useItemList as legacyUseItemList } from "./Lib/Hooks/useItemList";
 import { useRelation as legacyUseRelation } from "./Lib/Hooks/useRelation";
+import {FilterQuery, SortQuery} from "./Lib/Page";
+import {BrandItem} from "./brand";
 
 export interface SeoMetaInterface {
   title: string;
@@ -289,12 +291,12 @@ export interface CategoryManagerInterface extends ItemManager<CategoryItem> {
 
 export const Category: CategoryManagerInterface = {
   request: {
-    list: ({ page, perPage }) => {
+    list: ({ page, perPage, filters, sort }) => {
       return instance.request({
         method: "GET",
         url:
           process.env.REACT_APP_API_PIM +
-          `/category/list?page=${page}&perPage=${perPage}`
+          `/category/list?page=${page}&perPage=${perPage}`+FilterQuery<CategoryItem>(filters)+SortQuery(sort),
       });
     },
     get: id => {

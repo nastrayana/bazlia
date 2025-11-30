@@ -11,14 +11,13 @@ import {
   BooleanCell,
   StatusCell
 } from "../../components/Common/DataTable/Cells";
+import {StringFilter} from "../../components/Common/DataTable/Filters/StringFilter";
+import {StringCell} from "../../components/Common/DataTable/Cells/StringCell";
 
 export default function BrandList(): any {
   const columns = [
-    {
-      Header: "Key",
-      accessor: "key"
-    },
-    StatusCell("Status", "status")
+        StringCell("Key", 'key', true, true),
+        StatusCell("Status", "status")
   ];
 
   const attr = {

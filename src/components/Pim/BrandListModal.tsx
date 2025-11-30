@@ -14,6 +14,7 @@ import { Item } from "../../api/Lib/Item";
 import { Brand, BrandItem } from "../../api/brand";
 import { Attribute } from "../../api/attribute";
 import { StatusCell } from "../Common/DataTable/Cells";
+import {StringFilter} from "../Common/DataTable/Filters/StringFilter";
 
 const BrandListModal: React.FC<
   ModalSingleSelectListInterface<BrandItem, object>
@@ -24,7 +25,16 @@ const BrandListModal: React.FC<
 
   const [select, setSelect] = useState("");
 
-  const columns = [StatusCell("Status", "status")];
+  const columns = [
+      StatusCell("Status", "status"),
+    {
+      Header: "Key",
+      accessor: "key",
+      disableFilters: false,
+      disableSorting: false,
+      Filter: StringFilter
+    },
+  ];
 
   const attr = {
     link: (id: any) => `/pim/brand/${id}/edit`,

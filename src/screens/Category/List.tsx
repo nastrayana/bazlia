@@ -16,10 +16,18 @@ import {
   StatusCell
 } from "../../components/Common/DataTable/Cells";
 import { Brand } from "../../api/brand";
+import {StringFilter} from "../../components/Common/DataTable/Filters/StringFilter";
 
 export default function CategoryList(): any {
   // const response = Category.request.list({ page: 1, perPage: 5 });
   const columns = [
+    {
+      Header: "Key",
+      accessor: "key",
+      disableFilters: false,
+      disableSorting: false,
+      Filter: StringFilter
+    },
     {
       Header: "Commission",
       accessor: "commission"

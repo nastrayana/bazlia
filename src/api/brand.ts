@@ -1,6 +1,7 @@
 import {Convert, getItem, getList, ItemStatus, MultiLingualText} from './datalist';
 import instance from './index';
 import {Data, getId, ItemManager} from './Lib/Item';
+import {FilterQuery, SortQuery} from "./Lib/Page";
 
 export interface BrandItem extends Data {
   key: string;
@@ -41,10 +42,10 @@ export interface BrandManagerInterface extends ItemManager<BrandItem> {}
 
 export const Brand: BrandManagerInterface = {
   request: {
-    list: ({ page, perPage }) => {
+    list: ({ page, perPage, filters, sort }) => {
       return instance.request({
         method: 'GET',
-        url: process.env.REACT_APP_API_PIM+`/brand/list?page=${page}&perPage=${perPage}`,
+        url: process.env.REACT_APP_API_PIM+`/brand/list?page=${page}&perPage=${perPage}`+FilterQuery<BrandItem>(filters)+SortQuery(sort),
       });
     },
     get: id => {

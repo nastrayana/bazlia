@@ -12,8 +12,8 @@ compose-down:
 ifndef PORT
 	$(error PORT is not set)
 endif
-	PORT=$(PORT) docker-compose kill
-	PORT=$(PORT) docker-compose rm -f
+	PORT=$(PORT) docker compose kill
+	PORT=$(PORT) docker compose rm -f
 
 compose:
 ifeq (,$(wildcard ./src/.env))
@@ -26,9 +26,9 @@ ifndef TAG
 	$(error TAG is not set)
 endif
 	@echo building docker image $(TAG)
-	PORT=$(PORT) docker-compose kill
+	PORT=$(PORT) docker compose kill
 	PORT=$(PORT) docker build -t $(TAG) -f Dockerfile .
-	PORT=$(PORT) docker-compose up -d
+	PORT=$(PORT) docker compose up -d
 
 compose-dev:
 ifeq (,$(wildcard ./src/.env))
@@ -41,9 +41,9 @@ ifndef TAG
 	$(error TAG is not set)
 endif
 	@echo building docker image $(TAG)
-	PORT=$(PORT) docker-compose kill
+	PORT=$(PORT) docker compose kill
 	PORT=$(PORT) docker build -t $(TAG) -f Dockerfile-dev .
-	PORT=$(PORT) docker-compose up -d
+	PORT=$(PORT) docker compose up -d
 
 compose-debug:
 ifeq (,$(wildcard ./src/.env))
@@ -56,9 +56,9 @@ ifndef TAG
 	$(error TAG is not set)
 endif
 	@echo building docker image $(TAG)
-	PORT=$(PORT) docker-compose kill
+	PORT=$(PORT) docker compose kill
 	PORT=$(PORT) docker build -t $(TAG) -f Dockerfile_dev .
-	PORT=$(PORT) docker-compose up -d
+	PORT=$(PORT) docker compose up -d
 
 image-dev:
 ifndef PORT

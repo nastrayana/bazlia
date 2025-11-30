@@ -357,3 +357,5 @@ export class Item<T extends Data, P = T> implements ItemInterface<T, P> {
 // export const CreateItem = function<T extends Data>:FuncCreateItemType<T> {
 //
 // }
+
+export type ItemStringFieldType<T, K extends keyof T> = T[K] extends string ? T[K] : string;

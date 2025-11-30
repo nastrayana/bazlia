@@ -13,42 +13,34 @@ import {
 } from "../../api/datalist";
 import { Link } from "react-router-dom";
 // import "react-table/react-table.css";
-import { useTable, Column, usePagination, useRowState } from "react-table";
 import {
-  UsePaginationInstanceProps,
-  UsePaginationOptions,
-  UsePaginationState
+  useTable,
+  Column,
+  usePagination,
+  useSortBy,
+  useFilters, TableState, useRowState
 } from "react-table";
-import { object } from "prop-types";
-import { LangFlags } from "../../api/utils";
-import GeneralIcon from "../../assets/images/landing/shattered.png";
+
 import { Spinner } from "../Common/Spinner";
-import ProductItemComponent from "./ProductItemComponent";
+import {PageFilterInterface, PageSortInterface, PageSortModel} from "../../api/Lib/Page";
+import Pagination from "../Common/DataTable/Pagination";
+import {NameCell} from "../Common/DataTable/Cells/NameCell";
+import {Data, ItemStringFieldType} from "../../api/Lib/Item";
+import {MLStringCell} from "../Common/DataTable/Cells/MLStringCell";
 
 interface ITable<T extends object> {
   columns: Column<T>[];
   data: T[];
 }
 
-declare module "react-table" {
-  export interface TableOptions<D extends object>
-    extends UsePaginationOptions<D> {}
 
-  export interface TableInstance<D extends object = {}>
-    extends UsePaginationInstanceProps<D> {}
 
-  export interface TableState<D extends object = {}>
-    extends UsePaginationState<D> {}
-}
 
 // type GeneralListComponentType<T extends object> = MainListComponentInterface<T>;
 
 // const GeneralListComponent = (props :any)=>{};
 
 // export type GeneralListComponent<D>: React.FC<MainListComponentInterface<D>>
-declare module "./GeneralListComponent" {
-  // export interface
-}
 // export function GeneralListComponent <T>(props : MainListComponentInterface<Data<T>,object>):React.FC<T>;
 
 export interface GeneralListComponentInterface<T, C extends object = {}, V  = {}>
@@ -56,15 +48,17 @@ export interface GeneralListComponentInterface<T, C extends object = {}, V  = {}
   title: string;
   selectable: boolean;
   link: { (data: any, id?: string): string };
-  nameField?: string;
-  idField?: string;
-  iconField?: string;
+  nameField?:  keyof T | string | MultiLingualText;
+  idField?:  keyof T | string;
+  iconField?: keyof T | string;
   meta: MetaInterface;
   firstColumn?: boolean;
   onPageChange?: { (page: number): void };
   onPerPageChange?: { (perPage: number): void };
   onCriteriaChange?: { (criteria: ListCriteriaInterface): void };
   onPageItemChange?: { (item: V): void };
+  onFiltersChange?: { (item: PageFilterInterface<T, keyof T>): void };
+  onSortChange?: { (item: PageSortInterface<T, keyof T>[]): void };
   deletedAtField?: keyof T;
   header?: boolean;
   customBtn?: { (item: T): JSX.Element }[];
@@ -93,7 +87,10 @@ export default function GeneralListComponent<T, C extends object, V = {}>(
   const [firstColumn, setFirstColumn] = useState(
     Convert.toBool(props.firstColumn)
   );
-
+  
+  const iconField: string = typeof props.iconField !== "undefined" && props.iconField  ? props.iconField as string : "";
+  const nameField: string = typeof props.nameField !== "undefined" && props.nameField  ? props.nameField as string : "name";
+  
   const customBtn =
     typeof props.customBtn !== "undefined" ? props.customBtn : [];
 
@@ -125,6 +122,13 @@ export default function GeneralListComponent<T, C extends object, V = {}>(
     setLoaded(props.loaded);
   }, [props.loaded]);
 
+  const onPageChange =
+    typeof props.onPageChange !== "undefined"
+      ? props.onPageChange
+      : function(page: number) {
+
+        };
+
   const onCriteriaChange =
     typeof props.onCriteriaChange !== "undefined"
       ? props.onCriteriaChange
@@ -132,12 +136,40 @@ export default function GeneralListComponent<T, C extends object, V = {}>(
           gotoPage(criteria.page);
         };
 
+  const onFiltersChange =
+    typeof props.onFiltersChange !== "undefined"
+      ? props.onFiltersChange
+      : function(item: PageFilterInterface<T, keyof T>) {
+
+        };
+
+  const onPageItemChange =
+    typeof props.onPageItemChange !== "undefined"
+      ? props.onPageItemChange
+      : function(item: V) {
+
+        };
+
+  const onPerPageChange =
+    typeof props.onPerPageChange !== "undefined"
+      ? props.onPerPageChange
+      : function(perPage: number) {
+
+        };
+
+  const onSortChange =
+    typeof props.onSortChange !== "undefined"
+      ? props.onSortChange
+      : function(item: PageSortInterface<T, keyof T>[]) {
+
+        };
+
   const pagination = !(
     typeof props.pagination !== "undefined" && !props.pagination
   );
   const header = !(typeof props.header !== "undefined" && !props.header);
 
-  const cols: Column<any>[] = [];
+  const cols: Column<T & {_id:string, name:string} & object>[] = [];
   cols.push({
     Header: "ID",
     accessor: function(originalRow: any) {
@@ -177,77 +209,19 @@ export default function GeneralListComponent<T, C extends object, V = {}>(
               <span className="p-2">{cell.row.original.name}</span>
             </label>
           );
-        }
+        },
       });
     } else {
-      cols.push({
-        accessor: "_id",
-        id: "select",
-        show: true,
-        Header: "Name",
-        minWidth: 20,
-        Cell: function({ ...cell }) {
-          const value = cell.row.original._id;
 
-          return (
-            <div className="d-flex align-items-center">
-              {typeof props.iconField !== "undefined" && (
-                <div className="border d-inline-block rounded-lg overflow-hidden">
-                  <img
-                    height="50"
-                    src={
-                      cell.row.original[props.iconField]
-                        ? cell.row.original[props.iconField]
-                        : GeneralIcon
-                    }
-                  />
-                </div>
-              )}
-              <div className="d-inline-block">
-                {isDeleted(cell.row.original) && (
-                  <span className="p-2 font-weight-bolder">
-                    {cell.row.original.name}
-                  </span>
-                )}
-                {!isDeleted(cell.row.original) && (
-                  <Link to={link(cell.row.original, value)}>
-                    <span className="p-2 font-weight-bolder">
-                      {cell.row.original.name}
-                    </span>
-                  </Link>
-                )}
-              </div>
-            </div>
-          );
-        }
-      });
+      cols.push(NameCell("Name", nameField, true, false, isDeleted, link, nameField, iconField ))
     }
-    if (typeof props.nameField !== "undefined") {
-      cols.push({
-        Header: "Title",
-        Cell: function({ ...cell }) {
-          if (typeof props.nameField !== "undefined") {
-            const value = Convert.toMLText(cell.row.original[props.nameField]);
-            return (
-              <div className="d-inline-block">
-                <div className="p-1">
-                  <img src={LangFlags.fa} alt="" />
-                  <span className="pl-2">{value.fa}</span>
-                </div>
-                <div className="p-1">
-                  <img src={LangFlags.en} alt="" />
-                  <span className="pl-2">{value.en}</span>
-                </div>
-              </div>
-            );
-          }
-        }
-      });
+    if (typeof nameField !== "undefined") {
+      cols.push(MLStringCell("Title", nameField))
     }
   }
 
-  const columns: object[] = cols.concat(
-    typeof props.columns !== "undefined" ? props.columns : []
+  const columns: Column<any>[] = cols.concat(
+    typeof props.columns !== "undefined" ? props.columns as any : []
   );
   //
   // <input type="radio" key={cell.cell.value} value={cell.cell.value} checked={select === cell.cell.value} onChange={e=>{
@@ -303,7 +277,18 @@ export default function GeneralListComponent<T, C extends object, V = {}>(
     calcTotalPage(props.meta.perPage, props.meta.total)
   );
 
-  const updateMyData = function() {};
+  const DefaultColumnFilter = (column:any) => <>column</>
+  const defaultColumn = React.useMemo(
+      () => ({
+        // Let's set up our default Filter UI
+        Filter: DefaultColumnFilter,
+        disableFilters: true,
+        disableSorting: true,
+
+      } as Column<C>),
+      []
+  )
+
 
   const {
     getTableProps,
@@ -322,8 +307,11 @@ export default function GeneralListComponent<T, C extends object, V = {}>(
     nextPage,
     previousPage,
     setPageSize,
+
+    toggleSortBy,
+    preSortedRows,
     // state: { pageIndex, pageSize },
-    state: { pageIndex, pageSize },
+    state: { pageIndex, pageSize, sortBy, filters },
     setState
   } = useTable<C>(
     {
@@ -334,9 +322,16 @@ export default function GeneralListComponent<T, C extends object, V = {}>(
         pageSize: meta.perPage
       },
       pageCount: totalPage,
-      manualPagination: true // Tell the usePagination
+      manualPagination: true, // Tell the usePagination
+      manualSorting:true,
+      manualFilters:true,
+      defaultColumn: defaultColumn as any
+
     },
-    usePagination
+    // useRowState,
+    useFilters,
+    useSortBy,
+    usePagination,
   );
 
   useEffect(() => {
@@ -430,6 +425,42 @@ export default function GeneralListComponent<T, C extends object, V = {}>(
   // }, [pageIndex]);
 
   // Render the UI for your table
+
+
+  useEffect(()=>{
+
+    if(Object.keys(filters).length > 0){
+      let filterObject:PageFilterInterface<T, keyof T> = {} as PageFilterInterface<T, keyof T> ;
+      Object.keys(filters).forEach(function (k:any) {
+        filterObject[k as keyof T] = filters[k];
+      })
+      onFiltersChange(filterObject)
+    }
+  },[filters])
+  useEffect(()=>{
+
+    if(sortBy.length > 0){
+      let sortObject:PageSortInterface<T, keyof T>[] = [];
+
+      // Convert.toArrayObject<PageSortInterface<T, keyof T>>(PageSortModel, sortBy)
+      sortBy.forEach(function (v: any, k:any) {
+
+        sortObject.push(PageSortModel(v))
+
+        // filterObject[k as keyof T] = filters[k];
+      })
+      onSortChange(sortObject)
+    }
+  },[sortBy])
+
+  const clearSort = function () {
+
+    onSortChange([])
+  }
+  const clearFilter = function () {
+
+    onFiltersChange({} as PageFilterInterface<T, keyof T>)
+  }
   return (
     <div className=" ">
       <div className="border-left-right border-top-bottom rounded-lg">
@@ -439,7 +470,16 @@ export default function GeneralListComponent<T, C extends object, V = {}>(
         {/*  pageOptions,*/}
         {/*  criteria*/}
         {/*}, null, 2)}</pre>*/}
-
+        {/*<button onClick={e=>setState(*/}
+        {/*    function(old: TableState<C>){*/}
+        {/*      console.log(old);*/}
+        {/*      old.pageSize = 2;*/}
+        {/*      return old*/}
+        {/*    }, "pageSize"*/}
+        {/*)}>setState</button>*/}
+        {/*<button onClick={e=>toggleSortBy('key',false,false)}>toggleSortBy</button>*/}
+        {/*{JSON.stringify(sortBy)}*/}
+        {/*{JSON.stringify(filters)}*/}
         <table
           {...getTableProps()}
           className="table table-borderless  table-hover toggle-arrow-tiny mb-0"
@@ -456,7 +496,29 @@ export default function GeneralListComponent<T, C extends object, V = {}>(
               <tr {...headerGroup.getHeaderGroupProps()} className="bg-light">
                 {headerGroup.headers.map(column => (
                   <th {...column.getHeaderProps()}>
-                    {column.render("Header")}
+
+                    <div {...column.getSortByToggleProps()}>
+                        {!column.disableSorting &&
+                          (column.canSort &&
+                            column.isSorted ?
+                                (
+                                    column.isSortedDesc ?
+                                        <i className="fa fa-sort-amount-desc"/> :
+                                        <i className="fa fa-sort-amount-asc"/>
+                                ) :
+                                <i className="fa fa-sort"/>
+                          )
+                        }
+                      {column.disableSorting &&
+
+                        <i className="fa fa-sort text-muted"/>
+                      }{' '}
+                      {column.render("Header")}
+                    </div>
+                    <br/>
+                    {!column.disableFilters &&
+                        column.canFilter ? column.render("Filter", {clearFilter: clearFilter}) : ""
+                    }
                   </th>
                 ))}
               </tr>
@@ -482,7 +544,11 @@ export default function GeneralListComponent<T, C extends object, V = {}>(
                   >
                     {row.cells.map(cell => {
                       return (
-                        <td {...cell.getCellProps()}>{cell.render("Cell")}</td>
+                        <td {...cell.getCellProps()}>
+                          {cell.render("Cell")}
+
+
+                        </td>
                       );
                     })}
                   </tr>
@@ -515,129 +581,7 @@ export default function GeneralListComponent<T, C extends object, V = {}>(
                       </span>
                     </div>
                     <div className="col-4 text-center">
-                      <div className="d-inline-block">
-                        <ul className="pagination mb-0 ">
-                          <li
-                            className={
-                              "footable-page-arrow" && !canPreviousPage
-                                ? " disabled"
-                                : ""
-                            }
-                          >
-                            <a
-                              data-page="first"
-                              onClick={() => handlePageChange(0)}
-                            >
-                              «
-                            </a>
-                          </li>
-                          <li
-                            className={
-                              "footable-page-arrow" && !canPreviousPage
-                                ? " disabled"
-                                : ""
-                            }
-                          >
-                            <a
-                              data-page="prev"
-                              onClick={() => handlePageChange(pageIndex)}
-                            >
-                              ‹
-                            </a>
-                          </li>
-
-                          {pageIndex < pageOptions.length && pageIndex > 2 && (
-                            <li className={"footable-page"}>
-                              <a
-                                data-page="next"
-                                onClick={() => handlePageChange(pageIndex - 1)}
-                              >
-                                {pageIndex - 1}
-                              </a>
-                            </li>
-                          )}
-
-                          {pageIndex < pageOptions.length && pageIndex > 0 && (
-                            <li className={"footable-page"}>
-                              <a
-                                data-page="next"
-                                onClick={() => handlePageChange(pageIndex)}
-                              >
-                                {pageIndex}
-                              </a>
-                            </li>
-                          )}
-
-                          {/*Current*/}
-                          <li className={"footable-page active"}>
-                            <a onClick={() => {}}>
-                              {pageIndex < pageOptions.length
-                                ? pageIndex + 1
-                                : pageOptions.length > 0
-                                ? pageOptions.length
-                                : 1}
-                            </a>
-                          </li>
-
-                          {pageIndex <= pageOptions.length &&
-                            pageIndex < pageOptions.length - 1 && (
-                              <li className={"footable-page"}>
-                                <a
-                                  data-page="next"
-                                  onClick={() =>
-                                    handlePageChange(pageIndex + 2)
-                                  }
-                                >
-                                  {pageIndex + 2}
-                                </a>
-                              </li>
-                            )}
-
-                          {pageIndex <= pageOptions.length &&
-                            pageIndex < pageOptions.length - 2 && (
-                              <li className={"footable-page"}>
-                                <a
-                                  data-page="next"
-                                  onClick={() =>
-                                    handlePageChange(pageIndex + 3)
-                                  }
-                                >
-                                  {pageIndex + 3}
-                                </a>
-                              </li>
-                            )}
-
-                          <li
-                            className={
-                              "footable-page-arrow" && !canNextPage
-                                ? " disabled"
-                                : ""
-                            }
-                          >
-                            <a
-                              data-page="next"
-                              onClick={() => handlePageChange(pageIndex + 2)}
-                            >
-                              {/*<a data-page="next" onClick={() => nextPage()}>*/}
-                              ›
-                            </a>
-                          </li>
-                          <li
-                            className={
-                              "footable-page-arrow" && !canNextPage
-                                ? " disabled"
-                                : ""
-                            }
-                          >
-                            <a
-                              data-page="last"
-                              onClick={() => handlePageChange(pageCount!)}
-                            >
-                              »
-                            </a>
-                          </li>
-                        </ul>
-                      </div>
+                      <Pagination canNextPage={canNextPage} canPreviousPage={canPreviousPage} handlePageChange={handlePageChange} pageCount={pageCount} pageIndex={pageIndex} pageOptions={pageOptions}  />
                     </div>
                     <div className="col-4 text-right">
                       <select
@@ -653,18 +597,6 @@ export default function GeneralListComponent<T, C extends object, V = {}>(
                           </option>
                         ))}
                       </select>{" "}
-                      {/*      <span>*/}
-                      {/*  | Go to page:{' '}*/}
-                      {/*          <input*/}
-                      {/*              type="number"*/}
-                      {/*              defaultValue={'' + pageIndex + 1}*/}
-                      {/*              onChange={e => {*/}
-                      {/*                  const page = e.target.value ? Number(e.target.value) - 1 : 0*/}
-                      {/*                  gotoPage(page)*/}
-                      {/*              }}*/}
-                      {/*              style={{ width: '100px' }}*/}
-                      {/*          />*/}
-                      {/*</span>{' '}*/}
                     </div>
                   </div>
                 </td>

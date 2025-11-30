@@ -15,6 +15,7 @@ import { Data, getId, IdObject, IdOid, ItemManager } from "./Lib/Item";
 import React, { useState } from "react";
 import { price, Price } from "./product";
 import { CategoryAttributeInterface, CategoryItem } from "./category";
+import {FilterQuery, PageFilterInterface, PageSortInterface, SortQuery} from "./Lib/Page";
 
 export enum ItemScope {
   global = "global",
@@ -409,12 +410,14 @@ export interface AttributeManagerInterface
 
 export const Attribute: AttributeManagerInterface = {
   request: {
-    list: ({ page, perPage }) => {
+    list: ({ page, perPage, filters, sort }) => {
+      console.log(filters);
+      console.log(sort);
       return instance.request({
         method: "GET",
         url:
           process.env.REACT_APP_API_PIM +
-          `/attribute/list?page=${page}&perPage=${perPage}`
+          `/attribute/list?page=${page}&perPage=${perPage}`+FilterQuery<AttributeInterface>(filters)+SortQuery(sort)
       });
     },
     get: id => {

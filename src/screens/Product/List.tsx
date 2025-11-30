@@ -15,11 +15,19 @@ import {
   StatusCell
 } from "../../components/Common/DataTable/Cells";
 import { Category, useItemList } from "../../api/category";
+import {StringFilter} from "../../components/Common/DataTable/Filters/StringFilter";
 
 export default function ProductList(): any {
   // const response = Product.request.list({ page: 1, perPage: 5 });
 
   const columns = [
+    {
+      Header: "Product Id",
+      accessor: "productId",
+      disableFilters: false,
+      disableSorting: false,
+      Filter: StringFilter
+    },
     CategoryCell("Primary Category", "primaryCategoryObject"),
     CategoryCell("Secondary Category", "secondaryCategoryObject"),
     CounterCell("Variations", "variations"),
